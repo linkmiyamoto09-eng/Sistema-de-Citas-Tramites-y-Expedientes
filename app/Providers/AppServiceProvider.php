@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Cita;
+use App\Models\Solicitud;
+use App\Policies\CitaPolicy;
+use App\Policies\SolicitudPolicy;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
@@ -40,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
             // Ignorar si ya está aplicada en concurrencia
         }
 
+        Gate::policy(Solicitud::class, SolicitudPolicy::class);
+        Gate::policy(Cita::class, CitaPolicy::class);
         Gate::define('manage-users', fn ($user) => $user->esAdministrador());
         Gate::define('mesa-dictamen', fn ($user) => $user->esRevisor());
         Gate::define('supervisar', fn ($user) => $user->esSupervisor());

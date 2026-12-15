@@ -1,0 +1,65 @@
+\chapter{Conclusiones.}
+
+\section{Conclusiones y Recomendaciones}
+
+La construcción del Sistema de Expedientes de Trámites y Citas (SETC) permitió materializar una plataforma web funcional que atiende de raíz los problemas cotidianos de la gestión tradicional en ventanilla: la falta de visibilidad sobre el estado de los trámites, la acumulación y deterioro de expedientes impresos, el reparto desigual de cargas entre revisores y la ausencia de un historial confiable de movimientos.
+
+Entre los principales logros alcanzados destacan los siguientes puntos:
+
+\begin{itemize}
+    \item \textbf{Seguimiento transparente para el ciudadano:} La línea de tiempo en cinco fases y la asignación atómica de folios (\texttt{SETC-YYYY-XXXXX}) permiten conocer en todo momento en qué etapa se encuentra una solicitud sin necesidad de acudir presencialmente solo para pedir informes.
+    \item \textbf{Control documental sin pérdida de historial:} Al exigir PDF validados y guardar cada corrección en \texttt{versiones\_doc} sin sobrescribir entregas anteriores, el revisor conserva el contexto completo de lo que fue observado y subsanado.
+    \item \textbf{Seguridad y rendición de cuentas:} La separación estricta de los cuatro perfiles (Ciudadano, Revisor, Supervisor y Administrador) mediante RBAC, sumada al registro de eventos en \texttt{bitacora}, ordena la operación interna y facilita cualquier revisión posterior.
+    \item \textbf{Mantenibilidad y calidad verificada:} Aislar la lógica crítica en clases de servicio y respaldar los flujos centrales con 72 pruebas automatizadas en Pest PHP reduce el riesgo de regresiones cuando se incorporen nuevos trámites o reglas.
+\end{itemize}
+
+Como recomendaciones para quienes continúen operando o extendiendo la plataforma, se sugiere mantener actualizado el catálogo de versiones de trámite antes de modificar requisitos en producción, realizar respaldos periódicos tanto de la base de datos como del directorio privado de archivos PDF, y ejecutar la suite de pruebas automatizadas previo a cada nuevo despliegue.
+
+\section{Trabajo a Futuro}
+
+Considerando las fronteras definidas en el alcance inicial, SETC cuenta con una base modular preparada para evolucionar en próximas versiones mediante las siguientes líneas de mejora:
+
+\begin{itemize}
+    \item \textbf{Pasarela de pagos en línea:} Integrar el cobro electrónico de derechos para validar automáticamente trámites que requieran pago sin acudir a cajas presenciales.
+    \item \textbf{Firma electrónica avanzada:} Conectar el módulo de dictámenes y resoluciones con servicios oficiales de firma electrónica (como e.firma / FIEL) para dotar de validez criptográfica avanzada a los documentos emitidos.
+    \item \textbf{Notificaciones multicanal:} Complementar los avisos dentro del portal con envíos automáticos por correo electrónico, SMS o mensajería instantánea ante observaciones o recordatorios de cita.
+    \item \textbf{Aplicación móvil complementaria:} Desarrollar una aplicación móvil enfocada en consultar folios, recibir notificaciones \textit{push} y agilizar el escaneo directo de códigos QR en ventanilla.
+\end{itemize}
+
+\chapter{Anexos.}
+
+\section*{Anexo I. Cronograma de Actividades}
+
+En la Figura \ref{fig:anexo_cronograma} se conserva el cronograma general de los seis \textit{Sprints} ejecutados durante el desarrollo del proyecto SETC.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/Cronograma.jpg}
+    \caption{Cronograma general de actividades del proyecto SETC.}
+    \label{fig:anexo_cronograma}
+\end{figure}
+
+\section*{Anexo II. Normativas de Seguridad y Protección de Datos}
+
+El manejo de expedientes digitales con datos personales exige apego a marcos normativos y estándares técnicos vigentes:
+
+\begin{itemize}
+    \item \textbf{LGPDPPP y LFPDPPP:} En México, la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados \cite{lgpdppso_mexico} y la Ley Federal de Protección de Datos Personales en Posesión de los Particulares \cite{lfpdppp_mexico} establecen principios de licitud, consentimiento, seguridad y resguardo para evitar accesos no autorizados o divulgación indebida de documentos ciudadanos.
+    \item \textbf{ISO/IEC 27001:} Estándar internacional para sistemas de gestión de seguridad de la información \cite{iso27001_std}, utilizado como referencia para el control de accesos por rol, el cifrado de contraseñas y la conservación de registros de auditoría en \texttt{bitacora}.
+    \item \textbf{Estándares documentales (ISO 32000-2 e ISO/IEC 18004):} Respaldan la estandarización de archivos en formato PDF \cite{iso32000_pdf} y la verificación de pases y resoluciones mediante códigos QR \cite{iso18004_qr}.
+\end{itemize}
+
+\section*{Anexo III. Estructura Técnica del Proyecto (Manual Técnico Resumido)}
+
+El código fuente de SETC sigue la convención estándar de Laravel 13, organizada en los siguientes directorios principales:
+
+\begin{itemize}
+    \item \texttt{app/Http/Controllers/}: Controladores por perfil y módulo (portal ciudadano, radicación, mesa de dictamen, supervisión, citas, resoluciones, administración y asistente de IA).
+    \item \texttt{app/Http/Middleware/}: Filtros \texttt{CheckRole}, \texttt{VerificarAccesoSolicitud} y \texttt{RegistrarBitacora}.
+    \item \texttt{app/Models/}: Modelos Eloquent correspondientes a las 19 tablas del esquema relacional.
+    \item \texttt{app/Services/}: Lógica de negocio encapsulada (\texttt{SolicitudService}, \texttt{DocumentoService}, \texttt{RevisionService}, \texttt{CitaService}, \texttt{ResolucionService} y \texttt{ChatbotService}).
+    \item \texttt{database/migrations/} y \texttt{database/seeders/}: Definición versionada del esquema y datos iniciales de roles y catálogo.
+    \item \texttt{resources/views/}: Plantillas Blade estilizadas con Tailwind CSS y componentes interactivos con Alpine.js.
+    \item \texttt{tests/Feature/}: Suite de 72 pruebas automatizadas en Pest PHP.
+    \item \texttt{Dockerfile}: Definición multi-etapa para compilación de activos y despliegue reproducible con PHP 8.4, Nginx y Supervisor.
+\end{itemize}

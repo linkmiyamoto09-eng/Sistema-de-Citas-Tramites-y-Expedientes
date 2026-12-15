@@ -2,6 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
+\usepackage{lmodern}
 \usepackage{ragged2e} % para justificar texto
 \usepackage{newunicodechar} % para definir caracteres Unicode especiales
 \newunicodechar{ }{~} % mapea el NARROW NO-BREAK SPACE a un espacio normal
@@ -29,31 +30,30 @@
 \usepackage{anyfontsize}
 \usepackage{dirtytalk}
 \usepackage{array}
-
+\usepackage{tabularx}
+\usepackage{float}
 \usepackage{textcomp}
 
-\usepackage[backend=biber,style=ieee, sorting=none, style=numeric]{biblatex}
-\bibliography{Referencias}
+\usepackage[backend=biber,style=ieee, sorting=none]{biblatex}
+\addbibresource{Referencias.bib}
 
-    
 \lstdefinestyle{mystyle}{
   keywordstyle=\color{blue},
   basicstyle=\ttfamily\footnotesize,
-  breakatwhitespace=false,         
-  breaklines=true,                 
-  captionpos=b,                    
-  keepspaces=true,                                 
-  showspaces=false,                
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  showspaces=false,
   showstringspaces=false,
-  showtabs=false,                  
+  showtabs=false,
   tabsize=1
 }\lstset{style=mystyle}
-
 
 \newtheorem{definition}{Definición}
 \newtheorem{theorem}{Teorema}
 
-\renewcommand{\lstlistingname}{Codigo}
+\renewcommand{\lstlistingname}{Código}
 
 \renewcommand{\algorithmicrequire}{\textbf{Input:}}
 \renewcommand{\algorithmicensure}{\textbf{Output:}}
@@ -62,18 +62,14 @@
 \newenvironment{dedicatoria}[1]
     {\newpage \thispagestyle{plain} \vspace*{\stretch{1}}
     \begin{flushright}
-    \begin{minipage}{0.9 \textwidth} % Ajusta el ancho aquí
+    \begin{minipage}{0.9 \textwidth}
     \em \textbf{Dedicatoria.}
-    \vspace{1cm} % Espacio vertical adicional
+    \vspace{1cm}
     #1
     \end{minipage}
     \end{flushright}
     \vspace*{\stretch{2}}
     \newpage}
-    
-% \newenvironment{agradecimientos}
-%   {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Agradecimientos\end{center}}
-%   {\vspace*{\stretch{2}}}
 
 \newenvironment{agradecimientos}
   {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries\itshape\fontsize{16pt}{16pt}\selectfont Agradecimientos.\end{center}}
@@ -84,61 +80,60 @@
   {\vspace*{\stretch{2}}}
 
 \newenvironment{_abstract1}
-  {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Abstract1\end{center}}
+  {\cleardoublepage\thispagestyle{plain}\vspace*{\stretch{1}}\begin{center}\bfseries Abstract.\end{center}}
   {\vspace*{\stretch{2}}}
-% \makeatletter
-
-% \makeatother
 
 \begin{document}
 
 \makeatletter
   \renewcommand{\ALG@name}{Algoritmo}
 \makeatother
-  
+
 \renewcommand{\listtablename}{Índice de tablas}
 \renewcommand{\tablename}{Tabla}
 
 \begin{titlepage}
-\begin{minipage}[l]{3.5cm}
-
-\includegraphics[width=5cm, height=22.0cm]{imagenes/Imagen_front_UPTex.jpg}
+\begin{minipage}[l]{3.8cm}
+\begin{center}
+\includegraphics[width=3.8cm]{imagenes/Logo_UPTex.png}\\[0.5cm]
+\rule{2.1cm}{0.07cm}\\[-0.28cm]
+\rule{1.75cm}{0.07cm}\\[-0.28cm]
+\rule{1.4cm}{0.07cm}\\[-0.28cm]
+\rule{1.05cm}{0.06cm}\\[0.18cm]
+{\color{gray}\rule[-15.5cm]{0.10cm}{15.5cm}\hspace{0.22cm}\rule[-16.8cm]{0.10cm}{16.8cm}\hspace{0.22cm}\rule[-15.5cm]{0.10cm}{15.5cm}}
+\end{center}
 \end{minipage}
-\vspace*{-3.0cm}
-\begin{minipage}[r]{13.0cm}
+\hfill
+\begin{minipage}[r]{12.3cm}
 \begin{center}
 \textbf{\LARGE{UNIVERSIDAD POLIT\'{E}CNICA }}\\
 \vspace*{0.5cm}
 \textbf{\LARGE{DE TEXCOCO}} \\
-\vspace*{2.0cm}
-\large{\textbf{Sistema de Digitalizción y Clasificación documental}\\
+\vspace*{1.8cm}
+\large{\textbf{SISTEMA DE EXPEDIENTES DE TRÁMITES Y CITAS (SETC)}}\\
 
-\vspace*{0.5cm}
+\vspace*{0.6cm}
 \large{\textbf{M E M O R I A}} \\
 \vspace*{0.5cm}
-\textbf{Requisito parcial para obtener el  t\'{i}tulo de:}\\
+\textbf{Requisito parcial para obtener el t\'{i}tulo de:}\\
 \textbf{TÉCNICO SUPERIOR UNIVERSITARIO}\\
-\vspace*{1.0cm}
+\vspace*{0.9cm}
 \textbf{P R E S E N T A:} \\
-\vspace*{0.5cm}
-\textbf{Reyes Casimiro Brenda Fernanda} \\
-\vspace*{1.0cm}
+\vspace*{0.4cm}
+\textbf{Vázquez Rosales Ángel Santiago} \\
+\textbf{Vargas Pineda Farith Eduardo} \\
+\textbf{Hernández Bustos Jesús David} \\
+\vspace*{0.9cm}
 \textbf{DIRECTOR DE MEMORIA} \\
-\vspace*{0.5cm}
-\textbf{Mtro(a).}\\
-\textbf{}\\
-\vspace*{1.0cm}
-%\textbf{CODIRECTORES} \\
-\vspace*{0.5cm}
-%\textbf{GRADO, MAESTRO, DR.} \\
-%\textbf{DR. JUAN PEREZ}\\
-\vspace*{1.5cm}
-TEXCOCO, EDO. MÉX. \hspace{3cm} MAYO 2025 \\
+\vspace*{0.4cm}
+\textbf{Mtro(a). [Nombre del Director de Memoria]}\\
+\vspace*{1.2cm}
+TEXCOCO, EDO. MÉX. \hspace{2.5cm} DICIEMBRE 2026 \\
 \end{center}
 \end{minipage}
 \end{titlepage}
 \justifying
-\spacing{1.5}   
+\spacing{1.5}
 \pagenumbering{Roman} \setcounter{page}{2}
 \input{capitulos/_autorizacion}
 \newpage
@@ -150,24 +145,15 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} MAYO 2025 \\
 \newpage
 \input{capitulos/_resumen2}\addcontentsline{toc}{chapter}{Abstract}
 
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
 
-\newpage 
-%\input{capitulos/_resultadosAcademicos}\addcontentsline{toc}{chapter}{Resultados Académicos}
-%\newpage
-
-%\begin{spacing}{1.5}
-    \tableofcontents
-    \newpage
-    \listoffigures
-    \newpage
-    \listoftables    
-    \newpage
-    %\input{acronimos.tex}
-%\end{spacing}
-
-
-\pagenumbering{arabic} \setcounter{page}{1} % Números arábigos para el contenido principal
-
+\pagenumbering{arabic} \setcounter{page}{1}
 
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2}
@@ -175,11 +161,6 @@ TEXCOCO, EDO. MÉX. \hspace{3cm} MAYO 2025 \\
 \include{capitulos/capitulo4}
 \include{capitulos/capitulo5}
 
-%\bibliographystyle{IEEEtran}
-%\addcontentsline{toc}{chapter}{Referencias}
-
-
 \printbibliography[title={Referencias}]
 
 \end{document}
-

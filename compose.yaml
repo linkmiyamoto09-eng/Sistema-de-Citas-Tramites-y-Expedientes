@@ -1,0 +1,143 @@
+name: setc
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: app
+      args:
+        APP_UID: "${APP_UID:-1000}"
+        APP_GID: "${APP_GID:-1000}"
+    image: setc/app:latest
+    container_name: setc_app
+    restart: unless-stopped
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - app_storage:/var/www/setc/storage
+    environment:
+      APP_NAME: "${APP_NAME:-SETC}"
+      APP_ENV: "${APP_ENV:-production}"
+      APP_KEY: "${APP_KEY}"
+      APP_DEBUG: "${APP_DEBUG:-false}"
+      APP_URL: "${APP_URL:-http://localhost:8080}"
+      APP_TIMEZONE: "${APP_TIMEZONE:-America/Mexico_City}"
+      APP_LOCALE: "${APP_LOCALE:-es}"
+      APP_FALLBACK_LOCALE: "${APP_FALLBACK_LOCALE:-es}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: "${DB_DATABASE:-setc}"
+      DB_USERNAME: "${DB_USERNAME:-setc}"
+      DB_PASSWORD: "${DB_PASSWORD:-setc_secret}"
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: "${LOG_LEVEL:-warning}"
+      MAIL_MAILER: "${MAIL_MAILER:-smtp}"
+      MAIL_HOST: "${MAIL_HOST:-mailpit}"
+      MAIL_PORT: "${MAIL_PORT:-1025}"
+    env_file:
+      - path: .env.docker
+        required: false
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/up"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 25s
+    networks:
+      - setc_net
+
+  db:
+    image: mariadb:11
+    container_name: setc_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: "${DB_DATABASE:-setc}"
+      MARIADB_USER: "${DB_USERNAME:-setc}"
+      MARIADB_PASSWORD: "${DB_PASSWORD:-setc_secret}"
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-root_secret}"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - setc_net
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: setc_mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - setc_net
+
+  queue:
+    image: setc/app:latest
+    container_name: setc_queue
+    restart: unless-stopped
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+    environment:
+      APP_ENV: "${APP_ENV:-production}"
+      APP_KEY: "${APP_KEY}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: "${DB_DATABASE:-setc}"
+      DB_USERNAME: "${DB_USERNAME:-setc}"
+      DB_PASSWORD: "${DB_PASSWORD:-setc_secret}"
+      QUEUE_CONNECTION: database
+    volumes:
+      - app_storage:/var/www/setc/storage
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - setc_net
+
+  scheduler:
+    image: setc/app:latest
+    container_name: setc_scheduler
+    restart: unless-stopped
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      APP_ENV: "${APP_ENV:-production}"
+      APP_KEY: "${APP_KEY}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: "${DB_DATABASE:-setc}"
+      DB_USERNAME: "${DB_USERNAME:-setc}"
+      DB_PASSWORD: "${DB_PASSWORD:-setc_secret}"
+    volumes:
+      - app_storage:/var/www/setc/storage
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - setc_net
+
+volumes:
+  mariadb_data:
+    driver: local
+  app_storage:
+    driver: local
+
+networks:
+  setc_net:
+    driver: bridge
+

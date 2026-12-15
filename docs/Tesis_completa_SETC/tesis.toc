@@ -1,0 +1,50 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Resumen}{IV}{section*.1}%
+\contentsline {chapter}{Abstract}{V}{section*.2}%
+\contentsline {chapter}{\numberline {1}Introducción.}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Objetivo General}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objetivos Específicos}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Justificación}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Alcance y Limitaciones}{4}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Alcance}{4}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Limitaciones}{4}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Estado del Arte}{5}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Resumen del Estado del Arte}{6}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Planteamiento del Problema}{7}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Marco Teórico.}{9}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Gestión Digital de Trámites y Gobierno Electrónico}{9}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Arquitectura Web y Patrón Modelo-Vista-Controlador (MVC)}{10}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Ecosistema Backend: PHP 8.4 y Laravel 13}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Interfaz de Usuario: Blade, Tailwind CSS y Alpine.js}{11}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Seguridad y Control de Acceso Basado en Roles (RBAC)}{11}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Asistentes de Inteligencia Artificial en Plataformas de Trámites}{12}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Gestión Documental en Formato PDF y Códigos QR}{13}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Bases de Datos Relacionales y Modelado del Sistema}{13}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Metodología Ágil Scrum, Pruebas con Pest PHP y Docker}{14}{section.2.9}%
+\contentsline {chapter}{\numberline {3}Desarrollo.}{15}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Metodología Scrum y Planificación de Sprints}{15}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Arquitectura del Sistema y Casos de Uso}{17}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Diagrama de Casos de Uso}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Diagrama de Bloques del Flujo Operativo}{18}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Patrón Modelo-Vista-Controlador y Capa de Servicios}{19}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Modelo Entidad-Relación de la Base de Datos}{20}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Diccionario de Datos}{21}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Seguridad y Control de Acceso Basado en Roles (RBAC)}{24}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Implementación de Módulos del Sistema}{24}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Ventanilla Digital y Registro de Solicitudes}{24}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Asistente Conversacional de Inteligencia Artificial}{25}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Trazabilidad y Línea de Tiempo en Cinco Fases}{26}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Mesa de Dictamen y Flujo de Subsanaciones}{27}{subsection.3.6.4}%
+\contentsline {subsection}{\numberline {3.6.5}Supervisión y Distribución de Cargas}{28}{subsection.3.6.5}%
+\contentsline {subsection}{\numberline {3.6.6}Agendamiento de Citas y Pases Digitales con Código QR}{29}{subsection.3.6.6}%
+\contentsline {subsection}{\numberline {3.6.7}Auditoría y Bitácora Institucional}{30}{subsection.3.6.7}%
+\contentsline {section}{\numberline {3.7}Aseguramiento de Calidad y Despliegue con Docker}{30}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Resultados.}{32}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Cumplimiento de Objetivos y Cobertura Funcional}{32}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Resultados de la Suite de Pruebas Automatizadas}{33}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Portabilidad y Preparación para Despliegue}{33}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Evidencias Documentales y Normativas del Proyecto}{34}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Conclusiones.}{35}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones y Recomendaciones}{35}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Trabajo a Futuro}{36}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Anexos.}{37}{chapter.6}%

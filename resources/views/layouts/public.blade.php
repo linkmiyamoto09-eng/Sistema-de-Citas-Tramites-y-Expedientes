@@ -424,7 +424,7 @@
                 <div class="space-y-3">
                     <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Atención Ciudadana</h3>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="tel:800738201" class="text-slate-400 hover:text-white transition-colors">Línea Directa 800-SETC-01</a></li>
+                        <li><a href="{{ route('public.contacto') }}" class="text-slate-400 hover:text-white transition-colors">Contacto y Horarios</a></li>
                         <li><a href="{{ route('ayuda.index') }}" class="text-slate-400 hover:text-white transition-colors">Mesa de Ayuda Telemática</a></li>
                         <li><a href="{{ route('citas.create') }}" class="text-slate-400 hover:text-white transition-colors">Módulos Presenciales</a></li>
                         <li><a href="{{ route('tramites.index') }}" class="text-slate-400 hover:text-white transition-colors">Guía de Trámites y Requisitos</a></li>
@@ -435,7 +435,7 @@
                 <div class="space-y-3">
                     <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Normatividad y Transparencia</h3>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="{{ route('ayuda.index') }}#faq" class="text-slate-400 hover:text-white transition-colors">Aviso de Privacidad Integral</a></li>
+                        <li><a href="{{ route('public.privacidad') }}" class="text-slate-400 hover:text-white transition-colors">Aviso de Privacidad Integral</a></li>
                         <li><a href="{{ route('ayuda.index') }}#faq" class="text-slate-400 hover:text-white transition-colors">Términos de Servicio Gov-ID</a></li>
                         <li><a href="{{ route('tramites.index') }}" class="text-slate-400 hover:text-white transition-colors">Marco Jurídico de Actuación</a></li>
                         <li><a href="{{ route('home') }}" class="text-slate-400 hover:text-white transition-colors">Portal Nacional de Transparencia</a></li>
@@ -468,9 +468,9 @@
                     &copy; {{ date('Y') }} Sistema de Expedientes de Trámites y Citas (SETC). Todos los derechos reservados.
                 </p>
                 <div class="flex items-center gap-4">
-                    <a href="{{ route('ayuda.index') }}" class="hover:text-slate-300 transition-colors">Accesibilidad</a>
+                    <a href="{{ route('public.contacto') }}" class="hover:text-slate-300 transition-colors">Contacto y Horarios</a>
                     <span class="text-slate-700">•</span>
-                    <a href="{{ route('ayuda.index') }}#faq" class="hover:text-slate-300 transition-colors">Privacidad</a>
+                    <a href="{{ route('public.privacidad') }}" class="hover:text-slate-300 transition-colors">Privacidad</a>
                     <span class="text-slate-700">•</span>
                     <a href="{{ route('tramites.index') }}" class="hover:text-slate-300 transition-colors">Mapa del Sitio</a>
                 </div>

@@ -75,6 +75,7 @@ RUN apk add --no-cache \
     && docker-php-ext-install -j"$(nproc)" \
         pdo \
         pdo_sqlite \
+        pdo_mysql \
         gd \
         intl \
         mbstring \

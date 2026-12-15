@@ -1,0 +1,38 @@
+\chapter{Resultados.}
+
+Al cierre de los seis \textit{Sprints} de trabajo, el Sistema de Expedientes de Trámites y Citas (SETC) quedó integrado como una plataforma web operativa tanto para ciudadanos como para personal revisor, supervisor y administrador. Los resultados obtenidos se organizan en cobertura funcional, validación técnica mediante pruebas automatizadas, portabilidad de despliegue y evidencias documentales del proyecto.
+
+\section{Cumplimiento de Objetivos y Cobertura Funcional}
+
+El sistema logró reunir en una sola aplicación bajo Laravel 13 y PHP 8.4 el ciclo completo de un trámite administrativo:
+
+\begin{itemize}
+    \item \textbf{Esquema relacional consolidado:} Las diecinueve tablas migradas y sus \textit{seeders} permiten operar el catálogo de trámites con versionado normativo, requisitos por versión, folios consecutivos, historial de archivos sin sobrescritura, revisiones, observaciones, citas y bitácora.
+    \item \textbf{Aislamiento y control de acceso (RBAC):} Los middlewares \texttt{CheckRole}, \texttt{VerificarAccesoSolicitud} y \texttt{RegistrarBitacora} aseguran que cada usuario solo acceda a sus propios expedientes o a los que tenga asignados, devolviendo código HTTP 403 ante cualquier intento fuera de perfil.
+    \item \textbf{Atención ciudadana de punta a punta:} Desde el portal web es posible consultar trámites vigentes, registrar solicitudes con archivos PDF validados (hasta 10 MB), recibir el folio único \texttt{SETC-YYYY-XXXXX}, seguir el avance en la línea de tiempo de cinco fases, responder observaciones, agendar citas con pase QR, consultar al asistente de IA y descargar la resolución oficial en PDF.
+    \item \textbf{Operación institucional:} Los revisores dictaminan desde la Mesa de Dictamen con visor integrado; los supervisores equilibran cargas de trabajo y reasignan expedientes; y los administradores mantienen el catálogo, las cuentas de usuario y la exportación en CSV de la bitácora.
+\end{itemize}
+
+\section{Resultados de la Suite de Pruebas Automatizadas}
+
+La estabilidad de las reglas de negocio se verificó mediante pruebas de funcionalidad (\textit{Feature Tests}) escritas en \textbf{Pest PHP}. En la ejecución integral de la batería se obtuvieron los siguientes indicadores:
+
+\begin{itemize}
+    \item \textbf{Cobertura aprobada:} Se ejecutaron satisfactoriamente \textbf{72 pruebas automatizadas}, sumando \textbf{261 aserciones} en un tiempo aproximado de \textbf{4.8 segundos}.
+    \item \textbf{Verificación de fronteras de seguridad:} Las pruebas confirmaron la redirección automática según el rol autenticado y el bloqueo efectivo (HTTP 403) cuando un ciudadano intenta consultar expedientes de terceros o ingresar a rutas internas.
+    \item \textbf{Integridad documental y flujos críticos:} Se comprobó el rechazo de archivos que no corresponden a formato PDF o superan los 10 MB, el ciclo completo de observación y subsanación, la emisión de citas con código QR, la generación de resoluciones finales y la respuesta del asistente conversacional.
+\end{itemize}
+
+\section{Portabilidad y Preparación para Despliegue}
+
+El proyecto quedó empaquetado mediante un \texttt{Dockerfile} de compilación multi-etapa que separa la generación de activos front-end (\texttt{node:22-alpine} con Vite, Tailwind CSS y Alpine.js), la instalación de dependencias de servidor (\texttt{composer:2.8}) y la imagen final de ejecución (\texttt{php:8.4-fpm-alpine} con \texttt{nginx} y \texttt{supervisor}). Gracias a esta configuración, SETC puede levantarse de forma reproducible en distintos servidores sin depender de ajustes manuales en el entorno anfitrión.
+
+\section{Evidencias Documentales y Normativas del Proyecto}
+
+En congruencia con la memoria técnica del proyecto, se documentaron los siguientes respaldos:
+
+\begin{itemize}
+    \item \textbf{Documentación técnica y de diseño:} Guía del sistema de diseño (\texttt{docs/README.md}), diagramas de casos de uso y modelo entidad-relación.
+    \item \textbf{Marco legal y normativo:} Alineación con la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPP) \cite{lgpdppso_mexico} y controles de trazabilidad inspirados en ISO/IEC 27001 \cite{iso27001_std}, resguardando los PDF en almacenamiento privado y registrando movimientos en \texttt{bitacora}.
+    \item \textbf{Memoria visual de interfaces:} Capturas funcionales del portal ciudadano, formulario de radicación, asistente de IA, línea de tiempo en cinco fases, mesa de dictamen, ventana de subsanaciones, panel de supervisión, pase de cita QR y bitácora de auditoría.
+\end{itemize}

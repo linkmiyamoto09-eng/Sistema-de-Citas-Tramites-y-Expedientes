@@ -1,58 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de Expedientes de Trámites y Citas (SETC)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma web desarrollada con **PHP 8.4** y **Laravel 13** bajo arquitectura **MVC** para digitalizar la atención ciudadana, la recepción y evaluación técnica de documentos en PDF, el agendamiento de citas con pase QR, la emisión de resoluciones oficiales y la trazabilidad en bitácora.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Problema que resuelve
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+La gestión tradicional en ventanilla genera filas presenciales, extravío o deterioro de expedientes en papel, falta de visibilidad sobre el estado del trámite y reparto desigual de carga entre revisores. **SETC** centraliza todo el ciclo en un flujo de cinco etapas en línea:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Registro de solicitud:** Carga validada de documentos PDF (máximo 10 MB) y asignación atómica de folio único (`SETC-YYYY-NNNNN`).
+2. **Asignación:** Distribución equilibrada de expedientes hacia los revisores técnicos desde la matriz de cargas.
+3. **Revisión y subsanaciones:** Evaluación por requisito en visor PDF integrado, observaciones puntuales y carga de nuevas versiones sin sobrescribir archivos previos.
+4. **Dictamen técnico:** Emisión de pronunciamiento (`Aprobado`, `Observado` o `Rechazado`) sujeto a la calificación previa de los documentos.
+5. **Resolución final y citas:** Formalización de resolución oficial en PDF con código QR de verificación y agendamiento de citas presenciales con pase digital QR.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 2. Requisitos del entorno
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* **PHP:** 8.4+ (extensiones `pdo`, `pdo_mysql`, `pdo_sqlite`, `gd`, `intl`, `mbstring`, `opcache`)
+* **Composer:** 2.8+
+* **Node.js / npm:** Node 22+
+* **Base de datos:** MariaDB 11 / MySQL 8+ (o SQLite 3 para desarrollo ligero)
+* **Contenedores (opcional):** Docker y Docker Compose v2
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 3. Instalación local (sin Docker)
 
 ```bash
-composer require laravel/boost --dev
+# 1. Instalar dependencias de PHP y JavaScript
+composer install
+npm install
 
-php artisan boost:install
+# 2. Copiar configuración base y generar clave de aplicación
+cp .env.example .env
+php artisan key:generate
+
+# 3. Configurar base de datos en .env (MySQL/MariaDB o SQLite) y ejecutar migraciones + seeders
+php artisan migrate --seed
+
+# 4. Compilar recursos front-end (Tailwind CSS y Alpine.js / Vite)
+npm run build
+
+# 5. Iniciar servidor local
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 4. Despliegue con Docker (`Dockerfile` + `compose.yaml`)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+El proyecto incluye `Dockerfile` multi-etapa (Node 22 → Composer 2.8 → PHP 8.4 FPM + Nginx + Supervisor) y `compose.yaml` con aplicación, servidor web, **MariaDB 11** con volumen persistente (`mariadb_data`), worker de colas, scheduler y Mailpit:
 
-## Code of Conduct
+```bash
+# 1. Definir variables de entorno para Docker (opcional, o copiar .env.example a .env.docker)
+cp .env.example .env.docker
+# Ajustar APP_KEY, APP_DEBUG=false y credenciales de BD en .env.docker
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 2. Construir e iniciar todos los servicios
+docker compose -f compose.yaml up -d --build
 
-## Security Vulnerabilities
+# 3. Ejecutar seeders de demostración en el primer arranque
+docker exec -it setc_app php artisan db:seed --force
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+* Aplicación web: `http://localhost:8080`
+* Bandeja de correos (Mailpit): `http://localhost:8025`
 
-## License
+*(Para desarrollo local ligero con SQLite también se conserva `docker-compose.yaml`).*
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 5. Roles del sistema y cuentas de demostración
+
+Después de ejecutar `SistemaTramitesCitasSeeder`, quedan disponibles las siguientes cuentas de prueba por rol:
+
+| Rol | Correo | Contraseña | Capacidades principales |
+| :--- | :--- | :--- | :--- |
+| **Administrador** | `admin@tramites.gob.mx` | `admin123` | Gestión de usuarios y roles, catálogo de trámites/versiones/requisitos, bitácora completa de expedientes y eventos de usuario. |
+| **Supervisor** | `supervisor@tramites.gob.mx` | `supervisor123` | Tablero de cargas, matriz de asignación/reasignación, formalización de resoluciones finales, supervisión de citas y bitácora. |
+| **Revisor Técnico** | `revisor@tramites.gob.mx` | `revisor123` | Mesa de dictamen con visor PDF, calificación de recaudos, emisión de dictamen técnico y control de citas asignadas. |
+| **Ciudadano** | `carlos.mendoza@email.com` | `password123` | Registro de solicitudes, seguimiento en línea de tiempo de 5 fases, subsanaciones, agenda de citas y descarga de pase QR / resolución PDF. |
+
+---
+
+## 6. Endpoint JSON y reportes
+
+### Endpoint JSON (`fetch`)
+* **`POST /asistente/chat`** (`asistente.chat` → `ChatbotController@chat`):
+  * **Consumo:** Invocado desde el widget del asistente virtual en `resources/js/chatbot.js` mediante `fetch()`.
+  * **Entrada JSON:** `{ "mensaje": "¿Qué requisitos pide el trámite?" }`
+  * **Respuesta JSON:** `{ "ok": true, "respuesta": "...", "fuente": "gemini|local" }`
+
+### Reportes y exportación
+* Tableros operativos para Administrador, Supervisor y Revisor Técnico.
+* Bitácora institucional filtrable con **exportación a CSV** (`GET /portal/auditoria?export=csv`).
+* Comprobantes oficiales en **PDF** mediante Spatie Laravel PDF (Pase digital de cita y Resolución oficial con código QR).
+
+---
+
+## 7. Guía breve de respaldo y actualización
+
+### Respaldo de base de datos (MariaDB en `compose.yaml`)
+```bash
+docker exec setc_db mariadb-dump -u setc -psetc_secret setc > respaldo_setc_$(date +%F).sql
+```
+
+### Restauración
+```bash
+docker exec -i setc_db mariadb -u setc -psetc_secret setc < respaldo_setc_YYYY-MM-DD.sql
+```
+
+### Actualización de la aplicación
+```bash
+git pull origin main
+docker compose -f compose.yaml up -d --build
+docker exec setc_app php artisan migrate --force
+```
+
+---
+
+## 8. Pruebas automatizadas
+
+```bash
+php artisan test --compact
+```

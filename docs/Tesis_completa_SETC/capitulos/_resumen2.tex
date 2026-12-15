@@ -1,0 +1,10 @@
+\section*{Abstract.}
+
+This document describes the design, implementation, and testing of the Procedures and Appointments File System (\textit{Sistema de Expedientes de Trámites y Citas}, SETC), a web application built to streamline citizen service, digitize case file management, and reduce in-person waiting lines. The platform was developed with Laravel 13 and PHP 8.4 under the Model-View-Controller (MVC) pattern, using Tailwind CSS and Alpine.js on the front end and a normalized nineteen-table relational database.
+
+Each application follows a five-stage workflow visible in real time: initial registration with validated PDF uploads (up to 10 MB) and atomic assignment of a unique folio (\texttt{SETC-YYYY-XXXXX}); assignment to a technical reviewer; a review desk where each requirement is evaluated and resubmissions are handled without overwriting earlier file versions; issuance of the technical ruling; and delivery of the final PDF resolution bearing a verification QR code.
+
+To support both citizens and institutional staff, the portal includes an AI-powered conversational assistant for requirement guidance, a supervision dashboard to balance reviewer workloads, Role-Based Access Control (RBAC), and an audit log tracking key actions on every file. System behavior was verified through 72 automated Pest PHP tests (261 assertions) and packaged in a multi-stage Docker container.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Procedure management, Digital case file, Laravel 13, Role-Based Access Control (RBAC), QR code.

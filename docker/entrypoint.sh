@@ -33,13 +33,14 @@ if [ "$#" -gt 0 ]; then
 fi
 
 # ------------------------------------------------------------------
-# 3. Verificar que existe la base de datos SQLite y sincronizar migraciones
+# 3. Verificar que existe la base de datos SQLite (si aplica) y sincronizar migraciones
 # ------------------------------------------------------------------
-DB_PATH="${DB_DATABASE:-/var/www/setc/database/database.sqlite}"
-
-if [ ! -f "$DB_PATH" ]; then
-    echo "[entrypoint] Creando base de datos SQLite en $DB_PATH ..."
-    touch "$DB_PATH"
+if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
+    DB_PATH="${DB_DATABASE:-/var/www/setc/database/database.sqlite}"
+    if [ ! -f "$DB_PATH" ]; then
+        echo "[entrypoint] Creando base de datos SQLite en $DB_PATH ..."
+        touch "$DB_PATH"
+    fi
 fi
 
 if [ -d "/var/www/setc/database_defaults_migrations" ]; then

@@ -1,0 +1,82 @@
+\chapter{Marco Teórico.}
+
+Para construir el Sistema de Expedientes de Trámites y Citas (SETC) con criterios sólidos de mantenimiento, seguridad y usabilidad, se revisaron los fundamentos teóricos y las herramientas tecnológicas que sostienen la plataforma. Este capítulo presenta dichos conceptos: desde el enfoque de gobierno electrónico y el patrón Modelo-Vista-Controlador (MVC), hasta el stack de Laravel 13 con PHP 8.4, el control de acceso por roles (RBAC), el manejo de documentos PDF con códigos QR, el modelado relacional y el marco ágil Scrum.
+
+\section{Gestión Digital de Trámites y Gobierno Electrónico}
+
+Trasladar un trámite administrativo a un entorno web no significa simplemente escanear formularios y subirlos a una página. El concepto de gobierno electrónico (\textit{e-Government}) plantea rediseñar la interacción entre ciudadanía e institución para que el usuario pueda iniciar gestiones, adjuntar requisitos, corregir observaciones y consultar el avance de su expediente desde cualquier lugar \cite{oecd_egov}. Cuando este ciclo se digitaliza de punta a punta, disminuyen las filas en ventanilla, se evitan capturas duplicadas y la institución obtiene registros claros de tiempos de atención y productividad \cite{conamer_tramites}.
+
+\section{Arquitectura Web y Patrón Modelo-Vista-Controlador (MVC)}
+
+Conforme una aplicación administrativa suma módulos, formularios y perfiles de usuario, mezclar las consultas a la base de datos con el código HTML vuelve frágil cualquier cambio. El patrón Modelo-Vista-Controlador (MVC) organiza el proyecto en tres responsabilidades separadas \cite{fowler_patterns}:
+
+\begin{itemize}
+    \item \textbf{Modelo:} Encapsula la estructura de las tablas, las relaciones entre entidades y las reglas de integridad de los datos.
+    \item \textbf{Vista:} Se ocupa exclusivamente de presentar la información al usuario mediante plantillas HTML, formularios y componentes visuales adaptables.
+    \item \textbf{Controlador:} Atiende las peticiones HTTP que llegan desde el navegador, coordina las validaciones y los servicios de negocio, y devuelve la respuesta adecuada (una vista, una redirección, datos en JSON o la descarga de un archivo).
+\end{itemize}
+
+En proyectos de mediana o alta complejidad como SETC, esta base suele complementarse con una capa de \textit{Servicios} (\textit{Service Layer}), donde se agrupan operaciones críticas que requieren transacciones atómicas o lógica compartida entre varios controladores.
+
+\section{Ecosistema Backend: PHP 8.4 y Laravel 13}
+
+El servidor de SETC se ejecuta sobre \textbf{PHP 8.4} \cite{php_manual}, aprovechando el tipado estricto en parámetros y valores de retorno, la promoción de propiedades en constructores y las mejoras de rendimiento del motor actual, lo que reduce errores en tiempo de desarrollo y mantiene tiempos de respuesta ágiles.
+
+Como framework principal se empleó \textbf{Laravel 13} \cite{laravel_docs}, que aporta piezas clave para sistemas de gestión documental:
+
+\begin{itemize}
+    \item \textbf{Eloquent ORM:} Mapea cada tabla relacional a una clase PHP, permitiendo definir relaciones (uno a muchos, muchos a muchos) y ejecutar consultas preparadas mediante PDO para prevenir inyecciones SQL.
+    \item \textbf{Middlewares HTTP:} Funcionan como filtros previos al controlador. En cada petición permiten comprobar si la sesión está activa, validar el rol del usuario o registrar eventos en bitácora.
+    \item \textbf{Migraciones y transacciones:} Las migraciones versionan la estructura de la base de datos en código, mientras que las transacciones con bloqueos de lectura (\texttt{lockForUpdate}) evitan condiciones de carrera al asignar folios consecutivos simultáneamente.
+\end{itemize}
+
+\section{Interfaz de Usuario: Blade, Tailwind CSS y Alpine.js}
+
+Para la capa visual se optó por una arquitectura renderizada en servidor que evita la complejidad innecesaria de una aplicación SPA pesada, sin sacrificar fluidez para el usuario:
+
+\begin{itemize}
+    \item \textbf{Blade:} Motor de plantillas de Laravel que permite reutilizar encabezados, barras laterales y tarjetas, aplicando escape automático de variables para mitigar ataques XSS (\textit{Cross-Site Scripting}) \cite{laravel_docs}.
+    \item \textbf{Tailwind CSS:} Framework de utilidades CSS utilizado para mantener consistencia visual en botones, tablas, alertas y formularios responsivos tanto en escritorio como en teléfono \cite{tailwindcss_docs}.
+    \item \textbf{Alpine.js:} Biblioteca ligera de JavaScript que resuelve interacciones en el navegador —como abrir modales, mostrar indicadores de carga o validar el peso de un PDF antes de enviarlo— directamente sobre el marcado HTML \cite{alpinejs_docs}.
+\end{itemize}
+
+\section{Seguridad y Control de Acceso Basado en Roles (RBAC)}
+
+En una plataforma donde conviven ciudadanos externos y personal interno, restringir qué puede ver o modificar cada cuenta es indispensable. El modelo de \textbf{Control de Acceso Basado en Roles} (\textit{Role-Based Access Control}, RBAC) agrupa los permisos en perfiles funcionales en lugar de asignarlos manualmente usuario por usuario \cite{nist_rbac}.
+
+En SETC operan cuatro perfiles diferenciados:
+\begin{enumerate}
+    \item \textbf{Ciudadano:} Consulta el catálogo vigente, inicia solicitudes, sube correcciones ante observaciones, agenda citas y descarga resoluciones propias.
+    \item \textbf{Revisor Técnico:} Evalúa en la Mesa de Dictamen únicamente los expedientes que le han sido asignados, califica documentos y emite dictámenes.
+    \item \textbf{Supervisor:} Monitorea la carga global de trabajo, asigna o reasigna expedientes entre revisores y emite resoluciones finales.
+    \item \textbf{Administrador:} Administra el catálogo de tipos de trámite, sus versiones y requisitos, gestiona usuarios y roles, y consulta la auditoría del sistema.
+\end{enumerate}
+
+Este control se complementa con principios de resguardo de datos personales alineados con la LGPDPPP y la norma ISO/IEC 27001 \cite{lgpdppso_mexico, iso27001_std}, asegurando trazabilidad mediante bitácora y aislamiento estricto entre expedientes de distintos solicitantes.
+
+\section{Asistentes de Inteligencia Artificial en Plataformas de Trámites}
+
+Una de las principales causas de retraso en ventanillas digitales ocurre cuando el solicitante adjunta un documento equivocado o incompleto por no comprender la redacción técnica de un requisito. Integrar un asistente conversacional dentro del mismo portal permite resolver dudas al instante en lenguaje cotidiano, orientando sobre formatos aceptados, tamaños máximos o pasos para atender una observación sin abandonar el formulario ni saturar al personal de soporte.
+
+\section{Gestión Documental en Formato PDF y Códigos QR}
+
+El estándar \textbf{PDF} (\textit{Portable Document Format}, ISO 32000-2) garantiza que un documento conserve su tipografía, márgenes y legibilidad en cualquier equipo \cite{iso32000_pdf}. En SETC, tanto los requisitos cargados por el ciudadano como las resoluciones emitidas utilizan PDF, validando tipo MIME y tamaño en el servidor y guardando cada archivo en almacenamiento privado con nombre único para conservar el historial de versiones sin sobrescrituras.
+
+Para comprobar la autenticidad de citas y resoluciones en ventanilla sin capturar códigos largos, el sistema genera \textbf{Códigos QR} (\textit{Quick Response Code}, ISO/IEC 18004) \cite{iso18004_qr}. Cada código apunta al registro correspondiente en la plataforma, permitiendo verificar al instante la vigencia del pase o la validez del dictamen con cualquier teléfono o lector óptico.
+
+\section{Bases de Datos Relacionales y Modelado del Sistema}
+
+Una base de datos relacional organiza la información en tablas vinculadas mediante llaves primarias y foráneas, aplicando reglas de normalización para evitar datos repetidos y mantener la integridad referencial \cite{silberschatz_db}. Para documentar y diseñar la estructura de SETC antes de codificar, se emplearon herramientas estándar de ingeniería de software:
+
+\begin{itemize}
+    \item \textbf{Diagrama de Casos de Uso:} Representa gráficamente qué acciones realiza cada actor (Ciudadano, Revisor, Supervisor, Administrador) dentro del sistema.
+    \item \textbf{Modelo Entidad-Relación (E-R):} Muestra las entidades del dominio, sus atributos y la cardinalidad entre ellas.
+    \item \textbf{Diccionario de Datos:} Detalla cada tabla con el nombre exacto de sus columnas, tipo de dato, restricciones (\texttt{PRIMARY KEY}, \texttt{FOREIGN KEY}, \texttt{UNIQUE}, \texttt{NOT NULL}) y propósito funcional.
+    \item \textbf{Diagramas de Flujo y Navegación:} Describen la secuencia lógica de decisiones (por ejemplo, el paso por las cinco fases y el ciclo de subsanación) y las rutas disponibles según el perfil autenticado.
+\end{itemize}
+
+\section{Metodología Ágil Scrum, Pruebas con Pest PHP y Docker}
+
+El desarrollo se organizó bajo el marco ágil \textbf{Scrum} \cite{schwaber_scrum}, dividiendo el proyecto en iteraciones cortas (\textit{Sprints}) de dos semanas. Esta forma de trabajo permitió entregar módulos funcionales de manera incremental, revisar avances con el equipo y corregir desviaciones en reglas de negocio antes de avanzar al siguiente bloque.
+
+Para verificar que los permisos, validaciones y flujos críticos siguieran funcionando tras cada ajuste de código, se construyó una suite de pruebas automatizadas (\textit{Feature Tests}) con \textbf{Pest PHP} \cite{pestphp_docs}. Finalmente, con el fin de garantizar que el sistema se ejecute de manera idéntica en desarrollo y producción, se utilizó \textbf{Docker} mediante compilación multi-etapa (\textit{multi-stage build}) \cite{docker_multistage}, separando la compilación de activos front-end, la instalación de dependencias PHP y la imagen final de servicio web.

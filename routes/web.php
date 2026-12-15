@@ -26,6 +26,8 @@ use Illuminate\Support\Facades\Route;
 // Rutas Públicas & Portal Ciudadano
 Route::get('/', [TramiteCiudadanoController::class, 'home'])->name('home');
 Route::get('/ayuda', fn () => view('public.ayuda.index'))->name('ayuda.index');
+Route::get('/privacidad', fn () => view('public.privacidad'))->name('public.privacidad');
+Route::get('/contacto', fn () => view('public.contacto'))->name('public.contacto');
 Route::post('/asistente/chat', [ChatbotController::class, 'chat'])->name('asistente.chat');
 
 // Catálogo de trámites

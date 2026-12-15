@@ -1,0 +1,10 @@
+\section*{Resumen.}
+
+Este trabajo documenta el diseño, la implementación y las pruebas del Sistema de Expedientes de Trámites y Citas (SETC), una aplicación web pensada para ordenar la atención ciudadana, digitalizar el armado de expedientes y evitar filas innecesarias en ventanilla. La plataforma se construyó sobre Laravel 13 y PHP 8.4 siguiendo el patrón Modelo-Vista-Controlador (MVC), junto con Tailwind CSS y Alpine.js en la interfaz, y una base de datos relacional normalizada de diecinueve tablas.
+
+El recorrido de cada solicitud se organiza en cinco etapas visibles para el usuario: el registro inicial con carga de requisitos en PDF (de hasta 10 MB) y asignación automática de un folio único (\texttt{SETC-YYYY-XXXXX}); el turno hacia un revisor técnico; la mesa de dictamen donde se evalúa cada documento y se atienden correcciones o subsanaciones sin borrar versiones previas; la emisión del dictamen técnico; y la entrega de la resolución final en PDF con código QR de verificación.
+
+Además del flujo principal, el portal incorpora un asistente conversacional con inteligencia artificial para resolver dudas sobre requisitos mientras el ciudadano llena su trámite, un tablero de supervisión para balancear la carga entre revisores, control de acceso por roles (RBAC) y una bitácora que registra las acciones relevantes sobre cada expediente. El comportamiento del sistema se validó mediante 72 pruebas automatizadas en Pest PHP (261 aserciones) y se empaquetó en un contenedor Docker listo para despliegue.
+
+\vspace{0.5cm}
+\noindent\textbf{Palabras clave:} Gestión de trámites, Expediente digital, Laravel 13, Control de acceso por roles (RBAC), Código QR.

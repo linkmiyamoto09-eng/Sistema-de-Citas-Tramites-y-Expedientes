@@ -1,0 +1,316 @@
+\chapter{Desarrollo.}
+
+En este capítulo se detalla cómo se planeó, diseñó e implementó el Sistema de Expedientes de Trámites y Citas (SETC). Se presenta la organización del trabajo bajo la metodología Scrum, el diseño de casos de uso y arquitectura MVC, el modelo entidad-relación junto con el diccionario de datos de la base relacional, los mecanismos de control de acceso y la implementación de cada módulo operativo hasta llegar a las pruebas automatizadas y el empaquetamiento en Docker.
+
+\section{Metodología Scrum y Planificación de Sprints}
+
+Para entregar funcionalidades verificables de forma gradual y ajustar reglas de negocio sin rehacer módulos completos, el desarrollo se organizó bajo el marco ágil \textbf{Scrum} \cite{schwaber_scrum}. Los roles del equipo se distribuyeron de la siguiente manera:
+
+\begin{itemize}
+    \item \textbf{Product Owner:} Responsable de definir las reglas de cada trámite, priorizar las historias del \textit{Product Backlog} y validar que los flujos coincidieran con la operación esperada.
+    \item \textbf{Scrum Master:} Encargado de dar seguimiento al avance semanal, destrabar impedimentos técnicos y mantener el ritmo de entregas.
+    \item \textbf{Equipo de Desarrollo:} Responsable de programar el servidor en Laravel 13 y PHP 8.4, modelar la base de datos, construir las vistas con Blade, Tailwind CSS y Alpine.js, y redactar las pruebas automatizadas.
+\end{itemize}
+
+El proyecto se ejecutó a lo largo de seis \textit{Sprints} de dos semanas cada uno, desde octubre hasta enero:
+
+\begin{enumerate}
+    \item \textbf{Sprint 1 — Planeación inicial y migraciones (Octubre, semanas 1--2):} Definición de alcance y roles, inicialización del proyecto en Laravel 13 y PHP 8.4, y creación de las migraciones base del esquema relacional.
+    \item \textbf{Sprint 2 — Diseño de interfaz, documentación y controladores (Octubre, semanas 3--4):} Maquetación de pantallas, redacción del \texttt{README} de diseño, estructura de plantillas Blade y desarrollo de controladores iniciales, contemplando una semana adicional de ajuste por refinamiento de requerimientos.
+    \item \textbf{Sprint 3 — Vistas principales, estilos y depuración (Noviembre, semanas 1--2):} Implementación de vistas con Tailwind CSS y Alpine.js, corrección de validaciones en controladores y arranque de los tableros para Revisor y Supervisor.
+    \item \textbf{Sprint 4 — Perfiles internos, Docker, IA y PDF/QR (Noviembre, semanas 3--4):} Cierre de los módulos de Revisor y Supervisor, configuración del entorno Docker, integración del asistente conversacional, generación de documentos PDF con códigos QR y primera demostración en la nube.
+    \item \textbf{Sprint 5 — Consolidación de despliegue y pruebas (Diciembre, semanas 1--2):} Ajustes finales de flujo, validaciones de seguridad y ejecución de la suite de pruebas automatizadas en Pest PHP.
+    \item \textbf{Sprint 6 — Pruebas integrales y cierre documental (Diciembre, semanas 3--4 / Enero, semanas 1--2):} Verificación integral del sistema, integración de la memoria técnica y preparación de la presentación final.
+\end{enumerate}
+
+La distribución temporal de estas actividades se muestra en el cronograma de la Figura \ref{fig:cronograma_actividades}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/Cronograma.jpg}
+    \caption{Cronograma de actividades del proyecto SETC.}
+    \label{fig:cronograma_actividades}
+\end{figure}
+
+\section{Arquitectura del Sistema y Casos de Uso}
+
+La estructura de SETC separa las rutas, los controladores, la lógica de negocio y las vistas para evitar que los cambios en un perfil afecten el funcionamiento de los demás.
+
+\subsection{Diagrama de Casos de Uso}
+
+Antes de pasar al código, se definieron las interacciones permitidas para los cuatro actores del sistema: Ciudadano, Revisor Técnico, Supervisor y Administrador. En la Figura \ref{fig:casos_uso} se presenta el diagrama de casos de uso general que resume dichas operaciones.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/diagrama_casos_uso.pdf}
+    \caption{Diagrama de casos de uso general del sistema SETC.}
+    \label{fig:casos_uso}
+\end{figure}
+
+\subsection{Diagrama de Bloques del Flujo Operativo}
+
+Para ilustrar paso a paso la secuencia lógica del trámite desde la configuración del catálogo hasta la entrega de la resolución y el versionado de documentos subsanados, en la Figura \ref{fig:diagrama_bloques} se presenta el diagrama de bloques del flujo operativo de SETC.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=13.5cm]{imagenes/diagrama_bloques.png}
+    \caption{Diagrama de bloques del flujo operativo del sistema SETC.}
+    \label{fig:diagrama_bloques}
+\end{figure}
+
+\subsection{Patrón Modelo-Vista-Controlador y Capa de Servicios}
+
+Sobre la arquitectura MVC de Laravel 13 \cite{laravel_docs}, se incorporó una capa de servicios para mantener delgados los controladores:
+
+\begin{itemize}
+    \item \textbf{Modelos (Eloquent ORM):} Representan las 19 tablas del dominio, especificando llaves primarias personalizadas, conversiones de fechas y relaciones.
+    \item \textbf{Controladores y Form Requests:} Reciben las peticiones HTTP y validan los datos de entrada antes de invocar cualquier operación de escritura.
+    \item \textbf{Vistas (Blade, Tailwind CSS y Alpine.js):} Renderizan la interfaz responsiva en el servidor y resuelven interacciones locales como modales, pestañas y validación previa de archivos PDF en el navegador.
+    \item \textbf{Servicios (\textit{Services}):} Concentran transacciones críticas y reglas compartidas, entre ellas \texttt{SolicitudService} (alta de solicitud y folio atómico), \texttt{DocumentoService} (versionado sin sobrescritura), \texttt{RevisionService}, \texttt{CitaService}, \texttt{ResolucionService} y \texttt{ChatbotService}.
+\end{itemize}
+
+\section{Modelo Entidad-Relación de la Base de Datos}
+
+La base de datos relacional se estructuró siguiendo criterios de normalización \cite{silberschatz_db} para impedir redundancias y asegurar la integridad referencial mediante llaves foráneas con borrado en cascada o nulificación controlada. En desarrollo local opera con SQLite y puede ejecutarse sin cambios de código sobre MySQL/MariaDB o PostgreSQL. La Figura \ref{fig:diagrama_ent_rel} ilustra el modelo entidad-relación completo del sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/Diagrama_Ent_Rel.png}
+    \caption{Modelo Entidad-Relación de la base de datos del sistema SETC.}
+    \label{fig:diagrama_ent_rel}
+\end{figure}
+
+De manera general, las tablas se agrupan en cinco bloques funcionales:
+\begin{itemize}
+    \item \textbf{Identidad y auditoría:} \texttt{usuarios}, \texttt{roles}, \texttt{usuarios\_roles}, \texttt{recuperacion\_contrasena} y \texttt{bitacora}.
+    \item \textbf{Catálogo normativo:} \texttt{tipo\_tramite}, \texttt{version\_tramite} y \texttt{requisitos}, lo que permite actualizar requisitos de un trámite sin afectar expedientes iniciados con versiones anteriores.
+    \item \textbf{Expediente y documentación:} \texttt{solicitudes}, \texttt{folio}, \texttt{datos\_solicitud}, \texttt{documento} y \texttt{versiones\_doc}.
+    \item \textbf{Evaluación técnica:} \texttt{asignacion\_revisor}, \texttt{revisiones}, \texttt{observaciones} y \texttt{respuesta}.
+    \item \textbf{Atención presencial y cierre:} \texttt{citas} y \texttt{resoluciones}.
+\end{itemize}
+
+\section{Diccionario de Datos}
+
+A continuación, en las Tablas \ref{tab:diccionario_1} y \ref{tab:diccionario_2}, se documentan los atributos principales de las entidades centrales del sistema conforme a las migraciones implementadas en Laravel 13.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|>{\columncolor{gray!15}}m{3.2cm}|m{3.0cm}|m{2.5cm}|m{3.4cm}|m{4.1cm}|}
+\hline
+\textbf{Tabla} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\multirow{4}{*}{\texttt{usuarios}} & \texttt{ID\_Usuarios} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador único del usuario. \\
+\cline{2-5}
+ & \texttt{Nombre} & \texttt{VARCHAR(150)} & NOT NULL & Nombre completo del usuario. \\
+\cline{2-5}
+ & \texttt{Email} & \texttt{VARCHAR(150)} & UNIQUE, NOT NULL & Correo electrónico de acceso. \\
+\cline{2-5}
+ & \texttt{Contrasena} & \texttt{VARCHAR(255)} & NOT NULL & Contraseña cifrada (\textit{hash}). \\
+\hline
+\multirow{2}{*}{\texttt{roles}} & \texttt{ID\_Rol} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del perfil RBAC. \\
+\cline{2-5}
+ & \texttt{Nombre} & \texttt{VARCHAR(100)} & NOT NULL & Ciudadano, Revisor, Supervisor o Admin. \\
+\hline
+\multirow{2}{*}{\texttt{usuarios\_roles}} & \texttt{ID\_Usuarios} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{usuarios} & Usuario asociado al rol. \\
+\cline{2-5}
+ & \texttt{ID\_Rol} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{roles} & Rol asignado al usuario. \\
+\hline
+\multirow{3}{*}{\texttt{tipo\_tramite}} & \texttt{ID\_Tipo\_Tramite} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del trámite. \\
+\cline{2-5}
+ & \texttt{Nombre} & \texttt{VARCHAR(150)} & NOT NULL & Nombre público del trámite. \\
+\cline{2-5}
+ & \texttt{Estado\_Tipo\_Tr} & \texttt{VARCHAR(50)} & DEFAULT 'Activo' & Estado operativo en catálogo. \\
+\hline
+\multirow{3}{*}{\texttt{version\_tramite}} & \texttt{ID\_Version\_Tramite} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de versión. \\
+\cline{2-5}
+ & \texttt{ID\_Tipo\_Tramite} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{tipo\_tramite} & Trámite al que pertenece. \\
+\cline{2-5}
+ & \texttt{No\_Version} & \texttt{VARCHAR(50)} & NOT NULL & Número o etiqueta de versión. \\
+\hline
+\multirow{3}{*}{\texttt{requisitos}} & \texttt{ID\_Requisitos} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del requisito. \\
+\cline{2-5}
+ & \texttt{Nombre} & \texttt{VARCHAR(200)} & NOT NULL & Documento solicitado al ciudadano. \\
+\cline{2-5}
+ & \texttt{Prioridad} & \texttt{VARCHAR(50)} & DEFAULT 'Obligatorio' & Obligatorio u Opcional. \\
+\hline
+\multirow{3}{*}{\texttt{solicitudes}} & \texttt{ID\_Solicitud} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del expediente. \\
+\cline{2-5}
+ & \texttt{ID\_Solicitante} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{usuarios} & Ciudadano titular del trámite. \\
+\cline{2-5}
+ & \texttt{ID\_Version\_Tramite} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{version\_tramite} & Versión normativa congelada al iniciar. \\
+\hline
+\multirow{2}{*}{\texttt{folio}} & \texttt{ID\_Folio} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del registro de folio. \\
+\cline{2-5}
+ & \texttt{Codigo\_Folio} & \texttt{VARCHAR(100)} & UNIQUE, NOT NULL & Clave oficial (\texttt{SETC-YYYY-XXXXX}). \\
+\hline
+\end{tabular}
+\caption{Diccionario de datos: identidad, catálogo normativo y solicitudes.}
+\label{tab:diccionario_1}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|>{\columncolor{gray!15}}m{3.2cm}|m{3.0cm}|m{2.5cm}|m{3.4cm}|m{4.1cm}|}
+\hline
+\textbf{Tabla} & \textbf{Atributo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\multirow{3}{*}{\texttt{documento}} & \texttt{ID\_Documento} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del requisito entregado. \\
+\cline{2-5}
+ & \texttt{ID\_Solicitud} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{solicitudes} & Expediente al que pertenece. \\
+\cline{2-5}
+ & \texttt{Estado\_Doc} & \texttt{VARCHAR(50)} & DEFAULT 'Pendiente' & Pendiente, Aprobado, Observado o Rechazado. \\
+\hline
+\multirow{2}{*}{\texttt{versiones\_doc}} & \texttt{ID\_Version\_Doc} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de versión cargada. \\
+\cline{2-5}
+ & \texttt{Ruta\_Archivo} & \texttt{VARCHAR} & NOT NULL & Ruta privada del PDF en servidor. \\
+\hline
+\multirow{3}{*}{\texttt{asignacion\_revisor}} & \texttt{ID\_Asignacion} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de asignación. \\
+\cline{2-5}
+ & \texttt{ID\_Revisor} & \texttt{BIGINT} & FK $\rightarrow$ \texttt{usuarios} & Revisor técnico designado. \\
+\cline{2-5}
+ & \texttt{Estado\_Asignacion} & \texttt{VARCHAR(50)} & DEFAULT 'Activo' & Vigencia de la asignación actual. \\
+\hline
+\multirow{2}{*}{\texttt{revisiones}} & \texttt{ID\_Revision} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del dictamen técnico. \\
+\cline{2-5}
+ & \texttt{Resultado} & \texttt{VARCHAR(100)} & NOT NULL & Resultado emitido en la revisión. \\
+\hline
+\multirow{2}{*}{\texttt{observaciones}} & \texttt{ID\_Observacion} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de observación. \\
+\cline{2-5}
+ & \texttt{Detalles} & \texttt{TEXT} & NOT NULL & Indicaciones de corrección al ciudadano. \\
+\hline
+\multirow{2}{*}{\texttt{respuesta}} & \texttt{ID\_Respuesta} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de subsanación. \\
+\cline{2-5}
+ & \texttt{Mensaje\_Respuesta} & \texttt{TEXT} & NOT NULL & Comentario enviado con la nueva versión. \\
+\hline
+\multirow{3}{*}{\texttt{citas}} & \texttt{ID\_Citas} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de la cita presencial. \\
+\cline{2-5}
+ & \texttt{Fecha / Hora} & \texttt{DATE / TIME} & NOT NULL & Día y horario reservado en ventanilla. \\
+\cline{2-5}
+ & \texttt{Estado\_Citas} & \texttt{VARCHAR(50)} & DEFAULT 'Programada' & Estado de asistencia o cancelación. \\
+\hline
+\multirow{2}{*}{\texttt{resoluciones}} & \texttt{ID\_Resolucion} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador de resolución final. \\
+\cline{2-5}
+ & \texttt{Tipo\_Resolucion} & \texttt{VARCHAR(100)} & NOT NULL & Sentido de la resolución oficial. \\
+\hline
+\multirow{3}{*}{\texttt{bitacora}} & \texttt{ID\_Bitacora} & \texttt{BIGINT} & PK, AI, NOT NULL & Identificador del evento registrado. \\
+\cline{2-5}
+ & \texttt{Accion} & \texttt{VARCHAR(150)} & NOT NULL & Nombre de la operación ejecutada. \\
+\cline{2-5}
+ & \texttt{Descripcion} & \texttt{TEXT} & NULL & Detalle del movimiento y marca temporal. \\
+\hline
+\end{tabular}
+\caption{Diccionario de datos: documentos, revisión, citas, resoluciones y bitácora.}
+\label{tab:diccionario_2}
+\end{table}
+
+\section{Seguridad y Control de Acceso Basado en Roles (RBAC)}
+
+Cada ruta protegida atraviesa filtros de sesión y permisos implementados como middlewares en PHP 8.4:
+
+\begin{itemize}
+    \item \textbf{\texttt{CheckRole}:} Comprueba que la cuenta autenticada cuente con uno de los roles autorizados en la ruta (por ejemplo, \texttt{role:revisor,supervisor,admin}). Si un usuario interno intenta acceder a rutas ciudadanas es redirigido a su propio tablero, y cualquier acceso sin privilegios devuelve un error HTTP 403.
+    \item \textbf{\texttt{VerificarAccesoSolicitud}:} Garantiza el aislamiento entre expedientes. Solo permite consultar o modificar una solicitud si el usuario es su ciudadano titular (\texttt{ID\_Solicitante}), si posee rol de Supervisor o Administrador, o si es el Revisor con asignación activa en \texttt{asignacion\_revisor}.
+    \item \textbf{\texttt{RegistrarBitacora}:} Middleware auxiliar (alias \texttt{audit}) diseñado para interceptar peticiones autenticadas y registrar en \texttt{bitacora} ruta, método HTTP, dirección IP del cliente (\texttt{\$request->ip()}), código de respuesta y parámetros enviados, filtrando previamente campos sensibles como contraseñas y tokens.
+\end{itemize}
+
+\section{Implementación de Módulos del Sistema}
+
+La operación diaria de SETC se organiza en siete módulos que cubren desde la recepción digital hasta la auditoría interna.
+
+\subsection{Ventanilla Digital y Registro de Solicitudes}
+
+Desde el portal ciudadano, el usuario selecciona un trámite activo del catálogo, revisa sus requisitos y adjunta cada documento en formato PDF. Tanto en el navegador (mediante Alpine.js) como en el servidor se valida que el archivo sea un PDF auténtico y no rebase los 10 MB; al guardarse recibe un nombre único para conservar el historial de cargas.
+
+Al confirmar el envío, \texttt{SolicitudService} abre una transacción de base de datos con bloqueo de lectura (\texttt{lockForUpdate}) sobre el último folio del año para evitar colisiones concurrentes y genera la clave oficial:
+\begin{equation}
+    \text{Folio} = \text{``SETC''} - \text{YYYY} - \text{NNNNN}
+\end{equation}
+donde \texttt{YYYY} representa el año en curso y \texttt{NNNNN} corresponde al consecutivo de cinco dígitos con ceros a la izquierda. La Figura \ref{fig:radicacion_formulario} muestra el formulario de registro de solicitud.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15cm]{imagenes/radicacion_formulario.jpg}
+    \caption{Formulario de registro de solicitud y carga de documentos en SETC.}
+    \label{fig:radicacion_formulario}
+\end{figure}
+
+\subsection{Asistente Conversacional de Inteligencia Artificial}
+
+Para resolver dudas sobre requisitos, formatos o pasos del trámite sin obligar al usuario a salir del formulario, el portal integra un widget de chat flotante respaldado por \texttt{ChatbotService}. El asistente responde en lenguaje natural y apoya especialmente durante las subsanaciones, explicando qué corregir antes de subir una nueva versión del archivo. En la Figura \ref{fig:asistente_ia_widget} se observa la ventana del asistente en operación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=9cm]{imagenes/asistente_ia_widget.jpg}
+    \caption{Interfaz conversacional del Asistente de Inteligencia Artificial de SETC.}
+    \label{fig:asistente_ia_widget}
+\end{figure}
+
+\subsection{Trazabilidad y Línea de Tiempo en Cinco Fases}
+
+Cada expediente muestra una línea de tiempo actualizada conforme avanza el trámite: (1) Registro con folio y fecha; (2) Asignación al revisor técnico; (3) Revisión y atención de subsanaciones; (4) Emisión del dictamen técnico; y (5) Descarga de la resolución oficial en PDF con código QR. Esta vista, mostrada en la Figura \ref{fig:timeline_5fases}, elimina la incertidumbre del solicitante respecto al estado de su gestión.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/timeline_5fases.jpg}
+    \caption{Línea de tiempo en cinco fases dentro del seguimiento de expedientes en SETC.}
+    \label{fig:timeline_5fases}
+\end{figure}
+
+\subsection{Mesa de Dictamen y Flujo de Subsanaciones}
+
+El personal revisor evalúa los archivos directamente en pantalla mediante un visor PDF integrado junto a la lista de requisitos (Figura \ref{fig:mesa_dictamen_revisor}). Cada documento puede calificarse como \textbf{Aprobado}, \textbf{Observado} o \textbf{Rechazado}. Cuando existe una observación, el ciudadano recibe el detalle en su portal (Figura \ref{fig:ventana_subsanaciones}) y puede cargar una nueva versión del PDF sin borrar la anterior. Si el dictamen concluye en rechazo definitivo, se bloquean nuevas subsanaciones y se notifica el motivo al titular.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/mesa_dictamen_revisor.jpg}
+    \caption{Consola de Mesa de Dictamen y visor integrado de documentos.}
+    \label{fig:mesa_dictamen_revisor}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/ventana_subsanaciones.jpg}
+    \caption{Vista ciudadana para atender observaciones y subir documentos corregidos.}
+    \label{fig:ventana_subsanaciones}
+\end{figure}
+
+\subsection{Supervisión y Distribución de Cargas}
+
+El perfil de Supervisor cuenta con un tablero que muestra cuántos expedientes activos tiene cada revisor (Figura \ref{fig:panel_supervision}), permitiendo turnar solicitudes nuevas o reasignar expedientes ante ausencias o saturación de trabajo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/panel_supervision.png}
+    \caption{Panel de supervisión y distribución de cargas entre revisores.}
+    \label{fig:panel_supervision}
+\end{figure}
+
+\subsection{Agendamiento de Citas y Pases Digitales con Código QR}
+
+Para trámites que requieren cotejo físico, el ciudadano puede reservar fecha y hora dentro de la disponibilidad configurada, evitando empalmes mediante validaciones en el servidor. Al confirmar, el sistema genera un pase digital descargable en PDF con un código QR único (Figura \ref{fig:pase_cita_qr}), el cual se escanea en ventanilla para validar la cita al instante.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=12cm]{imagenes/pase_cita_qr.jpg}
+    \caption{Pase digital de cita con código QR de verificación.}
+    \label{fig:pase_cita_qr}
+\end{figure}
+
+\subsection{Auditoría y Bitácora Institucional}
+
+Cada alta de usuario, creación de solicitud, carga de documento, asignación, dictamen, cita y resolución genera un registro en \texttt{bitacora}. Desde el panel de auditoría (Figura \ref{fig:bitacora_auditoria}), supervisores y administradores pueden filtrar movimientos por solicitante, trámite, fecha o estado, y exportar reportes en formato CSV.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/bitacora_auditoria.jpg}
+    \caption{Panel de auditoría y consulta de historial de expedientes.}
+    \label{fig:bitacora_auditoria}
+\end{figure}
+
+\section{Aseguramiento de Calidad y Despliegue con Docker}
+
+Para comprobar el comportamiento tras cada iteración, se implementó una batería de pruebas de funcionalidad (\textit{Feature Tests}) en \textbf{Pest PHP} \cite{pestphp_docs} que cubre redirección por rol, aislamiento HTTP 403 entre expedientes, rechazo de archivos inválidos o mayores a 10 MB, ciclo completo de observación y subsanación, generación de PDF/QR y respuestas del asistente. En su ejecución completa se aprobaron \textbf{72 pruebas automatizadas} con \textbf{261 aserciones} en aproximadamente \textbf{4.8 segundos}.
+
+Finalmente, el despliegue se estandarizó mediante un \texttt{Dockerfile} de compilación multi-etapa \cite{docker_multistage}: la primera etapa (\texttt{node:22-alpine}) compila Tailwind CSS y Alpine.js con Vite; la segunda (\texttt{composer:2.8}) instala las dependencias de PHP; y la imagen final (\texttt{php:8.4-fpm-alpine}) integra \texttt{nginx} y \texttt{supervisor} para servir la aplicación de forma reproducible.

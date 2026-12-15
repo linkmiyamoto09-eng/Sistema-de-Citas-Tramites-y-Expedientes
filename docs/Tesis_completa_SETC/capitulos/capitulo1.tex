@@ -1,0 +1,110 @@
+\chapter{Introducción.}
+
+Durante años, realizar un trámite administrativo implicó casi obligatoriamente acudir en persona a una ventanilla, esperar turno con documentos impresos y regresar semanas después para preguntar si el expediente había avanzado. Aunque muchas dependencias han intentado trasladar parte de sus servicios a internet, no siempre basta con publicar un formulario de contacto o un pdf descargable: sin un seguimiento claro, el ciudadano sigue sin saber quién revisa su solicitud ni qué debe corregir cuando algo sale mal.
+
+Con esa problemática como punto de partida se desarrolló el Sistema de Expedientes de Trámites y Citas (SETC). Se trata de una aplicación web construida con Laravel 13 y PHP 8.4 que concentra en un solo entorno el registro de solicitudes, la entrega validada de documentos en formato PDF, la revisión técnica por parte del personal asignado, la programación de citas presenciales cuando se requiere cotejo físico y la emisión de resoluciones finales verificables mediante código QR.
+
+A diferencia de los portales meramente informativos, SETC organiza cada gestión en cinco etapas visibles en tiempo real tanto para el solicitante como para el personal interno. En la Figura \ref{fig:portal_ciudadano} se observa la pantalla inicial del portal ciudadano, desde donde se consulta el catálogo de trámites vigentes y se accede al asistente conversacional de apoyo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=15.5cm]{imagenes/portal_ciudadano.jpg}
+    \caption{Portal ciudadano y catálogo de trámites en el sistema SETC.}
+    \label{fig:portal_ciudadano}
+\end{figure}
+
+En los siguientes capítulos se detalla cómo se diseñó la plataforma, qué decisiones técnicas se tomaron para resguardar los expedientes y de qué manera se validó su funcionamiento mediante pruebas automatizadas.
+
+\section{Objetivo General}
+
+Desarrollar el Sistema de Expedientes de Trámites y Citas (SETC) como una plataforma web segura y adaptable que optimice la gestión de trámites institucionales mediante el seguimiento digital por etapas, la programación automatizada de citas, el control de acceso basado en roles y el registro de actividad en bitácora, cuidando la integridad de la información ciudadana y facilitando la operación del personal revisor.
+
+\section{Objetivos Específicos}
+
+\begin{itemize}
+    \item Diseñar una base de datos relacional normalizada y sus migraciones en Laravel 13 para modelar usuarios, roles, trámites versionados, requisitos, solicitudes, folios, documentos, revisiones, observaciones, citas, resoluciones y bitácora.
+    \item Implementar middlewares de autenticación y control de acceso en PHP 8.4 que restrinjan la consulta y modificación de cada expediente únicamente a su titular, al revisor asignado o al personal de supervisión y administración.
+    \item Construir los módulos operativos para que el ciudadano registre sus solicitudes y atienda subsanaciones en línea, mientras revisores, supervisores y administradores gestionan dictámenes y cargas de trabajo desde sus propios tableros.
+    \item Integrar un asistente conversacional basado en inteligencia artificial que oriente al usuario sobre requisitos, formatos aceptados y dudas frecuentes durante el llenado de su trámite.
+    \item Validar la confiabilidad del sistema mediante una batería de pruebas automatizadas con Pest PHP y empaquetar el entorno de ejecución en Docker.
+\end{itemize}
+
+\section{Justificación}
+
+En oficinas públicas y educativas, el manejo manual de expedientes genera cuellos de botella fáciles de reconocer: filas extensas en horarios restringidos, captura repetida de datos, acumulación de papel y pérdida de tiempo buscando carpetas físicas. Según lineamientos de mejora regulatoria y gobierno digital \cite{conamer_tramites, oecd_egov}, trasladar estos flujos a plataformas trazables reduce traslados innecesarios y aporta certeza sobre los tiempos de respuesta.
+
+Contar con una herramienta centralizada como SETC atiende el problema desde dos frentes. Para el ciudadano, significa poder iniciar su trámite desde cualquier navegador, subir sus archivos sin imprimir copias extra, corregir un documento observado sin empezar de cero y descargar su resolución con un código QR verificable. Para la institución, representa orden en la asignación de cargas entre revisores, resguardo histórico de versiones y una bitácora clara que respalda cada dictamen emitido bajo principios de protección de datos personales \cite{lgpdppso_mexico}.
+
+\section{Alcance y Limitaciones}
+
+\subsection{Alcance}
+
+El proyecto cubre el ciclo completo de un trámite administrativo dentro de una aplicación web responsiva:
+
+\begin{itemize}
+    \item \textbf{Autenticación y perfiles de usuario:} Registro de cuentas ciudadanas, inicio de sesión, recuperación de contraseña y separación operativa de cuatro roles (Ciudadano, Revisor Técnico, Supervisor y Administrador).
+    \item \textbf{Ventanilla digital y seguimiento en cinco fases:} Alta de solicitudes con generación atómica de folio único (\texttt{SETC-YYYY-XXXXX}), carga de requisitos en PDF, revisión por documento, flujo de observaciones y subsanaciones, dictamen y resolución final.
+    \item \textbf{Citas presenciales con código QR:} Reserva de fecha y horario sin empalmes, emisión de pase digital descargable y validación rápida en ventanilla.
+    \item \textbf{Asistente de inteligencia artificial:} Widget de chat disponible durante la navegación para responder preguntas sobre requisitos, tamaños de archivo y pasos del proceso.
+    \item \textbf{Seguridad y auditoría:} Validación de permisos mediante \texttt{CheckRole} y \texttt{VerificarAccesoSolicitud}, además de registro de movimientos en la tabla \texttt{bitacora} y exportación a CSV.
+\end{itemize}
+
+\subsection{Limitaciones}
+
+Por el enfoque académico y el alcance definido para esta versión, el sistema contempla las siguientes fronteras:
+
+\begin{itemize}
+    \item No incluye pasarela de pagos en línea; cuando un trámite requiere pago de derechos, su comprobación se gestiona de forma externa o presencial.
+    \item No integra servicios de firma electrónica avanzada (como e.firma o FIEL).
+    \item Funciona vía navegador web en equipos de escritorio y móviles, sin aplicación móvil nativa dedicada.
+    \item No realiza envíos automáticos por SMS ni WhatsApp; las notificaciones de avance se consultan dentro del portal y la recuperación de contraseña opera por correo electrónico.
+    \item Los documentos adjuntos deben entregarse exclusivamente en formato PDF y no superar los 10 MB por archivo.
+    \item La disponibilidad del servicio depende del servidor y la red institucional donde se despliegue el contenedor.
+\end{itemize}
+
+\section{Estado del Arte}
+
+Antes de definir la arquitectura de SETC, se revisaron iniciativas y referentes actuales vinculados con la digitalización gubernamental, la gestión documental y el control de accesos en plataformas web.
+
+En el plano institucional, los diagnósticos sobre gobierno digital impulsados por la OCDE \cite{oecd_egov} señalan que la modernización de los servicios públicos no consiste únicamente en digitalizar formularios, sino en rediseñar el flujo completo alrededor del ciudadano para que pueda dar seguimiento puntual a sus solicitudes y reducir la opacidad en los tiempos de atención. En México, la Comisión Nacional de Mejora Regulatoria (CONAMER) \cite{conamer_tramites} promueve la simplificación de trámites mediante expedientes únicos y ventanillas digitales que eviten solicitar repetidamente la misma documentación.
+
+En cuanto al soporte documental, el estándar ISO 32000-2 \cite{iso32000_pdf} consolidó al formato PDF como el medio habitual para intercambiar documentos oficiales conservando su diseño original en cualquier dispositivo. Complementariamente, la simbología de códigos QR definida en ISO/IEC 18004 \cite{iso18004_qr} se ha vuelto común en comprobantes de citas, constancias y resoluciones gubernamentales porque permite verificar autenticidad en segundos con cualquier cámara o lector sin capturar folios largos manualmente.
+
+Respecto a la seguridad de la información, el modelo de Control de Acceso Basado en Roles (RBAC) estandarizado por el NIST \cite{nist_rbac} sigue siendo la referencia más utilizada en sistemas administrativos multiusuario, ya que agrupa permisos por función institucional en lugar de asignarlos de forma aislada. A esto se suman los marcos normativos de protección de datos en México (LGPDPPP y LFPDPPP) \cite{lgpdppso_mexico, lfpdppp_mexico} y los controles de gestión de seguridad de la norma ISO/IEC 27001 \cite{iso27001_std}, que exigen trazabilidad de accesos y resguardo adecuado de archivos personales.
+
+Finalmente, en el desarrollo de aplicaciones web administrativas, frameworks modernos como Laravel \cite{laravel_docs} sobre PHP 8.4 \cite{php_manual} combinan el patrón MVC con mapeo objeto-relacional (Eloquent), protección contra inyección SQL y XSS, y herramientas de pruebas automatizadas como Pest PHP \cite{pestphp_docs}, lo que permite construir sistemas mantenibles en ciclos ágiles cortos.
+
+\section{Resumen del Estado del Arte}
+
+La Tabla \ref{tab:estado_arte} sintetiza los principales referentes técnicos y normativos analizados, destacando su aporte directo al diseño de SETC.
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{
+\small
+\begin{tabular}{|L{3.4cm}|L{2.8cm}|L{3.2cm}|L{3.5cm}|L{4.8cm}|}
+\hline
+\textbf{Referente / Estándar} & \textbf{Autor / Organismo} & \textbf{Área} & \textbf{Enfoque principal} & \textbf{Aporte a SETC} \\
+\hline
+Digital Government Review & OCDE (2024) \cite{oecd_egov} & Gobierno digital & Servicios públicos centrados en el ciudadano & Fundamenta la línea de tiempo en 5 fases y la transparencia del estado del expediente. \\
+\hline
+Simplificación de Trámites & CONAMER (2024) \cite{conamer_tramites} & Mejora regulatoria & Ventanilla única y reducción de cargas & Inspira la centralización de requisitos y el versionado de trámites sin duplicar entregas. \\
+\hline
+Modelo RBAC (NIST) & Ferraiolo et al. (2001) \cite{nist_rbac} & Seguridad de acceso & Permisos agrupados por rol institucional & Base para los cuatro roles de SETC y los middlewares \texttt{CheckRole} y \texttt{VerificarAccesoSolicitud}. \\
+\hline
+PDF 2.0 y Códigos QR & ISO 32000-2 / ISO 18004 \cite{iso32000_pdf, iso18004_qr} & Gestión documental & Integridad visual y verificación rápida & Respalda el uso obligatorio de PDF validado y pases/resoluciones con código QR. \\
+\hline
+LGPDPPP / ISO 27001 & Congreso México / ISO \cite{lgpdppso_mexico, iso27001_std} & Protección de datos & Privacidad, resguardo y trazabilidad & Motiva el almacenamiento privado de archivos y el registro de acciones en \texttt{bitacora}. \\
+\hline
+\end{tabular}
+}
+\caption{Resumen comparativo de referentes del estado del arte.}
+\label{tab:estado_arte}
+\end{table}
+
+\section{Planteamiento del Problema}
+
+En muchas oficinas de atención ciudadana, la recepción de trámites sigue dependiendo de entregas físicas en ventanilla o de herramientas aisladas como hojas de cálculo y correos electrónicos. Esa forma de trabajo provoca tres problemas recurrentes: primero, el ciudadano carece de visibilidad sobre el avance real de su solicitud y debe acudir o llamar solo para preguntar en qué etapa va; segundo, los expedientes en papel ocupan espacio, se deterioran o se extravían y obligan a repetir capturas; tercero, sin un tablero centralizado, la carga de revisión se reparte de manera desigual entre el personal y no queda un historial confiable de quién aprobó, observó o modificó cada documento.
+
+Frente a este escenario surge la necesidad de implementar un sistema web unificado capaz de ordenar el ciclo completo —desde el registro del trámite y la revisión documental hasta la programación de citas y la entrega de la resolución final— manteniendo reglas estrictas de acceso por perfil y trazabilidad continua de cada movimiento.

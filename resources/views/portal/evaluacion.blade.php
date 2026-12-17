@@ -15,14 +15,14 @@
 <div class="flex flex-col w-full gap-space-lg">
 
     {{-- EXPEDIENTE HEADER --}}
-    <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 lg:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+    <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 lg:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-primary-container text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
                 <span class="material-symbols-outlined text-2xl text-blue-200">folder_open</span>
             </div>
             <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300">
+                    <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab]">
                         {{ $solicitud->folio?->Codigo_Folio ?? 'EXP-' . str_pad($solicitud->ID_Solicitud, 5, '0', STR_PAD_LEFT) }}
                     </span>
                     <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
@@ -40,7 +40,7 @@
                         </span>
                     @endif
                 </div>
-                <h1 class="text-xl lg:text-2xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                <h1 class="text-xl lg:text-2xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                     Mesa de Dictamen y Calificacion Juridica
                 </h1>
                 <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -59,13 +59,13 @@
             @if($solicitud->resoluciones->isNotEmpty() && (auth()->user()?->esAdministrador() || auth()->user()?->esSupervisor()))
                 <a href="{{ route('portal.resoluciones.pdf', $solicitud->ID_Solicitud) }}"
                    target="_blank"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#001229] dark:bg-blue-600 hover:bg-[#00224d] dark:hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs">
+                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#69152b] dark:bg-[#9f2241] hover:bg-[#7a1932] dark:hover:bg-[#b5284c] text-white text-xs font-semibold transition-colors shadow-xs">
                     <span class="material-symbols-outlined text-base">picture_as_pdf</span>
                     <span>Resolución PDF</span>
                 </a>
             @endif
             @if(auth()->user()?->esAdministrador() || auth()->user()?->esSupervisor())
-                <a href="{{ route('portal.auditoria') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white dark:bg-[#0a1626] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition-colors">
+                <a href="{{ route('portal.auditoria') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white dark:bg-[#1a0f14] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition-colors">
                     <span class="material-symbols-outlined text-base text-purple-600 dark:text-purple-400">policy</span>
                     <span>Bitacora</span>
                 </a>
@@ -75,15 +75,15 @@
 
     {{-- BANNER DE SOLO LECTURA INMUTABLE --}}
     @if ($esSoloLectura ?? false)
-        <div class="p-4 rounded-xl bg-[#0a1626] text-white border border-slate-800 flex items-center justify-between shadow-sm">
+        <div class="p-4 rounded-xl bg-[#1a0f14] text-white border border-slate-800 flex items-center justify-between shadow-sm">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
+                <div class="w-9 h-9 rounded-lg bg-[#9f2241]/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
                     <span class="material-symbols-outlined text-xl">lock</span>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold text-white tracking-wide uppercase">Expediente Concluido &mdash; Modo de Solo Lectura</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0051d5] text-white">Visualizacion sin modificar</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#9f2241] text-white">Visualizacion sin modificar</span>
                     </div>
                     <p class="text-[11px] text-slate-300 mt-0.5">
                         Este expediente se encuentra formalmente dictaminado o resuelto. Esta habilitado estrictamente para su visualizacion y auditoria sin opciones de modificacion.
@@ -196,14 +196,14 @@
         <div class="xl:col-span-7 flex flex-col gap-space-md">
 
             {{-- VISOR INTERACTIVO DE DOCUMENTOS --}}
-            <div id="visor-recaudos" class="p-5 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col gap-4">
+            <div id="visor-recaudos" class="p-5 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col gap-4">
                 {{-- Selector de pestañas de recaudos --}}
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-2 rounded-xl">
                     <div class="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0">
                         @forelse($solicitud->documentos as $idx => $doc)
                             <button type="button"
                                     @click="selectDoc({{ $idx }})"
-                                    :class="activeIndex === {{ $idx }} ? 'bg-white dark:bg-slate-700 text-[#0051d5] dark:text-blue-400 shadow-xs font-bold ring-1 ring-blue-200 dark:ring-blue-900' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/50'"
+                                    :class="activeIndex === {{ $idx }} ? 'bg-white dark:bg-slate-700 text-[#9f2241] dark:text-[#e5b869] shadow-xs font-bold ring-1 ring-blue-200 dark:ring-blue-900' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/50'"
                                     class="px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all shrink-0 cursor-pointer">
                                 <span class="material-symbols-outlined text-sm">picture_as_pdf</span>
                                 <span class="truncate max-w-[140px]">{{ $doc->requisito?->Nombre ?? 'Doc #' . ($idx + 1) }}</span>
@@ -218,7 +218,7 @@
                     <div class="flex items-center gap-1.5 shrink-0 ml-auto" x-show="activeDoc?.tiene_archivo">
                         <a :href="activeDoc?.archivo_url"
                            target="_blank"
-                           class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0051d5] text-xs font-semibold transition-colors"
+                           class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#fdf2f5] hover:bg-[#f9e6ec] text-[#9f2241] text-xs font-semibold transition-colors"
                            title="Abrir en pestaña nueva a pantalla completa">
                             <span class="material-symbols-outlined text-sm">open_in_new</span>
                             <span class="hidden sm:inline">Pantalla Completa</span>
@@ -235,7 +235,7 @@
                 {{-- Ficha del Documento Activo --}}
                 <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
                     <div class="flex items-center gap-2 min-w-0">
-                        <span class="font-bold text-[#001229] dark:text-white truncate" x-text="activeDoc?.nombre"></span>
+                        <span class="font-bold text-[#69152b] dark:text-white truncate" x-text="activeDoc?.nombre"></span>
                         <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" x-text="activeDoc?.formato || 'PDF'"></span>
                     </div>
                     <div class="flex items-center gap-2 text-slate-500 text-[11px]">
@@ -244,7 +244,7 @@
                         <span class="font-semibold"
                               :class="{
                                   'text-emerald-700 dark:text-emerald-400': activeDoc?.estado === 'Aprobado',
-                                  'text-blue-700 dark:text-blue-400': activeDoc?.estado === 'Subsanado',
+                                  'text-[#7a1932] dark:text-[#e5b869]': activeDoc?.estado === 'Subsanado',
                                   'text-amber-700 dark:text-amber-400': activeDoc?.estado === 'Observado',
                                   'text-rose-700 dark:text-rose-400': activeDoc?.estado === 'Rechazado',
                                   'text-slate-600 dark:text-slate-400': activeDoc?.estado !== 'Aprobado' && activeDoc?.estado !== 'Subsanado' && activeDoc?.estado !== 'Observado' && activeDoc?.estado !== 'Rechazado'
@@ -254,16 +254,16 @@
                 </div>
 
                 {{-- Selector de Versiones (si el ciudadano subsanó y cargó una nueva versión) --}}
-                <div x-show="activeDoc?.versiones?.length > 1" class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 text-xs">
-                    <span class="font-bold text-blue-900 dark:text-blue-200 flex items-center gap-1.5 text-[11px]">
-                        <span class="material-symbols-outlined text-sm text-[#0051d5]">history</span>
+                <div x-show="activeDoc?.versiones?.length > 1" class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-[#fdf2f5]/70 dark:bg-[#2a151d] border border-[#e8c6d0] dark:border-blue-900 text-xs">
+                    <span class="font-bold text-blue-900 dark:text-[#f7ebd4] flex items-center gap-1.5 text-[11px]">
+                        <span class="material-symbols-outlined text-sm text-[#9f2241]">history</span>
                         Historial de Versiones del Documento:
                     </span>
                     <div class="flex items-center gap-1.5">
                         <template x-for="ver in activeDoc?.versiones" :key="ver.id">
                             <button type="button"
                                     @click="setVersion(ver.url)"
-                                    :class="(currentIframeUrl === ver.url || (!currentIframeUrl && ver.numero === activeDoc?.versiones?.length)) ? 'bg-[#0051d5] text-white shadow-xs font-bold' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'"
+                                    :class="(currentIframeUrl === ver.url || (!currentIframeUrl && ver.numero === activeDoc?.versiones?.length)) ? 'bg-[#9f2241] text-white shadow-xs font-bold' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'"
                                     class="px-2.5 py-1 rounded-md text-[11px] transition-all cursor-pointer">
                                 <span x-text="ver.numero === 1 ? 'v1 (Original)' : 'v' + ver.numero + ' (Subsanación)'"></span>
                             </button>
@@ -300,10 +300,10 @@
             </div>
 
             {{-- LISTA Y CALIFICACION DE DOCUMENTOS INDIVIDUALES --}}
-            <div class="bg-white dark:bg-[#111f33] p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+            <div class="bg-white dark:bg-[#22141a] p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                     <div>
-                        <h2 class="text-base font-bold text-[#001229] dark:text-white">Recaudos Aportados por el Ciudadano</h2>
+                        <h2 class="text-base font-bold text-[#69152b] dark:text-white">Recaudos Aportados por el Ciudadano</h2>
                         <p class="text-xs text-slate-500 mt-0.5">
                             @if ($esSoloLectura ?? false)
                                 Visualizacion inmutable del estado de cada recaudo (modo auditoria).
@@ -325,8 +325,8 @@
                                     <div class="flex items-center gap-2">
                                         <button type="button"
                                                 @click="selectDoc({{ $index }})"
-                                                class="text-left font-semibold text-xs text-slate-900 dark:text-slate-100 hover:text-[#0051d5] dark:hover:text-blue-400 flex items-center gap-1.5 transition-colors cursor-pointer">
-                                            <span class="material-symbols-outlined text-base text-blue-600">visibility</span>
+                                                class="text-left font-semibold text-xs text-slate-900 dark:text-slate-100 hover:text-[#9f2241] dark:hover:text-[#e5b869] flex items-center gap-1.5 transition-colors cursor-pointer">
+                                            <span class="material-symbols-outlined text-base text-[#9f2241]">visibility</span>
                                             <span>{{ $doc->requisito?->Nombre ?? 'Documento Normativo #' . $doc->ID_Documento }}</span>
                                         </button>
                                     </div>
@@ -342,7 +342,7 @@
                                         @endif
                                     </div>
                                 </div>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border {{ $doc->Estado_Doc === 'Aprobado' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ($doc->Estado_Doc === 'Subsanado' ? 'bg-blue-50 text-blue-700 border-blue-200 ring-2 ring-blue-400/20' : ($doc->Estado_Doc === 'Observado' ? 'bg-amber-50 text-amber-800 border-amber-200' : ($doc->Estado_Doc === 'Rechazado' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-slate-100 text-slate-700 border-slate-200'))) }}">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border {{ $doc->Estado_Doc === 'Aprobado' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ($doc->Estado_Doc === 'Subsanado' ? 'bg-[#fdf2f5] text-[#7a1932] border-[#e8c6d0] ring-2 ring-blue-400/20' : ($doc->Estado_Doc === 'Observado' ? 'bg-amber-50 text-amber-800 border-amber-200' : ($doc->Estado_Doc === 'Rechazado' ? 'bg-rose-50 text-rose-800 border-rose-200' : 'bg-slate-100 text-slate-700 border-slate-200'))) }}">
                                     @if($doc->Estado_Doc === 'Subsanado')
                                         <span class="material-symbols-outlined text-[13px] inline-block align-middle mr-0.5">published_with_changes</span>
                                     @endif
@@ -420,14 +420,14 @@
                 $todasObservaciones = $solicitud->asignaciones->flatMap->revisiones->flatMap->observaciones;
             @endphp
             @if($todasObservaciones->isNotEmpty())
-                <div class="bg-white dark:bg-[#111f33] p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="bg-white dark:bg-[#22141a] p-5 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                         <div class="flex items-center gap-2">
                             <div class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center">
                                 <span class="material-symbols-outlined text-base">published_with_changes</span>
                             </div>
                             <div>
-                                <h2 class="text-base font-bold text-[#001229] dark:text-white">Historial de Observaciones y Subsanaciones</h2>
+                                <h2 class="text-base font-bold text-[#69152b] dark:text-white">Historial de Observaciones y Subsanaciones</h2>
                                 <p class="text-xs text-slate-500 mt-0.5">Requerimientos técnicos formulados y respuestas ingresadas por el ciudadano.</p>
                             </div>
                         </div>
@@ -472,13 +472,13 @@
                                                         $targetVerUrl = route('portal.documentos.archivo', $resp->versionDoc->ID_Documento) . '?version_id=' . $resp->versionDoc->ID_Version_Doc;
                                                     @endphp
                                                     <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-                                                        <span class="material-symbols-outlined text-sm text-[#0051d5]">attach_file</span>
+                                                        <span class="material-symbols-outlined text-sm text-[#9f2241]">attach_file</span>
                                                         <span class="text-slate-600 dark:text-slate-400">Archivo subsanado adjunto:</span>
-                                                        <span class="font-semibold text-[#0051d5] dark:text-blue-400">{{ $resp->versionDoc->Nombre_Original }}</span>
+                                                        <span class="font-semibold text-[#9f2241] dark:text-[#e5b869]">{{ $resp->versionDoc->Nombre_Original }}</span>
                                                         @if($targetDocIdx !== false)
                                                             <button type="button"
                                                                     @click="selectDoc({{ $targetDocIdx }}); setVersion('{{ $targetVerUrl }}'); document.getElementById('visor-recaudos')?.scrollIntoView({ behavior: 'smooth' });"
-                                                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-[#0051d5] font-semibold border border-blue-200 transition-colors cursor-pointer">
+                                                                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#fdf2f5] hover:bg-[#f9e6ec] text-[#9f2241] font-semibold border border-[#e8c6d0] transition-colors cursor-pointer">
                                                                 <span class="material-symbols-outlined text-xs">visibility</span>
                                                                 <span>Ver documento subsanado</span>
                                                             </button>
@@ -536,13 +536,13 @@
                 $permitirRechazadoEval = $todosCalificadosEvalInit && ($observadosEvalInit > 0 || $rechazadosEvalInit > 0);
                 $decisionInicialEval = $permitirAprobadoEval ? 'Aprobado' : ($permitirObservadoEval ? 'Observado' : ($permitirRechazadoEval ? 'Rechazado' : ''));
             @endphp
-            <div class="bg-white dark:bg-[#111f33] p-5 lg:p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col gap-5"
+            <div class="bg-white dark:bg-[#22141a] p-5 lg:p-6 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col gap-5"
                  x-data="{
                      activeTab: '{{ $tabInicialEval }}',
                      decision: '{{ $decisionInicialEval }}'
                  }">
                 <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
-                    <h2 class="text-base font-bold text-[#001229] dark:text-white">
+                    <h2 class="text-base font-bold text-[#69152b] dark:text-white">
                         @if ($tieneResolucion ?? $solicitud->resoluciones->isNotEmpty())
                             Registro Inmutable del Dictamen
                         @elseif ($soloFormalizacionSupervisor)
@@ -646,13 +646,13 @@
                             <div class="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
                                 <button type="button"
                                         @click="activeTab = 'dictamen'"
-                                        :class="activeTab === 'dictamen' ? 'bg-white dark:bg-slate-700 text-[#0051d5] dark:text-blue-400 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400'"
+                                        :class="activeTab === 'dictamen' ? 'bg-white dark:bg-slate-700 text-[#9f2241] dark:text-[#e5b869] font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400'"
                                         class="flex-1 py-1.5 px-3 rounded-md text-xs transition-all cursor-pointer text-center">
                                     Dictamen Técnico
                                 </button>
                                 <button type="button"
                                         @click="activeTab = 'resolucion'"
-                                        :class="activeTab === 'resolucion' ? 'bg-white dark:bg-slate-700 text-[#0051d5] dark:text-blue-400 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400'"
+                                        :class="activeTab === 'resolucion' ? 'bg-white dark:bg-slate-700 text-[#9f2241] dark:text-[#e5b869] font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400'"
                                         class="flex-1 py-1.5 px-3 rounded-md text-xs transition-all cursor-pointer text-center">
                                     Resolución Final
                                 </button>
@@ -677,9 +677,9 @@
                                       class="space-y-4"
                                       x-data="{ sentido: '{{ $solicitud->Estado_Solicitud === 'Rechazado' ? 'Desfavorable' : 'Favorable' }}' }">
                                     @csrf
-                                    <div class="p-3 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl space-y-1">
-                                        <span class="font-bold text-xs text-[#001229] dark:text-white flex items-center gap-1.5">
-                                            <span class="material-symbols-outlined text-[#0051d5] text-base">gavel</span>
+                                    <div class="p-3 bg-[#fdf2f5]/70 dark:bg-[#2a151d] border border-[#e8c6d0] dark:border-[#bc955b]/40 rounded-xl space-y-1">
+                                        <span class="font-bold text-xs text-[#69152b] dark:text-white flex items-center gap-1.5">
+                                            <span class="material-symbols-outlined text-[#9f2241] text-base">gavel</span>
                                             Formalización de Resolución Oficial
                                         </span>
                                         <p class="text-[11px] text-slate-600 dark:text-slate-400">
@@ -692,7 +692,7 @@
                                             Sentido de la Resolución <span class="text-rose-500">*</span>
                                         </label>
                                         <select name="tipo_resolucion" id="tipo_resolucion" x-model="sentido" required
-                                                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                                                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                                             @if($solicitud->Estado_Solicitud !== 'Rechazado')
                                                 <option value="Favorable">Aceptado — Favorable (Aprobación Definitiva del Trámite)</option>
                                             @endif
@@ -708,10 +708,10 @@
                                                   :required="sentido === 'Desfavorable'"
                                                   :disabled="sentido !== 'Desfavorable'"
                                                   placeholder="Indique la razón del rechazo, antecedentes técnicos de la revisión y motivación jurídica..."
-                                                  class="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]"></textarea>
+                                                  class="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]"></textarea>
                                     </div>
 
-                                    <button type="submit" class="w-full h-11 bg-[#001229] hover:bg-[#0f2744] text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                                    <button type="submit" class="w-full h-11 bg-[#69152b] hover:bg-[#821b35] text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
                                         <span class="material-symbols-outlined text-base">verified</span>
                                         <span>Formalizar y Firmar Resolución Final</span>
                                     </button>
@@ -814,7 +814,7 @@
                                         <span class="font-mono text-emerald-700 font-semibold">Certificado #8941-OK</span>
                                     </div>
 
-                                    <button type="submit" :disabled="enviandoEval || !decision" class="w-full h-11 bg-primary-container hover:bg-[#1a3860] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                                    <button type="submit" :disabled="enviandoEval || !decision" class="w-full h-11 bg-primary-container hover:bg-[#821b35] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
                                         <span class="material-symbols-outlined text-base">gavel</span>
                                         <span x-text="enviandoEval ? 'Emitiendo dictamen...' : 'Emitir Dictamen y Sellar Expediente'">Emitir Dictamen y Sellar Expediente</span>
                                     </button>

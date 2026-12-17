@@ -127,31 +127,31 @@
 
     {{-- ══════════════════════════ CASO 1: CITA ACTIVA ══ --}}
     @if ($citaActiva)
-        <div class="p-6 rounded-2xl bg-blue-50 dark:bg-[#111f33] border-2 border-[#0051d5] text-slate-900 dark:text-white shadow-md space-y-4">
+        <div class="p-6 rounded-2xl bg-[#fdf2f5] dark:bg-[#22141a] border-2 border-[#9f2241] text-slate-900 dark:text-white shadow-md space-y-4">
             <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-[#0051d5] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div class="w-12 h-12 rounded-xl bg-[#9f2241] text-white flex items-center justify-center shrink-0 shadow-sm">
                     <span class="material-symbols-outlined text-2xl">event_available</span>
                 </div>
                 <div class="flex-1 min-w-0 space-y-1">
-                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-[#0051d5] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#f9e6ec] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-bold uppercase tracking-wider">
                         Cita Activa en Curso
                     </span>
-                    <h2 class="text-lg font-bold text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                    <h2 class="text-lg font-bold text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                         Ya cuentas con una cita programada
                     </h2>
                     <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                         Por normativa institucional, <strong>solo puedes tener una cita activa a la vez</strong>. Tienes un turno reservado para el
-                        <strong class="text-[#0051d5] dark:text-blue-400 capitalize">{{ \Carbon\Carbon::parse($citaActiva->Fecha)->translatedFormat('l, d \d\e F \d\e Y') }}</strong>
-                        a las <strong class="text-[#0051d5] dark:text-blue-400">{{ substr((string)$citaActiva->Hora, 0, 5) }} hrs</strong>
+                        <strong class="text-[#9f2241] dark:text-[#e5b869] capitalize">{{ \Carbon\Carbon::parse($citaActiva->Fecha)->translatedFormat('l, d \d\e F \d\e Y') }}</strong>
+                        a las <strong class="text-[#9f2241] dark:text-[#e5b869]">{{ substr((string)$citaActiva->Hora, 0, 5) }} hrs</strong>
                         @if($citaActiva->solicitud)
                             (Expediente: <span class="font-mono font-bold">{{ $citaActiva->solicitud->folio?->Codigo_Folio ?? 'EXP-'.$citaActiva->solicitud->ID_Solicitud }}</span>).
                         @endif
                     </p>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-blue-200 dark:border-slate-800">
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#e8c6d0] dark:border-slate-800">
                 <a href="{{ route('citas.pase', $citaActiva->ID_Citas) }}"
-                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0051d5] hover:bg-[#003ea8] text-white text-xs font-semibold shadow-xs transition-colors">
+                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#9f2241] hover:bg-[#7a1932] text-white text-xs font-semibold shadow-xs transition-colors">
                     <span class="material-symbols-outlined text-base">qr_code</span>
                     <span>Ver Mi Pase Digital Actual</span>
                 </a>
@@ -189,7 +189,7 @@
                 </div>
             </div>
             <div class="pt-3 border-t border-amber-200/80 dark:border-amber-800/80 flex items-center gap-3">
-                <a href="{{ route('expedientes.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#001229] dark:bg-blue-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-blue-700 transition-colors">
+                <a href="{{ route('expedientes.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#69152b] dark:bg-[#9f2241] text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-[#b5284c] transition-colors">
                     <span class="material-symbols-outlined text-sm">folder_open</span>
                     <span>Consultar Estado de Mis Expedientes</span>
                 </a>
@@ -202,27 +202,27 @@
     @if (! $citaActiva && $solicitudes->isNotEmpty())
 
         {{-- Banner de plazo --}}
-        <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 flex items-start gap-3.5 shadow-xs">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-[#0051d5] dark:text-blue-300 flex items-center justify-center shrink-0">
+        <div class="p-4 rounded-2xl bg-[#fdf2f5] dark:bg-[#2a151d] border border-[#e8c6d0] dark:border-[#bc955b]/40 flex items-start gap-3.5 shadow-xs">
+            <div class="w-10 h-10 rounded-xl bg-[#f9e6ec] dark:bg-blue-900/60 text-[#9f2241] dark:text-[#f0d8ab] flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-2xl">verified</span>
             </div>
             <div class="space-y-0.5">
-                <h3 class="text-sm font-bold text-[#001229] dark:text-white">Documentación Aprobada • Ventana de Agendamiento Activa</h3>
+                <h3 class="text-sm font-bold text-[#69152b] dark:text-white">Documentación Aprobada • Ventana de Agendamiento Activa</h3>
                 <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                    Tienes hasta el <strong class="text-[#0051d5] dark:text-blue-400">{{ \Carbon\Carbon::parse($maxFecha)->translatedFormat('d \d\e F \d\e Y') }}</strong> para agendar tu cita (15 días desde la aprobación del revisor).
+                    Tienes hasta el <strong class="text-[#9f2241] dark:text-[#e5b869]">{{ \Carbon\Carbon::parse($maxFecha)->translatedFormat('d \d\e F \d\e Y') }}</strong> para agendar tu cita (15 días desde la aprobación del revisor).
                 </p>
             </div>
         </div>
 
         {{-- ══════ HEADER + STEPPER ══ --}}
-        <div class="relative overflow-hidden rounded-2xl bg-white dark:bg-[#111f33] border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs">
-            <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#eff4ff] dark:bg-blue-950/20 blur-3xl pointer-events-none"></div>
+        <div class="relative overflow-hidden rounded-2xl bg-white dark:bg-[#22141a] border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs">
+            <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d]/20 blur-3xl pointer-events-none"></div>
             <div class="relative z-10 space-y-2 mb-7">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">
                     <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
                     <span>Módulo de Gestión de Turnos Ciudadanos</span>
                 </div>
-                <h1 class="text-2xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                <h1 class="text-2xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                     Agenda tu turno presencial
                 </h1>
                 <p class="text-sm text-[#44474d] dark:text-slate-400">
@@ -237,7 +237,7 @@
                 <div class="flex flex-col items-center flex-1">
                     {{-- Círculo --}}
                     <div :class="step > 1 ? 'bg-emerald-500 border-emerald-500 text-white shadow-emerald-200 dark:shadow-emerald-900' :
-                                 (step === 1 ? 'bg-[#0051d5] border-[#0051d5] text-white shadow-blue-200 dark:shadow-blue-900 ring-4 ring-[#0051d5]/20' :
+                                 (step === 1 ? 'bg-[#9f2241] border-[#9f2241] text-white shadow-blue-200 dark:shadow-blue-900 ring-4 ring-[#9f2241]/20' :
                                  'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-400 dark:text-slate-500')"
                          class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 transition-all duration-300 shadow-md z-10">
                         <span class="material-symbols-outlined text-lg" x-text="step > 1 ? 'check' : 'looks_one'">looks_one</span>
@@ -245,17 +245,17 @@
                     {{-- Etiqueta --}}
                     <div class="mt-2 text-center px-1">
                         <span class="block text-[10px] font-bold uppercase tracking-wider transition-colors"
-                              :class="step > 1 ? 'text-emerald-600 dark:text-emerald-400' : (step === 1 ? 'text-[#0051d5] dark:text-blue-400' : 'text-slate-400')"
+                              :class="step > 1 ? 'text-emerald-600 dark:text-emerald-400' : (step === 1 ? 'text-[#9f2241] dark:text-[#e5b869]' : 'text-slate-400')"
                               x-text="step > 1 ? '✓ Completado' : 'Paso 1'"></span>
                         <span class="block text-xs font-semibold leading-tight mt-0.5 transition-colors"
-                              :class="step >= 1 ? 'text-[#001229] dark:text-white' : 'text-slate-400 dark:text-slate-500'">Modalidad y<br>Expediente</span>
+                              :class="step >= 1 ? 'text-[#69152b] dark:text-white' : 'text-slate-400 dark:text-slate-500'">Modalidad y<br>Expediente</span>
                     </div>
                 </div>
 
                 {{-- Línea 1→2 --}}
                 <div class="flex-1 mt-5 px-1">
                     <div class="h-0.5 w-full relative overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                        <div :class="step > 1 ? 'w-full bg-emerald-500' : 'w-0 bg-[#0051d5]'"
+                        <div :class="step > 1 ? 'w-full bg-emerald-500' : 'w-0 bg-[#9f2241]'"
                              class="absolute inset-0 h-full transition-all duration-500 rounded-full"></div>
                     </div>
                 </div>
@@ -263,40 +263,40 @@
                 {{-- ── PASO 2 ── --}}
                 <div class="flex flex-col items-center flex-1">
                     <div :class="step > 2 ? 'bg-emerald-500 border-emerald-500 text-white shadow-emerald-200 dark:shadow-emerald-900' :
-                                 (step === 2 ? 'bg-[#0051d5] border-[#0051d5] text-white shadow-blue-200 dark:shadow-blue-900 ring-4 ring-[#0051d5]/20' :
+                                 (step === 2 ? 'bg-[#9f2241] border-[#9f2241] text-white shadow-blue-200 dark:shadow-blue-900 ring-4 ring-[#9f2241]/20' :
                                  'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-400 dark:text-slate-500')"
                          class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 transition-all duration-300 shadow-md z-10">
                         <span class="material-symbols-outlined text-lg" x-text="step > 2 ? 'check' : 'looks_two'">looks_two</span>
                     </div>
                     <div class="mt-2 text-center px-1">
                         <span class="block text-[10px] font-bold uppercase tracking-wider transition-colors"
-                              :class="step > 2 ? 'text-emerald-600 dark:text-emerald-400' : (step === 2 ? 'text-[#0051d5] dark:text-blue-400' : 'text-slate-400')"
+                              :class="step > 2 ? 'text-emerald-600 dark:text-emerald-400' : (step === 2 ? 'text-[#9f2241] dark:text-[#e5b869]' : 'text-slate-400')"
                               x-text="step > 2 ? '✓ Completado' : 'Paso 2'"></span>
                         <span class="block text-xs font-semibold leading-tight mt-0.5 transition-colors"
-                              :class="step >= 2 ? 'text-[#001229] dark:text-white' : 'text-slate-400 dark:text-slate-500'">Fecha y<br>Horario</span>
+                              :class="step >= 2 ? 'text-[#69152b] dark:text-white' : 'text-slate-400 dark:text-slate-500'">Fecha y<br>Horario</span>
                     </div>
                 </div>
 
                 {{-- Línea 2→3 --}}
                 <div class="flex-1 mt-5 px-1">
                     <div class="h-0.5 w-full relative overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                        <div :class="step > 2 ? 'w-full bg-emerald-500' : 'w-0 bg-[#0051d5]'"
+                        <div :class="step > 2 ? 'w-full bg-emerald-500' : 'w-0 bg-[#9f2241]'"
                              class="absolute inset-0 h-full transition-all duration-500 rounded-full"></div>
                     </div>
                 </div>
 
                 {{-- ── PASO 3 ── --}}
                 <div class="flex flex-col items-center flex-1">
-                    <div :class="step === 3 ? 'bg-[#0051d5] border-[#0051d5] text-white shadow-blue-200 dark:shadow-blue-900 ring-4 ring-[#0051d5]/20' :
+                    <div :class="step === 3 ? 'bg-[#9f2241] border-[#9f2241] text-white shadow-blue-200 dark:shadow-blue-900 ring-4 ring-[#9f2241]/20' :
                                  'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-400 dark:text-slate-500'"
                          class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-sm shrink-0 transition-all duration-300 shadow-md z-10">
                         <span class="material-symbols-outlined text-lg">looks_3</span>
                     </div>
                     <div class="mt-2 text-center px-1">
                         <span class="block text-[10px] font-bold uppercase tracking-wider transition-colors"
-                              :class="step === 3 ? 'text-[#0051d5] dark:text-blue-400' : 'text-slate-400'">Paso 3</span>
+                              :class="step === 3 ? 'text-[#9f2241] dark:text-[#e5b869]' : 'text-slate-400'">Paso 3</span>
                         <span class="block text-xs font-semibold leading-tight mt-0.5 transition-colors"
-                              :class="step === 3 ? 'text-[#001229] dark:text-white' : 'text-slate-400 dark:text-slate-500'">Pase Digital<br>y QR</span>
+                              :class="step === 3 ? 'text-[#69152b] dark:text-white' : 'text-slate-400 dark:text-slate-500'">Pase Digital<br>y QR</span>
                     </div>
                 </div>
 
@@ -320,22 +320,22 @@
                  class="space-y-6">
 
                 {{-- 1. Modalidad --}}
-                <div class="bg-white dark:bg-[#111f33] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="bg-white dark:bg-[#22141a] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                            <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">domain</span>
+                        <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                            <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">domain</span>
                             1. Modalidad de Atención
                         </h2>
-                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 font-semibold">Requerido</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] font-semibold">Requerido</span>
                     </div>
                     <div>
-                        <div class="p-4 rounded-xl border border-[#0051d5] bg-[#eff4ff]/40 dark:bg-blue-950/30 ring-2 ring-[#0051d5] transition-all space-y-2">
+                        <div class="p-4 rounded-xl border border-[#9f2241] bg-[#fdf2f5]/40 dark:bg-[#241219] ring-2 ring-[#9f2241] transition-all space-y-2">
                             <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 shadow-xs flex items-center justify-center text-[#0051d5] dark:text-blue-400 shrink-0">
+                                <div class="w-9 h-9 rounded-lg bg-white dark:bg-slate-800 shadow-xs flex items-center justify-center text-[#9f2241] dark:text-[#e5b869] shrink-0">
                                     <span class="material-symbols-outlined text-xl">apartment</span>
                                 </div>
                                 <div>
-                                    <h3 class="text-sm font-bold text-[#0b1c30] dark:text-white">Presencial en Sede Central</h3>
+                                    <h3 class="text-sm font-bold text-[#69152b] dark:text-white">Presencial en Sede Central</h3>
                                     <p class="text-xs text-[#44474d] dark:text-slate-400 leading-relaxed">
                                         Ventanilla 08 • Mesa Técnica de Obras e ITSE. Atención presencial con el especialista.
                                     </p>
@@ -346,10 +346,10 @@
                 </div>
 
                 {{-- 2. Expediente Aprobado --}}
-                <div class="bg-white dark:bg-[#111f33] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="bg-white dark:bg-[#22141a] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                            <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">folder_open</span>
+                        <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                            <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">folder_open</span>
                             2. Expediente Aprobado para el Turno
                         </h2>
                         <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -357,13 +357,13 @@
                         </span>
                     </div>
                     <div class="space-y-1.5">
-                        <label for="id_solicitud_select" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200">
+                        <label for="id_solicitud_select" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200">
                             Selecciona el expediente calificado por el revisor:
                         </label>
                         <select id="id_solicitud_select"
                                 x-model="solicitudId"
                                 @change="onSolicitudChange()"
-                                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                             @foreach ($solicitudes as $sol)
                                 <option value="{{ $sol->ID_Solicitud }}" {{ (isset($idSolicitudSeleccionada) && $idSolicitudSeleccionada == $sol->ID_Solicitud) ? 'selected' : '' }}>
                                     {{ $sol->folio?->Codigo_Folio ?? "Expediente #{$sol->ID_Solicitud}" }} — {{ $sol->versionTramite?->tipoTramite?->Nombre ?? 'Trámite' }} (Aprobado)
@@ -377,10 +377,10 @@
                 </div>
 
                 {{-- 3. Especialista Técnico Asignado Automáticamente --}}
-                <div class="bg-white dark:bg-[#111f33] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+                <div class="bg-white dark:bg-[#22141a] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                            <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">badge</span>
+                        <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                            <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">badge</span>
                             3. Especialista Asignado para la Cita
                         </h2>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800">
@@ -388,16 +388,16 @@
                         </span>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-[#eff4ff]/60 dark:bg-slate-800/60 border border-blue-100 dark:border-slate-700 flex items-center justify-between gap-4">
+                    <div class="p-4 rounded-xl bg-[#fdf2f5]/60 dark:bg-slate-800/60 border border-[#f3d4dd] dark:border-slate-700 flex items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <div class="w-11 h-11 rounded-xl bg-[#0051d5] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+                            <div class="w-11 h-11 rounded-xl bg-[#9f2241] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
                                 <span class="material-symbols-outlined text-2xl">support_agent</span>
                             </div>
                             <div class="min-w-0">
                                 <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">
                                     Revisor Técnico que calificó tus documentos
                                 </span>
-                                <h3 class="text-sm font-bold text-[#0b1c30] dark:text-white truncate" x-text="getRevisorNombre()">
+                                <h3 class="text-sm font-bold text-[#69152b] dark:text-white truncate" x-text="getRevisorNombre()">
                                     {{ $revisorDefault['nombre'] ?? 'Revisor Técnico Institucional' }}
                                 </h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400 truncate" x-text="getRevisorEmail()">
@@ -407,7 +407,7 @@
                         </div>
 
                         <div class="text-right shrink-0 hidden sm:block">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-[#0051d5] dark:text-blue-400 border border-slate-200 dark:border-slate-700 shadow-2xs" x-text="getRevisorRol()">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-[#9f2241] dark:text-[#e5b869] border border-slate-200 dark:border-slate-700 shadow-2xs" x-text="getRevisorRol()">
                                 {{ $revisorDefault['rol'] ?? 'Revisor Técnico' }}
                             </span>
                             <span class="block text-[10px] text-slate-400 dark:text-slate-500 mt-1">Ventanilla de Atención</span>
@@ -423,7 +423,7 @@
                 <button type="button"
                         @click="canStep1() && goTo(2)"
                         :disabled="!canStep1()"
-                        :class="canStep1() ? 'bg-[#0051d5] hover:bg-[#003ea8] cursor-pointer shadow-sm' : 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed opacity-60'"
+                        :class="canStep1() ? 'bg-[#9f2241] hover:bg-[#7a1932] cursor-pointer shadow-sm' : 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed opacity-60'"
                         class="w-full h-12 text-white rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
                     <span>Continuar al Paso 2 — Fecha y Horario</span>
                     <span class="material-symbols-outlined text-lg">arrow_forward</span>
@@ -450,16 +450,16 @@
                         </div>
                     </div>
                     <button type="button" @click="goTo(1)"
-                            class="text-xs text-[#0051d5] dark:text-blue-400 hover:underline flex items-center gap-1 shrink-0">
+                            class="text-xs text-[#9f2241] dark:text-[#e5b869] hover:underline flex items-center gap-1 shrink-0">
                         <span class="material-symbols-outlined text-sm">edit</span> Editar
                     </button>
                 </div>
 
                 {{-- Selector fecha + hora --}}
-                <div class="bg-white dark:bg-[#111f33] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
+                <div class="bg-white dark:bg-[#22141a] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                            <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">schedule</span>
+                        <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                            <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">schedule</span>
                             Fecha y Horario de Turno
                         </h2>
                         <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-semibold">
@@ -470,10 +470,10 @@
                     {{-- Fecha --}}
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label for="fecha_input" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200">
+                            <label for="fecha_input" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200">
                                 Fecha de la Cita
                             </label>
-                            <span class="text-[11px] text-[#0051d5] dark:text-blue-400 font-medium" x-text="'Hasta el ' + formatDateEs(getMaxFecha())"></span>
+                            <span class="text-[11px] text-[#9f2241] dark:text-[#e5b869] font-medium" x-text="'Hasta el ' + formatDateEs(getMaxFecha())"></span>
                         </div>
                         <input type="date"
                                id="fecha_input"
@@ -483,9 +483,9 @@
                                :min="getMinFecha()"
                                :max="getMaxFecha()"
                                :disabled="isWindowExpired()"
-                               class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                               class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                         <p x-show="!isWindowExpired()" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
-                            <span class="material-symbols-outlined text-xs text-[#0051d5] dark:text-blue-400">info</span>
+                            <span class="material-symbols-outlined text-xs text-[#9f2241] dark:text-[#e5b869]">info</span>
                             <span x-text="'Disponible del ' + formatDateEs(getMinFecha()) + ' al ' + formatDateEs(getMaxFecha()) + ' (no incluye hoy ni los 2 días posteriores a la aprobación).'"></span>
                         </p>
                         <p x-show="isWindowExpired()" class="text-[11px] text-rose-600 dark:text-rose-400 mt-1 font-medium">
@@ -496,7 +496,7 @@
                     {{-- Slots --}}
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <span class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200">Horarios Disponibles</span>
+                            <span class="block text-xs font-semibold text-[#69152b] dark:text-slate-200">Horarios Disponibles</span>
                             <span class="text-[11px] text-slate-400">Los turnos tomados se bloquean automáticamente</span>
                         </div>
                         <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
@@ -505,7 +505,7 @@
                                         @click="selectSlot(slot)"
                                         :disabled="isSlotOccupied(slot)"
                                         :class="{
-                                            'bg-[#001229] dark:bg-blue-600 text-white shadow-xs font-bold ring-2 ring-blue-500 cursor-pointer': hora === slot && !isSlotOccupied(slot),
+                                            'bg-[#69152b] dark:bg-[#9f2241] text-white shadow-xs font-bold ring-2 ring-blue-500 cursor-pointer': hora === slot && !isSlotOccupied(slot),
                                             'bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer': hora !== slot && !isSlotOccupied(slot),
                                             'bg-slate-100 dark:bg-slate-800/40 text-slate-400 dark:text-slate-600 cursor-not-allowed line-through opacity-60': isSlotOccupied(slot)
                                         }"
@@ -528,7 +528,7 @@
                     <button type="button"
                             @click="canStep2() && goTo(3)"
                             :disabled="!canStep2()"
-                            :class="canStep2() ? 'bg-[#0051d5] hover:bg-[#003ea8] cursor-pointer shadow-sm' : 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed opacity-60'"
+                            :class="canStep2() ? 'bg-[#9f2241] hover:bg-[#7a1932] cursor-pointer shadow-sm' : 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed opacity-60'"
                             class="flex-[2] h-12 text-white rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2">
                         <span>Ver Resumen y Pase Digital</span>
                         <span class="material-symbols-outlined text-lg">arrow_forward</span>
@@ -556,7 +556,7 @@
                                 <span class="text-xs text-emerald-700 dark:text-emerald-400 capitalize" x-text="modalidad + ' • ' + getSolicitudLabel()"></span>
                             </div>
                         </div>
-                        <button type="button" @click="goTo(1)" class="text-xs text-[#0051d5] dark:text-blue-400 hover:underline flex items-center gap-1 shrink-0">
+                        <button type="button" @click="goTo(1)" class="text-xs text-[#9f2241] dark:text-[#e5b869] hover:underline flex items-center gap-1 shrink-0">
                             <span class="material-symbols-outlined text-sm">edit</span>
                         </button>
                     </div>
@@ -568,34 +568,34 @@
                                 <span class="text-xs text-emerald-700 dark:text-emerald-400 capitalize" x-text="formatDateEs(fecha) + ' • ' + hora + ' hrs'"></span>
                             </div>
                         </div>
-                        <button type="button" @click="goTo(2)" class="text-xs text-[#0051d5] dark:text-blue-400 hover:underline flex items-center gap-1 shrink-0">
+                        <button type="button" @click="goTo(2)" class="text-xs text-[#9f2241] dark:text-[#e5b869] hover:underline flex items-center gap-1 shrink-0">
                             <span class="material-symbols-outlined text-sm">edit</span>
                         </button>
                     </div>
                 </div>
 
                 {{-- Pase Digital Preview --}}
-                <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-md relative overflow-hidden">
-                    <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#001229] via-[#0051d5] to-[#85f8c4]"></div>
+                <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-md relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#69152b] via-[#9f2241] to-[#bc955b]"></div>
 
                     <div class="p-6 space-y-6">
                         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                             <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400 text-xl">qr_code_2</span>
-                                <span class="text-sm font-bold uppercase tracking-wider text-[#001229] dark:text-white">Pase Digital de Turno — Vista Previa</span>
+                                <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869] text-xl">qr_code_2</span>
+                                <span class="text-sm font-bold uppercase tracking-wider text-[#69152b] dark:text-white">Pase Digital de Turno — Vista Previa</span>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 font-mono text-[11px] font-bold">PREVIEW</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] font-mono text-[11px] font-bold">PREVIEW</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                             {{-- QR --}}
-                            <div class="p-6 bg-[#eff4ff]/60 dark:bg-slate-800/60 border border-[#dce9ff] dark:border-slate-700 rounded-xl text-center space-y-3 shrink-0">
+                            <div class="p-6 bg-[#fdf2f5]/60 dark:bg-slate-800/60 border border-[#f8d7e0] dark:border-slate-700 rounded-xl text-center space-y-3 shrink-0">
                                 <div class="inline-block p-4 bg-white dark:bg-slate-900 rounded-xl shadow-xs border border-slate-200 dark:border-slate-700">
-                                    <span class="material-symbols-outlined text-7xl text-[#001229] dark:text-white">qr_code_2</span>
+                                    <span class="material-symbols-outlined text-7xl text-[#69152b] dark:text-white">qr_code_2</span>
                                 </div>
                                 <div>
                                     <span class="block text-xs text-slate-400 font-mono">CÓDIGO DE TURNO</span>
-                                    <span class="block text-xl font-bold font-mono text-[#001229] dark:text-white" x-text="'TURNO-' + hora.replace(':', '')">TURNO-0930</span>
+                                    <span class="block text-xl font-bold font-mono text-[#69152b] dark:text-white" x-text="'TURNO-' + hora.replace(':', '')">TURNO-0930</span>
                                 </div>
                             </div>
 
@@ -603,27 +603,27 @@
                             <div class="flex-1 w-full space-y-0 divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Ciudadano</span>
-                                    <span class="font-bold text-[#001229] dark:text-white">{{ auth()->user()->Nombre ?? auth()->user()->name }}</span>
+                                    <span class="font-bold text-[#69152b] dark:text-white">{{ auth()->user()->Nombre ?? auth()->user()->name }}</span>
                                 </div>
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Modalidad</span>
-                                    <span class="font-bold text-[#0051d5] dark:text-blue-400">Presencial en Sede Central</span>
+                                    <span class="font-bold text-[#9f2241] dark:text-[#e5b869]">Presencial en Sede Central</span>
                                 </div>
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Expediente</span>
-                                    <span class="font-bold text-[#001229] dark:text-white text-right max-w-xs truncate" x-text="getSolicitudLabel()"></span>
+                                    <span class="font-bold text-[#69152b] dark:text-white text-right max-w-xs truncate" x-text="getSolicitudLabel()"></span>
                                 </div>
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Especialista Asignado</span>
-                                    <span class="font-bold text-[#0051d5] dark:text-blue-400 text-right max-w-xs truncate" x-text="getRevisorNombre()"></span>
+                                    <span class="font-bold text-[#9f2241] dark:text-[#e5b869] text-right max-w-xs truncate" x-text="getRevisorNombre()"></span>
                                 </div>
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Fecha</span>
-                                    <span class="font-bold text-[#001229] dark:text-white capitalize" x-text="formatDateEs(fecha)"></span>
+                                    <span class="font-bold text-[#69152b] dark:text-white capitalize" x-text="formatDateEs(fecha)"></span>
                                 </div>
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Horario Asignado</span>
-                                    <span class="font-bold text-[#001229] dark:text-white" x-text="hora + ' hrs'"></span>
+                                    <span class="font-bold text-[#69152b] dark:text-white" x-text="hora + ' hrs'"></span>
                                 </div>
                                 <div class="flex items-center justify-between py-3">
                                     <span class="text-slate-500 dark:text-slate-400 text-xs">Estado</span>
@@ -632,8 +632,8 @@
                             </div>
                         </div>
 
-                        <div class="p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 rounded-lg text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
-                            <span class="material-symbols-outlined text-xs mt-0.5 text-[#0051d5] dark:text-blue-400">info</span>
+                        <div class="p-3 bg-[#fdf2f5] dark:bg-[#2a151d] border border-[#f3d4dd] dark:border-blue-900 rounded-lg text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <span class="material-symbols-outlined text-xs mt-0.5 text-[#9f2241] dark:text-[#e5b869]">info</span>
                             <span>Al confirmar, se emitirá tu pase oficial con firma telemática descargable en PDF. Esta acción no se puede deshacer; para cambios, cancela la cita desde tu perfil.</span>
                         </div>
                     </div>

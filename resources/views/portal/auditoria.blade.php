@@ -21,10 +21,10 @@
 >
 
     {{-- ══ CABECERA ══ --}}
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-white dark:bg-[#111f33] p-3.5 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-white dark:bg-[#22141a] p-3.5 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300">Trazabilidad</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab]">Trazabilidad</span>
                 <span class="text-xs text-slate-400 dark:text-slate-500">•</span>
                 <span class="text-xs text-slate-500 dark:text-slate-400 break-words">Registro Histórico Institucional SETC</span>
             </div>
@@ -35,7 +35,7 @@
         </div>
         <div class="shrink-0 w-full sm:w-auto">
             <a href="{{ route('portal.auditoria', array_merge(request()->query(), ['export' => 'csv'])) }}"
-               class="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#111f33] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition-colors">
+               class="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-3.5 py-2 rounded-lg bg-white dark:bg-[#22141a] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-xs transition-colors">
                 <span class="material-symbols-outlined text-base text-emerald-600">sim_card_download</span>
                 Exportar CSV
             </a>
@@ -44,10 +44,10 @@
 
     {{-- ══ KPIs RESPONSIVOS ══ --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <div class="bg-white dark:bg-[#111f33] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Expedientes</span>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 flex items-center justify-center shrink-0">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-sm sm:text-base">folder_open</span>
                 </div>
             </div>
@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-[#111f33] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ingresados Hoy</span>
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
@@ -70,7 +70,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-[#111f33] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Con Cita</span>
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center shrink-0">
@@ -83,7 +83,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-[#111f33] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-3 sm:p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Concluidos</span>
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
@@ -98,7 +98,7 @@
     </div>
 
     {{-- ══ FILTROS ══ --}}
-    <div class="p-3.5 sm:p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+    <div class="p-3.5 sm:p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <form action="{{ route('portal.auditoria') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
             <div class="space-y-1">
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Ciudadano Solicitante</label>
@@ -139,7 +139,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <button type="submit" class="flex-1 py-2 px-4 bg-primary-container hover:bg-[#1a3860] dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer">
+                <button type="submit" class="flex-1 py-2 px-4 bg-primary-container hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer">
                     Filtrar
                 </button>
                 @if($idUsuarioFiltro || $accionFiltro || $fechaFiltro || $estadoFiltro)
@@ -152,11 +152,11 @@
     </div>
 
     {{-- ══ LISTADO DE EXPEDIENTES (DUAL: TABLA DESKTOP + TARJETAS MÓVILES) ══ --}}
-    <div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+    <div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
         {{-- Barra superior de la sección --}}
         <div class="px-4 sm:px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2 min-w-0">
-                <span class="material-symbols-outlined text-primary-container dark:text-blue-400 text-lg shrink-0">history_edu</span>
+                <span class="material-symbols-outlined text-primary-container dark:text-[#e5b869] text-lg shrink-0">history_edu</span>
                 <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Historial de Expedientes</span>
                 <span class="hidden sm:inline text-[11px] text-slate-400 dark:text-slate-500 ml-1">— Clic para ver documentos</span>
             </div>
@@ -174,19 +174,19 @@
                     $solId   = $sol->ID_Solicitud;
                     $estadoClass = match($sol->Estado_Solicitud) {
                         'Aprobado', 'Concluido'       => 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
-                        'En_Revision', 'En Revisión'  => 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+                        'En_Revision', 'En Revisión'  => 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#f0d8ab] border-[#e8c6d0] dark:border-[#bc955b]/40',
                         'Rechazado'                   => 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
                         default                       => 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
                     };
                 @endphp
                 <div class="p-3.5 space-y-3 transition-colors"
-                     :class="abierto === {{ $solId }} ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''">
+                     :class="abierto === {{ $solId }} ? 'bg-[#fdf2f5]/40 dark:bg-[#2a151d]/20' : ''">
 
                     {{-- Cabecera Card: Folio + Estado --}}
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-sm text-[#0051d5] dark:text-blue-400">description</span>
-                            <span class="font-mono font-bold text-xs text-[#0051d5] dark:text-blue-400">
+                            <span class="material-symbols-outlined text-sm text-[#9f2241] dark:text-[#e5b869]">description</span>
+                            <span class="font-mono font-bold text-xs text-[#9f2241] dark:text-[#e5b869]">
                                 {{ $sol->folio?->Codigo_Folio ?? 'Sin folio' }}
                             </span>
                             <span class="text-[10px] text-slate-400 font-mono">#{{ $solId }}</span>
@@ -198,7 +198,7 @@
 
                     {{-- Ciudadano --}}
                     <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 flex items-center justify-center font-bold text-[10px] shrink-0">
+                        <div class="w-7 h-7 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] flex items-center justify-center font-bold text-[10px] shrink-0">
                             {{ strtoupper(substr($sol->solicitante?->Nombre ?? 'C', 0, 1)) }}
                         </div>
                         <div class="min-w-0">
@@ -246,8 +246,8 @@
                         @click="toggle({{ $solId }})"
                         class="w-full mt-2 flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-all shadow-2xs cursor-pointer"
                         :class="abierto === {{ $solId }}
-                            ? 'bg-[#0051d5] text-white shadow-blue-500/20'
-                            : 'bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 border border-blue-200 dark:border-blue-800'"
+                            ? 'bg-[#9f2241] text-white shadow-blue-500/20'
+                            : 'bg-[#fdf2f5] hover:bg-[#f9e6ec] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0] dark:border-[#bc955b]/40'"
                     >
                         <span class="flex items-center gap-1.5">
                             <span class="material-symbols-outlined text-sm">folder_open</span>
@@ -277,7 +277,7 @@
                                     default     => 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600',
                                 };
                             @endphp
-                            <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0e1c2e] space-y-2">
+                            <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1f1218] space-y-2">
                                 <div class="flex items-start justify-between gap-2">
                                     <span class="font-semibold text-slate-900 dark:text-white text-xs block leading-tight">
                                         {{ $doc->requisito?->Nombre ?? 'Documento #'.$doc->ID_Documento }}
@@ -302,7 +302,7 @@
                                     <span class="text-[9px] font-mono text-slate-400">{{ $doc->requisito?->Formato ?? 'PDF' }}</span>
                                     <a href="{{ route('portal.documentos.archivo', $doc->ID_Documento) }}"
                                        target="_blank"
-                                       class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-blue-50 text-[#0051d5] dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
+                                       class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold bg-[#fdf2f5] text-[#9f2241] dark:bg-[#2a151d] dark:text-[#f0d8ab] border border-[#e8c6d0] dark:border-[#bc955b]/40"
                                     >
                                         <span class="material-symbols-outlined text-xs">visibility</span>
                                         <span>Ver Archivo</span>
@@ -349,19 +349,19 @@
                         {{-- Fila Principal del Expediente --}}
                         <tr
                             @click="toggle({{ $solId }})"
-                            class="hover:bg-blue-50/50 dark:hover:bg-blue-950/30 cursor-pointer transition-colors group select-none"
-                            :class="abierto === {{ $solId }} ? 'bg-blue-50/70 dark:bg-blue-950/40 border-l-4 border-l-[#0051d5]' : 'border-l-4 border-l-transparent'"
+                            class="hover:bg-[#fdf2f5]/50 dark:hover:bg-[#2f1720] cursor-pointer transition-colors group select-none"
+                            :class="abierto === {{ $solId }} ? 'bg-[#fdf2f5]/70 dark:bg-[#2a151d] border-l-4 border-l-[#9f2241]' : 'border-l-4 border-l-transparent'"
                             title="Haz clic para desplegar los documentos de este expediente"
                         >
                             {{-- Folio --}}
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-[#0051d5] transition-transform duration-200"
-                                          :class="abierto === {{ $solId }} ? 'rotate-90 text-[#0051d5]' : ''">
+                                    <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-[#9f2241] transition-transform duration-200"
+                                          :class="abierto === {{ $solId }} ? 'rotate-90 text-[#9f2241]' : ''">
                                         chevron_right
                                     </span>
                                     <div>
-                                        <span class="font-mono font-bold text-[#0051d5] dark:text-blue-400 group-hover:underline block">
+                                        <span class="font-mono font-bold text-[#9f2241] dark:text-[#e5b869] group-hover:underline block">
                                             {{ $sol->folio?->Codigo_Folio ?? 'Sin folio' }}
                                         </span>
                                         <span class="text-[10px] text-slate-400 dark:text-slate-500 block">
@@ -374,7 +374,7 @@
                             {{-- Ciudadano --}}
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-2">
-                                    <div class="w-7 h-7 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 flex items-center justify-center font-bold text-[10px] shrink-0">
+                                    <div class="w-7 h-7 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] flex items-center justify-center font-bold text-[10px] shrink-0">
                                         {{ strtoupper(substr($sol->solicitante?->Nombre ?? 'C', 0, 1)) }}
                                     </div>
                                     <div>
@@ -403,7 +403,7 @@
                                 @php
                                     $estadoClass = match($sol->Estado_Solicitud) {
                                         'Aprobado', 'Concluido'       => 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
-                                        'En_Revision', 'En Revisión'  => 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+                                        'En_Revision', 'En Revisión'  => 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#f0d8ab] border-[#e8c6d0] dark:border-[#bc955b]/40',
                                         'Rechazado'                   => 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
                                         default                       => 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
                                     };
@@ -430,14 +430,14 @@
                                         {{ \Carbon\Carbon::parse($cita->Fecha)->translatedFormat('d \d\e M, Y') }}
                                     </div>
                                     <div class="flex items-center gap-1.5 mt-0.5">
-                                        <span class="font-mono text-[11px] font-bold text-primary-container dark:text-blue-300">
+                                        <span class="font-mono text-[11px] font-bold text-primary-container dark:text-[#f0d8ab]">
                                             {{ substr((string) $cita->Hora, 0, 5) }} hrs
                                         </span>
                                         @php
                                             $citaClass = match($cita->Estado_Citas) {
                                                 'Atendida'   => 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800',
                                                 'No asistió' => 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800',
-                                                default      => 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+                                                default      => 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#f0d8ab] border-[#e8c6d0] dark:border-[#bc955b]/40',
                                             };
                                         @endphp
                                         <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border {{ $citaClass }}">
@@ -475,8 +475,8 @@
                                     @click.stop="toggle({{ $solId }})"
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow-2xs cursor-pointer"
                                     :class="abierto === {{ $solId }}
-                                        ? 'bg-[#0051d5] text-white shadow-blue-500/20'
-                                        : 'bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-[#0051d5] dark:text-blue-300 border border-blue-200 dark:border-blue-800'"
+                                        ? 'bg-[#9f2241] text-white shadow-blue-500/20'
+                                        : 'bg-[#fdf2f5] hover:bg-[#f9e6ec] dark:bg-[#2a151d] dark:hover:bg-blue-900/60 text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0] dark:border-[#bc955b]/40'"
                                     title="Desplegar documentos de este expediente"
                                 >
                                     <span class="material-symbols-outlined text-sm">folder_open</span>
@@ -497,12 +497,12 @@
                             class="bg-slate-50/90 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800"
                         >
                             <td colspan="8" class="p-4 sm:p-6">
-                                <div class="bg-white dark:bg-[#0e1c2e] rounded-xl border border-blue-200 dark:border-slate-700 shadow-md p-4 sm:p-5 space-y-4">
+                                <div class="bg-white dark:bg-[#1f1218] rounded-xl border border-[#e8c6d0] dark:border-slate-700 shadow-md p-4 sm:p-5 space-y-4">
 
                                     {{-- Cabecera del Desplegable --}}
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                                         <div class="flex items-center gap-2.5">
-                                            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 flex items-center justify-center shrink-0">
+                                            <div class="w-8 h-8 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] flex items-center justify-center shrink-0">
                                                 <span class="material-symbols-outlined text-lg">folder_open</span>
                                             </div>
                                             <div>
@@ -510,7 +510,7 @@
                                                     <span class="font-bold text-slate-900 dark:text-white text-sm">
                                                         Documentos del Expediente {{ $sol->folio?->Codigo_Folio ?? '#EXP-'.$solId }}
                                                     </span>
-                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0] dark:border-[#bc955b]/40">
                                                         {{ $sol->documentos->count() }} adjunto(s)
                                                     </span>
                                                 </div>
@@ -599,7 +599,7 @@
                                                             </span>
                                                             <a href="{{ route('portal.documentos.archivo', $doc->ID_Documento) }}"
                                                                target="_blank"
-                                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-[#0051d5] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 transition-colors"
+                                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#fdf2f5] hover:bg-[#f9e6ec] dark:bg-[#2a151d] dark:hover:bg-blue-900/60 text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0]/80 dark:border-[#bc955b]/40 transition-colors"
                                                                title="Abrir archivo original en nueva pestaña"
                                                             >
                                                                 <span class="material-symbols-outlined text-xs">visibility</span>
@@ -641,10 +641,10 @@
 
     {{-- ══ ACTIVIDAD DE USUARIOS Y SISTEMA (EXCLUSIVO ADMINISTRADOR) ══ --}}
     @if(!empty($esAdmin) && $eventosBitacora)
-        <div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
             <div class="p-3.5 sm:p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-base text-[#0051d5] dark:text-blue-400">manage_accounts</span>
+                    <span class="material-symbols-outlined text-base text-[#9f2241] dark:text-[#e5b869]">manage_accounts</span>
                     <div>
                         <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Actividad de Usuarios y Eventos del Sistema</span>
                         <span class="text-[11px] text-slate-500 dark:text-slate-400">Inicios de sesión, cierres, cambios de datos, dictámenes y movimientos registrados</span>
@@ -678,7 +678,7 @@
                         <input type="date" name="fecha_evento" value="{{ $fechaEventoFiltro ?? '' }}"
                                class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                     </div>
-                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white text-xs font-semibold transition-colors cursor-pointer">
                         Filtrar Eventos
                     </button>
                 </form>
@@ -706,14 +706,14 @@
                                     <div class="text-[10px] text-slate-400">{{ $ev->usuario?->roles?->pluck('Nombre')->implode(', ') ?: 'N/D' }}</div>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 border border-blue-200/70 dark:border-blue-800">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0]/70 dark:border-[#bc955b]/40">
                                         {{ $ev->Accion }}
                                     </span>
                                 </td>
                                 <td class="py-3 px-4 max-w-md text-slate-600 dark:text-slate-300">
                                     {{ $ev->Descripcion }}
                                 </td>
-                                <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-[#0051d5] dark:text-blue-400">
+                                <td class="py-3 px-4 whitespace-nowrap font-mono text-[11px] text-[#9f2241] dark:text-[#e5b869]">
                                     {{ $ev->solicitud?->folio?->Codigo_Folio ?? ($ev->ID_Solicitud ? '#EXP-'.$ev->ID_Solicitud : 'General') }}
                                 </td>
                             </tr>

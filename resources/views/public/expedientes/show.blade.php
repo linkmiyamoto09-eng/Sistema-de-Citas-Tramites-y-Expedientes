@@ -102,7 +102,7 @@
          aria-modal="true"
          aria-labelledby="modal-exp-errores-titulo">
         <div @click.outside="mostrarModalErrores = false"
-             class="w-full max-w-md bg-white dark:bg-[#0e1c2e] rounded-2xl border border-rose-200 dark:border-rose-800 shadow-2xl overflow-hidden">
+             class="w-full max-w-md bg-white dark:bg-[#1f1218] rounded-2xl border border-rose-200 dark:border-rose-800 shadow-2xl overflow-hidden">
             <div class="px-5 py-4 bg-rose-50 dark:bg-rose-950/60 border-b border-rose-200 dark:border-rose-800 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 text-rose-800 dark:text-rose-200">
                     <span class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-xl">error</span>
@@ -146,23 +146,23 @@
     {{-- ══════════════════════════════════════════ TOP STRIP ══ --}}
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-            <div class="w-2.5 h-2.5 rounded-full bg-[#0051d5] animate-pulse"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-[#9f2241] animate-pulse"></div>
             <span class="text-xs text-[#44474d] dark:text-slate-300 uppercase font-semibold tracking-wider">Expediente Telemático Unificado</span>
             <span class="text-slate-300 dark:text-slate-600">•</span>
-            <span class="text-xs font-mono font-bold text-[#001229] dark:text-blue-300 bg-[#eff4ff] dark:bg-blue-950/60 px-2.5 py-1 rounded-md border border-[#dce9ff] dark:border-blue-800">
+            <span class="text-xs font-mono font-bold text-[#69152b] dark:text-[#f0d8ab] bg-[#fdf2f5] dark:bg-[#2a151d] px-2.5 py-1 rounded-md border border-[#f8d7e0] dark:border-[#bc955b]/40">
                 {{ $folioCodigo }}
             </span>
         </div>
     </div>
 
     {{-- ══════════════════════════════════════════ HEADER EXPEDIENTE ══ --}}
-    <div class="relative overflow-hidden bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6 lg:p-8">
-        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#eff4ff] dark:bg-blue-950/20 pointer-events-none blur-3xl"></div>
+    <div class="relative overflow-hidden bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6 lg:p-8">
+        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d]/20 pointer-events-none blur-3xl"></div>
 
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-8">
             <div class="space-y-4 max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">
                         <span class="material-symbols-outlined text-sm">description</span>
                         {{ $solicitud->versionTramite?->No_Version ? 'Versión ' . $solicitud->versionTramite->No_Version : 'Norma Activa' }}
                     </span>
@@ -182,45 +182,45 @@
                             En proceso de subsanación técnica
                         </span>
                     @elseif ($haySubsanacionesPorRevisar)
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800 text-xs font-semibold">
-                            <span class="w-2 h-2 rounded-full bg-[#0051d5] animate-pulse"></span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-blue-900 dark:text-[#f0d8ab] border border-[#e8c6d0]/60 dark:border-[#bc955b]/40 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-[#9f2241] animate-pulse"></span>
                             Subsanación recibida &mdash; En reevaluación técnica
                         </span>
                     @else
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">
-                            <span class="w-2 h-2 rounded-full bg-[#0051d5] animate-pulse"></span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-[#9f2241] animate-pulse"></span>
                             En revisión técnica L1/L2
                         </span>
                     @endif
                 </div>
 
                 <div>
-                    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                         {{ $tramiteNombre }}
                     </h1>
                     <p class="text-sm text-[#44474d] dark:text-slate-300 mt-1.5">
-                        Titular: <span class="font-semibold text-[#0b1c30] dark:text-white">{{ $solicitud->solicitante?->Nombre ?? 'Ciudadano Registrado' }}</span>
+                        Titular: <span class="font-semibold text-[#69152b] dark:text-white">{{ $solicitud->solicitante?->Nombre ?? 'Ciudadano Registrado' }}</span>
                         <span class="text-xs text-slate-400">({{ $solicitud->solicitante?->Email }})</span>
                     </p>
                 </div>
 
                 {{-- Fichas informativas --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#eff4ff]/60 dark:bg-slate-800/60 border border-[#dce9ff]/60 dark:border-slate-700">
-                        <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400 text-xl mt-0.5">schedule</span>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#fdf2f5]/60 dark:bg-slate-800/60 border border-[#f8d7e0]/60 dark:border-slate-700">
+                        <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869] text-xl mt-0.5">schedule</span>
                         <div>
                             <span class="text-xs text-[#44474d] dark:text-slate-400 block">Fecha de Registro</span>
-                            <span class="text-sm text-[#0b1c30] dark:text-white font-semibold capitalize">
+                            <span class="text-sm text-[#69152b] dark:text-white font-semibold capitalize">
                                 {{ $solicitud->Fecha_Creacion_Solicitud ? \Carbon\Carbon::parse($solicitud->Fecha_Creacion_Solicitud)->translatedFormat('d \d\e F \d\e Y, H:i') : now()->translatedFormat('d \d\e F \d\e Y') }}
                             </span>
                             <span class="text-xs text-slate-500 dark:text-slate-400 block">SLA: 5 días hábiles</span>
                         </div>
                     </div>
-                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#eff4ff]/60 dark:bg-slate-800/60 border border-[#dce9ff]/60 dark:border-slate-700">
-                        <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400 text-xl mt-0.5">badge</span>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#fdf2f5]/60 dark:bg-slate-800/60 border border-[#f8d7e0]/60 dark:border-slate-700">
+                        <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869] text-xl mt-0.5">badge</span>
                         <div>
                             <span class="text-xs text-[#44474d] dark:text-slate-400 block">Especialista Revisor</span>
-                            <span class="text-sm text-[#0b1c30] dark:text-white font-semibold">
+                            <span class="text-sm text-[#69152b] dark:text-white font-semibold">
                                 {{ $revisor ? $revisor->Nombre : 'Mesa de Turno Automática' }}
                             </span>
                             <span class="text-xs text-slate-500 dark:text-slate-400 block">Mesa de Dictamen SETC</span>
@@ -230,17 +230,17 @@
             </div>
 
             {{-- Avance General Box --}}
-            <div class="lg:w-80 shrink-0 bg-[#eff4ff]/70 dark:bg-slate-800/60 border border-[#dce9ff] dark:border-slate-700 p-6 rounded-2xl space-y-5">
+            <div class="lg:w-80 shrink-0 bg-[#fdf2f5]/70 dark:bg-slate-800/60 border border-[#f8d7e0] dark:border-slate-700 p-6 rounded-2xl space-y-5">
                 <div class="flex items-center justify-between">
-                    <span class="text-sm font-semibold text-[#001229] dark:text-white">Avance General</span>
-                    <span class="text-2xl font-bold text-[#0051d5] dark:text-blue-400">{{ $porcentajeAvance }}%</span>
+                    <span class="text-sm font-semibold text-[#69152b] dark:text-white">Avance General</span>
+                    <span class="text-2xl font-bold text-[#9f2241] dark:text-[#e5b869]">{{ $porcentajeAvance }}%</span>
                 </div>
-                <div class="w-full bg-[#dce9ff] h-2.5 rounded-full overflow-hidden">
-                    <div class="bg-[#0051d5] h-full rounded-full transition-all duration-700 ease-out" style="width: {{ $porcentajeAvance }}%;"></div>
+                <div class="w-full bg-[#f8d7e0] h-2.5 rounded-full overflow-hidden">
+                    <div class="bg-[#9f2241] h-full rounded-full transition-all duration-700 ease-out" style="width: {{ $porcentajeAvance }}%;"></div>
                 </div>
                 <div class="grid grid-cols-3 text-center gap-2 pt-1 text-xs">
                     <div class="p-2 rounded-lg bg-white shadow-xs">
-                        <span class="block text-sm font-bold text-[#0b1c30]">{{ ($solicitudAprobadaPorDictamen || $tieneResolucion) ? $totalDocs : $aprobadosDocs }}/{{ $totalDocs }}</span>
+                        <span class="block text-sm font-bold text-[#69152b]">{{ ($solicitudAprobadaPorDictamen || $tieneResolucion) ? $totalDocs : $aprobadosDocs }}/{{ $totalDocs }}</span>
                         <span class="text-slate-500 text-[10px]">Recaudos</span>
                     </div>
                     <div class="p-2 rounded-lg bg-white shadow-xs">
@@ -253,7 +253,7 @@
                         @endif
                     </div>
                     <div class="p-2 rounded-lg bg-white shadow-xs">
-                        <span class="block text-sm font-bold text-[#0051d5]">{{ $solicitud->citas->count() }}</span>
+                        <span class="block text-sm font-bold text-[#9f2241]">{{ $solicitud->citas->count() }}</span>
                         <span class="text-slate-500 text-[10px]">Citas</span>
                     </div>
                 </div>
@@ -334,7 +334,7 @@
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 lg:p-8 shadow-xs space-y-6">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
-                <h2 class="text-lg lg:text-xl font-bold text-[#001229]" style="font-family: var(--font-display);">
+                <h2 class="text-lg lg:text-xl font-bold text-[#69152b]" style="font-family: var(--font-display);">
                     Línea de Tiempo y Trazabilidad del Expediente
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">
@@ -363,11 +363,11 @@
 
                 {{-- Hito 2: Asignación Técnica --}}
                 <div class="relative flex md:flex-col items-start gap-4 md:gap-3">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-xs {{ $step2_done ? 'bg-emerald-500 text-white' : ($step2_active ? 'bg-[#0051d5] text-white ring-4 ring-blue-100 dark:ring-blue-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500') }} shadow-xs">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-xs {{ $step2_done ? 'bg-emerald-500 text-white' : ($step2_active ? 'bg-[#9f2241] text-white ring-4 ring-blue-100 dark:ring-blue-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500') }} shadow-xs">
                         <span class="material-symbols-outlined text-lg">{{ $step2_done ? 'check' : ($step2_active ? 'pending' : 'person_search') }}</span>
                     </div>
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $step2_done ? 'text-emerald-700 dark:text-emerald-400' : ($step2_active ? 'text-[#0051d5] dark:text-blue-400' : 'text-slate-400') }} block">Fase 2</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $step2_done ? 'text-emerald-700 dark:text-emerald-400' : ($step2_active ? 'text-[#9f2241] dark:text-[#e5b869]' : 'text-slate-400') }} block">Fase 2</span>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Asignación Técnica</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             {{ $revisor ? 'Asignado a: ' . $revisor->Nombre : 'Esperando asignación' }}
@@ -382,11 +382,11 @@
 
                 {{-- Hito 3: Evaluación de Recaudos --}}
                 <div class="relative flex md:flex-col items-start gap-4 md:gap-3">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-xs {{ $hayRechazo ? 'bg-rose-500 text-white ring-4 ring-rose-100 dark:ring-rose-950' : ($step3_done ? 'bg-emerald-500 text-white' : ($hayObsAbiertas ? 'bg-amber-500 text-white ring-4 ring-amber-100 dark:ring-amber-950 animate-pulse' : ($haySubsanacionesPorRevisar ? 'bg-[#0051d5] text-white ring-4 ring-blue-100 dark:ring-blue-950 animate-pulse' : ($step3_active ? 'bg-[#0051d5] text-white ring-4 ring-blue-100 dark:ring-blue-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500')))) }} shadow-xs">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-xs {{ $hayRechazo ? 'bg-rose-500 text-white ring-4 ring-rose-100 dark:ring-rose-950' : ($step3_done ? 'bg-emerald-500 text-white' : ($hayObsAbiertas ? 'bg-amber-500 text-white ring-4 ring-amber-100 dark:ring-amber-950 animate-pulse' : ($haySubsanacionesPorRevisar ? 'bg-[#9f2241] text-white ring-4 ring-blue-100 dark:ring-blue-950 animate-pulse' : ($step3_active ? 'bg-[#9f2241] text-white ring-4 ring-blue-100 dark:ring-blue-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500')))) }} shadow-xs">
                         <span class="material-symbols-outlined text-lg">{{ $hayRechazo ? 'cancel' : ($step3_done ? 'check' : ($hayObsAbiertas ? 'warning' : ($haySubsanacionesPorRevisar ? 'published_with_changes' : ($step3_active ? 'hourglass_top' : 'folder')))) }}</span>
                     </div>
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $hayRechazo ? 'text-rose-700 dark:text-rose-400' : ($step3_done ? 'text-emerald-700 dark:text-emerald-400' : ($hayObsAbiertas ? 'text-amber-700 dark:text-amber-400' : ($step3_active ? 'text-[#0051d5] dark:text-blue-400' : 'text-slate-400'))) }} block">Fase 3</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $hayRechazo ? 'text-rose-700 dark:text-rose-400' : ($step3_done ? 'text-emerald-700 dark:text-emerald-400' : ($hayObsAbiertas ? 'text-amber-700 dark:text-amber-400' : ($step3_active ? 'text-[#9f2241] dark:text-[#e5b869]' : 'text-slate-400'))) }} block">Fase 3</span>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Evaluación de Recaudos</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             @if($hayRechazo)
@@ -394,7 +394,7 @@
                             @elseif($hayObsAbiertas)
                                 <span class="text-amber-800 dark:text-amber-300 font-medium">{{ $observacionesAbiertas->count() }} requerimiento(s) por solventar</span>
                             @elseif($haySubsanacionesPorRevisar)
-                                <span class="text-blue-700 dark:text-blue-300 font-medium">Subsanación enviada &mdash; En revisión técnica</span>
+                                <span class="text-[#7a1932] dark:text-[#f0d8ab] font-medium">Subsanación enviada &mdash; En revisión técnica</span>
                             @elseif($step3_done)
                                 <span class="text-emerald-700 dark:text-emerald-400 font-medium">Recaudos técnicos validados</span>
                             @else
@@ -406,11 +406,11 @@
 
                 {{-- Hito 4: Dictamen Técnico --}}
                 <div class="relative flex md:flex-col items-start gap-4 md:gap-3">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-xs {{ $hayRechazo ? 'bg-rose-500 text-white ring-4 ring-rose-100 dark:ring-rose-950' : ($step4_done ? 'bg-emerald-500 text-white' : ($step4_active ? 'bg-[#0051d5] text-white ring-4 ring-blue-100 dark:ring-blue-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500')) }} shadow-xs">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-xs {{ $hayRechazo ? 'bg-rose-500 text-white ring-4 ring-rose-100 dark:ring-rose-950' : ($step4_done ? 'bg-emerald-500 text-white' : ($step4_active ? 'bg-[#9f2241] text-white ring-4 ring-blue-100 dark:ring-blue-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500')) }} shadow-xs">
                         <span class="material-symbols-outlined text-lg">{{ $hayRechazo ? 'cancel' : ($step4_done ? 'check' : ($step4_active ? 'gavel' : 'balance')) }}</span>
                     </div>
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $hayRechazo ? 'text-rose-700 dark:text-rose-400' : ($step4_done ? 'text-emerald-700 dark:text-emerald-400' : ($step4_active ? 'text-[#0051d5] dark:text-blue-400' : 'text-slate-400')) }} block">Fase 4</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $hayRechazo ? 'text-rose-700 dark:text-rose-400' : ($step4_done ? 'text-emerald-700 dark:text-emerald-400' : ($step4_active ? 'text-[#9f2241] dark:text-[#e5b869]' : 'text-slate-400')) }} block">Fase 4</span>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Dictamen de Calificación</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             @if($hayRechazo)
@@ -433,7 +433,7 @@
                         <span class="material-symbols-outlined text-lg">{{ $step5_done ? 'verified' : ($step5_active ? 'draw' : 'task_alt') }}</span>
                     </div>
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $step5_done ? 'text-emerald-700 dark:text-emerald-400' : ($step5_active ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-400') }} block">Fase 5</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $step5_done ? 'text-emerald-700 dark:text-emerald-400' : ($step5_active ? 'text-indigo-700 dark:text-[#f0d8ab]' : 'text-slate-400') }} block">Fase 5</span>
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Resolución Final</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             {{ $step5_done ? 'Acto emitido: ' . $ultimaResolucion->Tipo_Resolucion : 'Pendiente de firma resolutiva' }}
@@ -543,7 +543,7 @@
                             <span class="font-semibold text-amber-800">Observación #{{ $obs->ID_Observacion }}</span>
                             <span>{{ $obs->created_at ? $obs->created_at->diffForHumans() : '' }}</span>
                         </div>
-                        <p class="text-sm text-[#0b1c30] leading-relaxed bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+                        <p class="text-sm text-[#69152b] leading-relaxed bg-slate-50 p-3.5 rounded-lg border border-slate-200">
                             {{ $obs->Detalles }}
                         </p>
 
@@ -555,10 +555,10 @@
                             @csrf
                             @if ($docsObservados->count() > 1)
                                 <div>
-                                    <label for="doc_{{ $obs->ID_Observacion }}" class="block text-xs font-semibold text-[#0b1c30] mb-1">
+                                    <label for="doc_{{ $obs->ID_Observacion }}" class="block text-xs font-semibold text-[#69152b] mb-1">
                                         Documento a corregir (si adjuntas archivo)
                                     </label>
-                                    <select name="id_documento" id="doc_{{ $obs->ID_Observacion }}" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                                    <select name="id_documento" id="doc_{{ $obs->ID_Observacion }}" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                                         @foreach ($docsObservados as $docObs)
                                             <option value="{{ $docObs->ID_Documento }}">
                                                 {{ $docObs->requisito?->Nombre ?? 'Documento #' . $docObs->ID_Documento }} ({{ $docObs->Estado_Doc }})
@@ -570,7 +570,7 @@
                                 <input type="hidden" name="id_documento" value="{{ $docsObservados->first()->ID_Documento }}">
                             @endif
                             <div>
-                                <label for="mensaje_{{ $obs->ID_Observacion }}" class="block text-xs font-semibold text-[#0b1c30] mb-1">
+                                <label for="mensaje_{{ $obs->ID_Observacion }}" class="block text-xs font-semibold text-[#69152b] mb-1">
                                     Respuesta o Aclaración
                                 </label>
                                 <textarea name="mensaje_respuesta"
@@ -578,21 +578,21 @@
                                           rows="2"
                                           required
                                           placeholder="Explica las correcciones realizadas o responde a la observación..."
-                                          class="w-full p-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]"></textarea>
+                                          class="w-full p-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]"></textarea>
                             </div>
 
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
-                                    <label class="block text-xs font-semibold text-[#0b1c30] mb-1">
+                                    <label class="block text-xs font-semibold text-[#69152b] mb-1">
                                         Adjuntar nuevo archivo corregido (opcional)
                                     </label>
                                     <input type="file"
                                            name="archivo"
                                            accept=".pdf,.png,.jpg,.jpeg"
                                            @change="validarArchivoSubsanacion($event)"
-                                           class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#eff4ff] file:text-[#0051d5] hover:file:bg-[#dce9ff]">
+                                           class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#fdf2f5] file:text-[#9f2241] hover:file:bg-[#f8d7e0]">
                                 </div>
-                                <button type="submit" :disabled="enviando" class="px-4 py-2 bg-[#001229] hover:bg-[#0f2744] disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 shadow-xs cursor-pointer">
+                                <button type="submit" :disabled="enviando" class="px-4 py-2 bg-[#69152b] hover:bg-[#821b35] disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 shadow-xs cursor-pointer">
                                     <span class="material-symbols-outlined text-sm" x-show="!enviando">send</span>
                                     <span class="material-symbols-outlined text-sm animate-spin" x-show="enviando" x-cloak>sync</span>
                                     <span x-text="enviando ? 'Enviando...' : 'Enviar Subsanación'">Enviar Subsanación</span>
@@ -610,7 +610,7 @@
     <div class="bg-white rounded-2xl border border-slate-200/80 p-6 lg:p-8 shadow-xs space-y-6">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
-                <h2 class="text-xl font-bold text-[#001229]" style="font-family: var(--font-display);">
+                <h2 class="text-xl font-bold text-[#69152b]" style="font-family: var(--font-display);">
                     Recaudos y Documentos Vinculados
                 </h2>
                 <p class="text-xs text-[#44474d] mt-1">
@@ -624,11 +624,11 @@
             @forelse ($solicitud->documentos as $doc)
                 <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-start gap-3.5">
-                        <div class="w-9 h-9 rounded-lg bg-[#eff4ff] text-[#0051d5] flex items-center justify-center shrink-0 mt-0.5">
+                        <div class="w-9 h-9 rounded-lg bg-[#fdf2f5] text-[#9f2241] flex items-center justify-center shrink-0 mt-0.5">
                             <span class="material-symbols-outlined text-xl">description</span>
                         </div>
                         <div>
-                            <h3 class="text-sm font-semibold text-[#0b1c30]">
+                            <h3 class="text-sm font-semibold text-[#69152b]">
                                 {{ $doc->requisito?->Nombre ?? 'Documento del Trámite' }}
                             </h3>
                             <div class="flex items-center gap-2 mt-1 text-xs text-slate-500">
@@ -644,7 +644,7 @@
                             <a href="{{ route('expedientes.documentos.archivo', $doc->ID_Documento) }}"
                                target="_blank"
                                title="Previsualizar o descargar documento digital"
-                               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 border border-blue-200/60 dark:border-blue-800 hover:bg-[#dce9ff] dark:hover:bg-blue-900/60 transition-colors">
+                               class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0]/60 dark:border-[#bc955b]/40 hover:bg-[#f8d7e0] dark:hover:bg-blue-900/60 transition-colors">
                                 <span class="material-symbols-outlined text-sm">visibility</span>
                                 <span>Ver Archivo</span>
                             </a>
@@ -656,7 +656,7 @@
                                 'Aprobado' => 'bg-[#ecfdf5] dark:bg-emerald-950/40 text-[#065f46] dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
                                 'Observado' => 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-800',
                                 'Rechazado' => 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800',
-                                'Subsanado' => 'bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+                                'Subsanado' => 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#69152b] dark:text-[#f0d8ab] border-[#e8c6d0] dark:border-[#bc955b]/40',
                                 default => 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700',
                             };
                         @endphp

@@ -25,19 +25,19 @@
 }">
 
 {{-- ═══════════════════════════════════ HEADER / TITULAR ══ --}}
-<div class="mb-6 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 relative overflow-hidden">
-    <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-blue-500/5 dark:bg-blue-500/10 pointer-events-none blur-3xl"></div>
+<div class="mb-6 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs p-6 relative overflow-hidden">
+    <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#9f2241]/5 dark:bg-[#9f2241]/10 pointer-events-none blur-3xl"></div>
     <nav class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-4">
-        <a class="hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="{{ route('portal.dashboard') }}">Inicio</a>
+        <a class="hover:text-[#7a1932] dark:hover:text-[#f0d8ab] transition-colors" href="{{ route('portal.dashboard') }}">Inicio</a>
         <span class="material-symbols-outlined text-sm text-slate-400">chevron_right</span>
-        <a class="hover:text-blue-700 dark:hover:text-blue-300 transition-colors" href="#">Administración Central</a>
+        <a class="hover:text-[#7a1932] dark:hover:text-[#f0d8ab] transition-colors" href="#">Administración Central</a>
         <span class="material-symbols-outlined text-sm text-slate-400">chevron_right</span>
-        <span class="text-blue-900 dark:text-blue-300 font-semibold">Gestion de tramites y requisitos</span>
+        <span class="text-blue-900 dark:text-[#f0d8ab] font-semibold">Gestion de tramites y requisitos</span>
     </nav>
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="max-w-3xl">
             <div class="flex items-start gap-3.5">
-                <div class="w-11 h-11 rounded-lg bg-[#0f2744] dark:bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0 mt-0.5">
+                <div class="w-11 h-11 rounded-lg bg-[#821b35] dark:bg-[#9f2241] text-white flex items-center justify-center shadow-sm shrink-0 mt-0.5">
                     <span class="material-symbols-outlined text-xl">account_tree</span>
                 </div>
                 <div>
@@ -58,7 +58,7 @@
             </a>
             <button type="button"
                     @click="showNewTramiteModal = true"
-                    class="px-4 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer">
+                    class="px-4 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm hover:shadow transition-all cursor-pointer">
                 <span class="material-symbols-outlined text-base">add_circle</span>
                 <span>+ Nuevo Trámite</span>
             </button>
@@ -68,7 +68,7 @@
 
 {{-- ═══════════════════════════════════ KPIS RIBBON ══ --}}
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+    <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all">
         <div class="flex flex-col">
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Trámites Catalogados</span>
             <div class="flex items-baseline gap-2 mt-1">
@@ -76,13 +76,13 @@
                 <span class="text-xs text-slate-400 dark:text-slate-400">/ 50 límite institucional</span>
             </div>
         </div>
-        <div class="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#f0d8ab] flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-lg">list_alt</span>
         </div>
     </div>
 
     <a href="{{ route('portal.parametros', ['tab' => 'versiones']) }}"
-       class="bg-white dark:bg-[#111f33] p-4 rounded-xl border {{ ($tab ?? 'activos') === 'versiones' ? 'border-purple-400 ring-2 ring-purple-100 dark:ring-purple-900/40' : 'border-slate-200/90 dark:border-slate-800' }} shadow-xs flex items-center justify-between hover:border-purple-400 hover:shadow-xs transition-all group cursor-pointer">
+       class="bg-white dark:bg-[#22141a] p-4 rounded-xl border {{ ($tab ?? 'activos') === 'versiones' ? 'border-purple-400 ring-2 ring-purple-100 dark:ring-purple-900/40' : 'border-slate-200/90 dark:border-slate-800' }} shadow-xs flex items-center justify-between hover:border-purple-400 hover:shadow-xs transition-all group cursor-pointer">
         <div class="flex flex-col">
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">Historial de Versiones</span>
             <div class="flex items-baseline gap-2 mt-1">
@@ -95,7 +95,7 @@
         </div>
     </a>
 
-    <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+    <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all">
         <div class="flex flex-col">
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Requisitos Registrados</span>
             <div class="flex items-baseline gap-2 mt-1">
@@ -107,7 +107,7 @@
         </div>
     </div>
 
-    <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+    <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex items-center justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-all">
         <div class="flex flex-col">
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pendientes Revisión</span>
             <div class="flex items-baseline gap-2 mt-1">
@@ -122,12 +122,12 @@
 </div>
 
 {{-- ═══════════════════════════════════ TABLA CATÁLOGO DE TRÁMITES ══ --}}
-<div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+<div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
     {{-- Pestañas de estado: Activos vs Inactivos --}}
     <div class="px-6 pt-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4 flex-wrap">
         <div class="flex items-center gap-1 border-b-2 border-transparent -mb-px">
             <a href="{{ route('portal.parametros', ['tab' => 'activos']) }}"
-               class="pb-3 px-3 text-xs font-bold border-b-2 transition-colors flex items-center gap-1.5 {{ ($tab ?? 'activos') === 'activos' ? 'border-[#0051d5] dark:border-blue-400 text-[#0051d5] dark:text-blue-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white' }}">
+               class="pb-3 px-3 text-xs font-bold border-b-2 transition-colors flex items-center gap-1.5 {{ ($tab ?? 'activos') === 'activos' ? 'border-[#9f2241] dark:border-blue-400 text-[#9f2241] dark:text-[#e5b869]' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white' }}">
                 <span class="material-symbols-outlined text-sm">task_alt</span>
                 <span>Trámites Activos ({{ $totalActivos ?? 0 }})</span>
             </a>
@@ -151,7 +151,7 @@
                        class="pl-9 pr-4 py-1.5 border border-slate-200 rounded-lg text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 w-56"
                        placeholder="Buscar por nombre o descripción..." type="text">
             </div>
-            <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
                 Buscar
             </button>
             @if(!empty($buscar))
@@ -197,7 +197,7 @@
                         <td class="py-3.5 px-4 cursor-pointer group"
                             @click="expandedTramiteId = (expandedTramiteId === {{ $tramiteVer->ID_Tipo_Tramite }} ? null : {{ $tramiteVer->ID_Tipo_Tramite }})">
                             <div class="flex items-center gap-1">
-                                <span class="font-semibold text-[#0b1c30] group-hover:text-purple-700 transition-colors">{{ $tramiteVer->Nombre }}</span>
+                                <span class="font-semibold text-[#69152b] group-hover:text-purple-700 transition-colors">{{ $tramiteVer->Nombre }}</span>
                                 <span class="text-[10px] text-purple-600 font-medium px-1.5 py-0.2 rounded bg-purple-50 opacity-0 group-hover:opacity-100 transition-opacity">Ver versiones</span>
                             </div>
                             <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{{ $tramiteVer->Descripcion ?? '' }}</p>
@@ -255,7 +255,7 @@
                                             <span class="material-symbols-outlined text-lg">history_edu</span>
                                         </div>
                                         <div>
-                                            <h4 class="text-sm font-bold text-[#0b1c30]">Historial de Versiones: {{ $tramiteVer->Nombre }}</h4>
+                                            <h4 class="text-sm font-bold text-[#69152b]">Historial de Versiones: {{ $tramiteVer->Nombre }}</h4>
                                             <p class="text-xs text-slate-500">
                                                 {{ $cantVersiones }} versión(es) archivada(s)
                                                 &bull; Versión vigente:
@@ -294,14 +294,14 @@
                                                     <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
                                                         <span class="material-symbols-outlined text-sm text-purple-600 transition-transform duration-200"
                                                               :class="expandedVerId === {{ $ver->ID_Version_Tramite }} ? 'rotate-90' : ''">chevron_right</span>
-                                                        <span class="font-mono font-bold text-[13px] text-[#0b1c30]">{{ $noVer }}</span>
+                                                        <span class="font-mono font-bold text-[13px] text-[#69152b]">{{ $noVer }}</span>
 
                                                         @if($esVerVigente)
                                                             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Vigente (Activa)
                                                             </span>
                                                         @elseif($esVerBorrador)
-                                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#fdf2f5] text-[#7a1932] border border-[#e8c6d0]">
                                                                 <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Borrador
                                                             </span>
                                                         @else
@@ -394,20 +394,20 @@
                         $esInactivo = ($tipo->Estado_Tipo_Tr === 'Inactivo');
                     @endphp
                     <tr class="hover:bg-slate-50 transition-colors {{ $esInactivo ? 'bg-slate-50/70 opacity-80' : '' }}"
-                        :class="expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? 'bg-blue-50/30' : ''">
+                        :class="expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? 'bg-[#fdf2f5]/30' : ''">
                         <td class="py-3.5 px-6 cursor-pointer"
                             @click="expandedTramiteId = (expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? null : {{ $tipo->ID_Tipo_Tramite }})">
                             <div class="flex items-center gap-1.5">
-                                <span class="material-symbols-outlined text-base text-blue-600 transition-transform duration-200"
+                                <span class="material-symbols-outlined text-base text-[#9f2241] transition-transform duration-200"
                                       :class="expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? 'rotate-90' : ''">chevron_right</span>
-                                <span class="font-mono font-bold text-blue-700 text-[11px]">TRM-{{ str_pad($tipo->ID_Tipo_Tramite, 3, '0', STR_PAD_LEFT) }}</span>
+                                <span class="font-mono font-bold text-[#7a1932] text-[11px]">TRM-{{ str_pad($tipo->ID_Tipo_Tramite, 3, '0', STR_PAD_LEFT) }}</span>
                             </div>
                         </td>
                         <td class="py-3.5 px-4 cursor-pointer group"
                             @click="expandedTramiteId = (expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? null : {{ $tipo->ID_Tipo_Tramite }})">
                             <div class="flex items-center gap-1">
-                                <span class="font-semibold text-[#0b1c30] group-hover:text-blue-700 transition-colors">{{ $tipo->Nombre }}</span>
-                                <span class="text-[10px] text-blue-600 font-medium px-1.5 py-0.2 rounded bg-blue-50 opacity-0 group-hover:opacity-100 transition-opacity">Ver requisitos</span>
+                                <span class="font-semibold text-[#69152b] group-hover:text-[#7a1932] transition-colors">{{ $tipo->Nombre }}</span>
+                                <span class="text-[10px] text-[#9f2241] font-medium px-1.5 py-0.2 rounded bg-[#fdf2f5] opacity-0 group-hover:opacity-100 transition-opacity">Ver requisitos</span>
                             </div>
                             <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{{ $tipo->Descripcion ?? '' }}</p>
                         </td>
@@ -420,7 +420,7 @@
                         </td>
                         <td class="py-3.5 px-4 cursor-pointer"
                             @click="expandedTramiteId = (expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? null : {{ $tipo->ID_Tipo_Tramite }})">
-                            <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 transition-colors cursor-pointer">
+                            <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#fdf2f5] hover:bg-[#f9e6ec] text-[#7a1932] transition-colors cursor-pointer">
                                 <span class="material-symbols-outlined text-xs">checklist</span>
                                 <span>{{ $version?->requisitos->count() ?? '0' }} reqs</span>
                             </button>
@@ -441,7 +441,7 @@
                             <div class="flex items-center justify-end gap-1.5 flex-wrap">
                                 <button type="button"
                                         @click="expandedTramiteId = (expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }} ? null : {{ $tipo->ID_Tipo_Tramite }})"
-                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold transition-colors cursor-pointer"
+                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#fdf2f5] hover:bg-[#f9e6ec] text-[#7a1932] text-[11px] font-semibold transition-colors cursor-pointer"
                                         title="Ver requisitos de este trámite">
                                     <span class="material-symbols-outlined text-xs">visibility</span>
                                     <span>Requisitos</span>
@@ -484,16 +484,16 @@
                     </tr>
 
                     {{-- DETALLE DESPLEGABLE: REQUISITOS DE LA VERSIÓN VIGENTE --}}
-                    <tr x-show="expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }}" x-cloak class="bg-blue-50/40 border-b border-blue-100">
+                    <tr x-show="expandedTramiteId === {{ $tipo->ID_Tipo_Tramite }}" x-cloak class="bg-[#fdf2f5]/40 border-b border-[#f3d4dd]">
                         <td colspan="7" class="p-5">
-                            <div class="bg-white rounded-xl border border-blue-200/80 p-5 shadow-xs space-y-4">
+                            <div class="bg-white rounded-xl border border-[#e8c6d0]/80 p-5 shadow-xs space-y-4">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                                     <div class="flex items-center gap-2.5">
-                                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-[#0051d5] flex items-center justify-center font-bold text-xs shrink-0">
+                                        <div class="w-8 h-8 rounded-lg bg-[#f9e6ec] text-[#9f2241] flex items-center justify-center font-bold text-xs shrink-0">
                                             <span class="material-symbols-outlined text-lg">checklist</span>
                                         </div>
                                         <div>
-                                            <h4 class="text-sm font-bold text-[#0b1c30]">
+                                            <h4 class="text-sm font-bold text-[#69152b]">
                                                 Requisitos Normativos de: {{ $tipo->Nombre }}
                                             </h4>
                                             <p class="text-xs text-slate-500">
@@ -519,7 +519,7 @@
                                         @foreach($version->requisitos as $reqIndex => $req)
                                             <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition-all">
                                                 <div class="flex items-start gap-2.5 min-w-0">
-                                                    <span class="w-6 h-6 rounded-full bg-[#001229] text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
+                                                    <span class="w-6 h-6 rounded-full bg-[#69152b] text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
                                                         {{ $reqIndex + 1 }}
                                                     </span>
                                                     <div class="min-w-0">
@@ -553,7 +553,7 @@
                                         @if($version)
                                             <button type="button"
                                                     @click="showNewReqModal = true; currentVersionId = {{ $version->ID_Version_Tramite }}; currentTramiteName = @js($tipo->Nombre . ' (' . (Str::startsWith($version->No_Version, 'v') ? $version->No_Version : 'v'.$version->No_Version) . ')');"
-                                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#001229] text-white text-xs font-semibold hover:bg-[#0f2744] transition-colors cursor-pointer mt-1">
+                                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#69152b] text-white text-xs font-semibold hover:bg-[#821b35] transition-colors cursor-pointer mt-1">
                                                 <span class="material-symbols-outlined text-sm">add</span>
                                                 <span>Crear el primer requisito</span>
                                             </button>
@@ -602,8 +602,8 @@
          class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">post_add</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Nuevo Procedimiento Institucional</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">post_add</span>
+                <h3 class="font-bold text-base text-[#69152b]">Nuevo Procedimiento Institucional</h3>
             </div>
             <button @click="showNewTramiteModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -613,21 +613,21 @@
         <form action="{{ route('portal.tipo-tramites.store') }}" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label for="nombre_tramite" class="block text-xs font-semibold text-[#0b1c30] mb-1">Denominación del Trámite</label>
+                <label for="nombre_tramite" class="block text-xs font-semibold text-[#69152b] mb-1">Denominación del Trámite</label>
                 <input type="text" name="nombre" id="nombre_tramite" required placeholder="Ej. Certificado de Compatibilidad de Uso"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="descripcion_tramite" class="block text-xs font-semibold text-[#0b1c30] mb-1">Descripción y Marco Normativo</label>
+                <label for="descripcion_tramite" class="block text-xs font-semibold text-[#69152b] mb-1">Descripción y Marco Normativo</label>
                 <textarea name="descripcion" id="descripcion_tramite" rows="3" placeholder="Indique el alcance y base legal del trámite..."
-                          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]"></textarea>
+                          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]"></textarea>
             </div>
 
             <div>
-                <label for="estado_tipo_tr" class="block text-xs font-semibold text-[#0b1c30] mb-1">Estado Catálogo</label>
+                <label for="estado_tipo_tr" class="block text-xs font-semibold text-[#69152b] mb-1">Estado Catálogo</label>
                 <select name="estado_tipo_tr" id="estado_tipo_tr" required
-                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                     <option value="Activo">Activo (Habilitado para inicio)</option>
                     <option value="Inactivo">Inactivo / En revisión</option>
                 </select>
@@ -639,7 +639,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                        class="px-5 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+                        class="px-5 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
                     Registrar Trámite
                 </button>
             </div>
@@ -656,8 +656,8 @@
          class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">edit_document</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Modificar Trámite</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">edit_document</span>
+                <h3 class="font-bold text-base text-[#69152b]">Modificar Trámite</h3>
             </div>
             <button @click="showEditTramiteModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -669,21 +669,21 @@
             @method('PUT')
 
             <div>
-                <label for="edit_nombre_tramite" class="block text-xs font-semibold text-[#0b1c30] mb-1">Nombre</label>
+                <label for="edit_nombre_tramite" class="block text-xs font-semibold text-[#69152b] mb-1">Nombre</label>
                 <input type="text" name="nombre" id="edit_nombre_tramite" required x-model="currentTramiteName"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="edit_desc_tramite" class="block text-xs font-semibold text-[#0b1c30] mb-1">Descripción</label>
+                <label for="edit_desc_tramite" class="block text-xs font-semibold text-[#69152b] mb-1">Descripción</label>
                 <textarea name="descripcion" id="edit_desc_tramite" rows="3" x-model="currentTramiteDesc"
-                          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]"></textarea>
+                          class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]"></textarea>
             </div>
 
             <div>
-                <label for="edit_estado_tipo_tr" class="block text-xs font-semibold text-[#0b1c30] mb-1">Estado Catálogo</label>
+                <label for="edit_estado_tipo_tr" class="block text-xs font-semibold text-[#69152b] mb-1">Estado Catálogo</label>
                 <select name="estado_tipo_tr" id="edit_estado_tipo_tr" required x-model="currentTramiteEstado"
-                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                     <option value="Activo">Activo</option>
                     <option value="Inactivo">Inactivo / En revisión</option>
                 </select>
@@ -695,7 +695,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                        class="px-5 py-2 rounded-lg bg-[#0051d5] hover:bg-[#003ea8] text-white text-xs font-semibold transition-colors">
+                        class="px-5 py-2 rounded-lg bg-[#9f2241] hover:bg-[#7a1932] text-white text-xs font-semibold transition-colors">
                     Guardar Cambios
                 </button>
             </div>
@@ -712,8 +712,8 @@
          class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">history_edu</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Crear Nueva Versión Normativa</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">history_edu</span>
+                <h3 class="font-bold text-base text-[#69152b]">Crear Nueva Versión Normativa</h3>
             </div>
             <button @click="showNewVersionModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -721,7 +721,7 @@
         </div>
 
         <p class="text-xs text-slate-500">
-            Trámite: <strong class="text-[#0b1c30]" x-text="currentTramiteName"></strong>
+            Trámite: <strong class="text-[#69152b]" x-text="currentTramiteName"></strong>
         </p>
 
         <form action="{{ route('portal.version-tramites.store') }}" method="POST" class="space-y-4">
@@ -729,15 +729,15 @@
             <input type="hidden" name="id_tipo_tramite" :value="currentTramiteId">
 
             <div>
-                <label for="no_version" class="block text-xs font-semibold text-[#0b1c30] mb-1">Número de Versión</label>
+                <label for="no_version" class="block text-xs font-semibold text-[#69152b] mb-1">Número de Versión</label>
                 <input type="text" name="no_version" id="no_version" required placeholder="Ej. 2.0 o 2026-B"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="estado_ver_tr" class="block text-xs font-semibold text-[#0b1c30] mb-1">Estado de la Versión</label>
+                <label for="estado_ver_tr" class="block text-xs font-semibold text-[#69152b] mb-1">Estado de la Versión</label>
                 <select name="estado_ver_tr" id="estado_ver_tr" required
-                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                     <option value="Vigente">Vigente (Reemplaza la versión activa previa)</option>
                     <option value="Borrador">Borrador / Preparación</option>
                 </select>
@@ -749,7 +749,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                        class="px-5 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+                        class="px-5 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
                     Guardar Versión
                 </button>
             </div>
@@ -766,8 +766,8 @@
          class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">add_task</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Agregar Requisito Documental</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">add_task</span>
+                <h3 class="font-bold text-base text-[#69152b]">Agregar Requisito Documental</h3>
             </div>
             <button @click="showNewReqModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -775,7 +775,7 @@
         </div>
 
         <p class="text-xs text-slate-500">
-            Versión destino: <strong class="text-[#0b1c30]" x-text="currentTramiteName"></strong>
+            Versión destino: <strong class="text-[#69152b]" x-text="currentTramiteName"></strong>
         </p>
 
         <form action="{{ route('portal.requisitos.store') }}" method="POST" class="space-y-4">
@@ -783,24 +783,24 @@
             <input type="hidden" name="id_version_tramite" :value="currentVersionId">
 
             <div>
-                <label for="nombre_req" class="block text-xs font-semibold text-[#0b1c30] mb-1">Nombre del Requisito</label>
+                <label for="nombre_req" class="block text-xs font-semibold text-[#69152b] mb-1">Nombre del Requisito</label>
                 <input type="text" name="nombre" id="nombre_req" required placeholder="Ej. Memoria Descriptiva de Arquitectura"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="prioridad_req" class="block text-xs font-semibold text-[#0b1c30] mb-1">Prioridad de Exigibilidad</label>
+                <label for="prioridad_req" class="block text-xs font-semibold text-[#69152b] mb-1">Prioridad de Exigibilidad</label>
                 <select name="prioridad" id="prioridad_req" required
-                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                     <option value="Obligatorio">Obligatorio (Bloquea envío sin archivo)</option>
                     <option value="Opcional">Opcional / Facultativo</option>
                 </select>
             </div>
 
             <div>
-                <label for="formato_req" class="block text-xs font-semibold text-[#0b1c30] mb-1">Formato Admisible</label>
+                <label for="formato_req" class="block text-xs font-semibold text-[#69152b] mb-1">Formato Admisible</label>
                 <select name="formato" id="formato_req" required
-                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                        class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                     <option value="PDF">Documento PDF (.pdf)</option>
                 </select>
             </div>
@@ -811,7 +811,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                        class="px-5 py-2 rounded-lg bg-[#0051d5] hover:bg-[#003ea8] text-white text-xs font-semibold transition-colors">
+                        class="px-5 py-2 rounded-lg bg-[#9f2241] hover:bg-[#7a1932] text-white text-xs font-semibold transition-colors">
                     Agregar Requisito
                 </button>
             </div>

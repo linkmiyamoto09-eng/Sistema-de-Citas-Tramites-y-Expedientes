@@ -44,19 +44,29 @@
     {{-- Slots de head adicionales --}}
     @stack('head')
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-[#070e17] text-slate-900 dark:text-slate-100 transition-colors">
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-[#120a0d] text-slate-900 dark:text-slate-100 transition-colors">
     @include('partials.preloader')
 
     {{-- ═══════════════════════════════════════════════════════ HEADER PÚBLICO ══ --}}
-    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0a1626]/95 border-b border-slate-200/80 dark:border-slate-800 transition-colors"
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#160d10]/95 border-b-2 border-[#bc955b] transition-colors"
             style="backdrop-filter: blur(16px); box-shadow: var(--shadow-header);">
-        <div class="h-16 sm:h-20 max-w-screen-xl mx-auto px-3.5 sm:px-6 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
+        {{-- Franja institucional superior Edomex --}}
+        <div class="hidden sm:block bg-[#69152b] dark:bg-[#3d0c18] text-[#f7ebd4] border-b border-[#bc955b]/50">
+            <div class="max-w-screen-xl mx-auto px-6 lg:px-12 h-7 flex items-center justify-between text-[11px] font-medium tracking-wide">
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#bc955b]"></span>
+                    <span>Ventanilla Única Digital · Sistema de Expedientes de Trámites y Citas</span>
+                </div>
+                <span class="text-[#e5c68f] font-semibold">Atención Ciudadana en Línea</span>
+            </div>
+        </div>
+        <div class="h-16 sm:h-[4.25rem] max-w-screen-xl mx-auto px-3.5 sm:px-6 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
 
             {{-- Logo + Nombre --}}
             <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 shrink-0" aria-label="Ir al inicio SETC">
                 <img src="{{ asset('images/logo.png') }}" alt="Logo SETC" class="h-8 sm:h-11 w-auto object-contain shrink-0">
                 <div class="flex flex-col leading-tight">
-                    <span class="text-base sm:text-headline-sm font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">SETC</span>
+                    <span class="text-base sm:text-headline-sm font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">SETC</span>
                     <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden md:block">Sistema de Expedientes de Trámites y Citas</span>
                 </div>
             </a>
@@ -68,7 +78,7 @@
                     <input type="text"
                            name="buscar"
                            value="{{ request('buscar') }}"
-                           class="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 dark:bg-[#0b1624] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5] transition-colors"
+                           class="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 dark:bg-[#160c10] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241] transition-colors"
                            placeholder="Buscar trámites, requisitos o folios..."
                            aria-label="Buscador de trámites">
                 </div>
@@ -79,7 +89,7 @@
                 @foreach ($publicNav ?? [] as $item)
                     @php $isActiveNav = Request::is($item['match'] ?? $item['url']); @endphp
                     <a href="{{ $item['url'] }}"
-                       class="px-3 py-2 rounded-lg text-label-md transition-colors {{ $isActiveNav ? 'bg-[#e5eeff] dark:bg-[#162740] text-[#0b1c30] dark:text-white font-semibold' : 'text-[#44474d] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-[#0b1c30] dark:hover:text-white' }}"
+                       class="px-3 py-2 rounded-lg text-label-md transition-colors {{ $isActiveNav ? 'bg-[#fdf2f5] dark:bg-[#2c161e] text-[#69152b] dark:text-[#e5b869] font-semibold border-b-2 border-[#9f2241] dark:border-[#bc955b]' : 'text-[#44474d] dark:text-[#d7c9ce] hover:bg-slate-100 dark:hover:bg-[#24151b] hover:text-[#69152b] dark:hover:text-white' }}"
                        @if($isActiveNav) aria-current="page" @endif>
                         {{ $item['label'] }}
                     </a>
@@ -104,7 +114,7 @@
                         @if(!$item['soloPublico'] || !$esInstitucional)
                             @php $isActiveNav = Request::is($item['match']); @endphp
                             <a href="{{ $item['url'] }}"
-                               class="px-3 py-2 rounded-lg text-label-md transition-colors {{ $isActiveNav ? 'bg-[#e5eeff] dark:bg-[#162740] text-[#0b1c30] dark:text-white font-semibold' : 'text-[#44474d] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-[#0b1c30] dark:hover:text-white' }}"
+                               class="px-3 py-2 rounded-lg text-label-md transition-colors {{ $isActiveNav ? 'bg-[#fdf2f5] dark:bg-[#2c161e] text-[#69152b] dark:text-[#e5b869] font-semibold border-b-2 border-[#9f2241] dark:border-[#bc955b]' : 'text-[#44474d] dark:text-[#d7c9ce] hover:bg-slate-100 dark:hover:bg-[#24151b] hover:text-[#69152b] dark:hover:text-white' }}"
                                @if($isActiveNav) aria-current="page" @endif>
                                 {{ $item['label'] }}
                             </a>
@@ -143,26 +153,26 @@
                             <button @click="openNotif = !openNotif" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors relative cursor-pointer" aria-label="Notificaciones" id="btn-notifications">
                                 <span class="material-symbols-outlined text-xl">notifications</span>
                                 @if($totalAvisos > 0)
-                                    <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#0051d5] ring-2 ring-white dark:ring-[#0a1626]"></span>
+                                    <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#9f2241] ring-2 ring-white dark:ring-[#1a0f14]"></span>
                                 @endif
                             </button>
 
                             <div x-show="openNotif" @click.outside="openNotif = false" x-cloak
-                                 x-transition class="dropdown-menu absolute right-0 top-full mt-2 w-80 bg-white dark:bg-[#0e1c2e] rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700/80 py-2 z-50">
+                                 x-transition class="dropdown-menu absolute right-0 top-full mt-2 w-80 bg-white dark:bg-[#1f1218] rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700/80 py-2 z-50">
                                 <div class="px-4 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                                    <span class="text-xs font-bold text-[#001229] dark:text-white">Buzón de Notificaciones</span>
+                                    <span class="text-xs font-bold text-[#69152b] dark:text-white">Buzón de Notificaciones</span>
                                     @if($totalAvisos > 0)
-                                        <span class="text-[10px] font-semibold text-[#0051d5] dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-full">{{ $totalAvisos }} Avisos</span>
+                                        <span class="text-[10px] font-semibold text-[#9f2241] dark:text-[#e5b869] bg-[#fdf2f5] dark:bg-[#2c161e] border border-[#bc955b]/40 px-2 py-0.5 rounded-full">{{ $totalAvisos }} Avisos</span>
                                     @endif
                                 </div>
-                                <div class="divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
+                                <div class="divide-y divide-slate-100 dark:divide-[#38222a] max-h-72 overflow-y-auto">
                                     @forelse ($userCitasProximas as $cita)
-                                        <a href="{{ route('citas.pase', $cita->ID_Citas) }}" class="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors flex items-start gap-2.5 block">
-                                            <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400 text-lg mt-0.5">calendar_month</span>
+                                        <a href="{{ route('citas.pase', $cita->ID_Citas) }}" class="p-3 hover:bg-slate-50 dark:hover:bg-[#24151b] transition-colors flex items-start gap-2.5 block">
+                                            <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869] text-lg mt-0.5">calendar_month</span>
                                             <div class="flex-1 min-w-0">
                                                 <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">Turno Programado</p>
                                                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Cita para el {{ $cita->Fecha->format('d/m/Y') }} a las {{ $cita->Hora }} hrs.</p>
-                                                <span class="text-[10px] text-[#0051d5] dark:text-blue-400 font-semibold mt-1 block">Ver pase digital →</span>
+                                                <span class="text-[10px] text-[#9f2241] dark:text-[#e5b869] font-semibold mt-1 block">Ver pase digital →</span>
                                             </div>
                                         </a>
                                     @empty
@@ -188,7 +198,7 @@
                                     @endif
                                 </div>
                                 <div class="p-2 border-t border-slate-100 dark:border-slate-800 text-center">
-                                    <a href="{{ route('expedientes.index') }}" class="text-[11px] font-semibold text-[#0051d5] dark:text-blue-400 hover:underline">
+                                    <a href="{{ route('expedientes.index') }}" class="text-[11px] font-semibold text-[#9f2241] dark:text-[#e5b869] hover:underline">
                                         Ver todos mis expedientes y trámites
                                     </a>
                                 </div>
@@ -205,7 +215,7 @@
                                 id="btn-user-menu"
                                 aria-haspopup="true"
                                 :aria-expanded="open">
-                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs bg-[#001229] dark:bg-[#0051d5] shrink-0">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs bg-[#69152b] dark:bg-[#9f2241] shrink-0">
                                 {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                             </div>
                             <div class="hidden sm:flex flex-col text-left">
@@ -222,7 +232,7 @@
                         {{-- Dropdown usuario con formato y x-cloak --}}
                         <div x-show="open" @click.outside="open = false" x-cloak
                              x-transition
-                             class="dropdown-menu absolute right-0 top-full mt-2 w-56 bg-white dark:bg-[#0e1c2e] rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700/80 py-2 z-50"
+                             class="dropdown-menu absolute right-0 top-full mt-2 w-56 bg-white dark:bg-[#1f1218] rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-700/80 py-2 z-50"
                              role="menu" aria-labelledby="btn-user-menu">
                             <div class="px-4 py-2 border-b border-slate-100 dark:border-slate-800">
                                 <p class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ auth()->user()->name }}</p>
@@ -246,27 +256,27 @@
                                             <span>Panel de Revisión Técnica</span>
                                         </a>
                                     @elseif(auth()->user()->esSupervisor())
-                                        <a href="{{ route('portal.supervisor-dashboard') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors" role="menuitem">
-                                            <span class="material-symbols-outlined text-base text-blue-500 dark:text-blue-400">dashboard_customize</span>
+                                        <a href="{{ route('portal.supervisor-dashboard') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-[#69152b] dark:text-[#e5b869] hover:bg-[#fdf2f5] dark:hover:bg-[#2c161e] transition-colors" role="menuitem">
+                                            <span class="material-symbols-outlined text-base text-[#9f2241] dark:text-[#bc955b]">dashboard_customize</span>
                                             <span>Panel de Supervisión</span>
                                         </a>
                                     @elseif(auth()->user()->esAdministrador())
-                                        <a href="{{ route('portal.dashboard') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors" role="menuitem">
-                                            <span class="material-symbols-outlined text-base text-indigo-500 dark:text-indigo-400">admin_panel_settings</span>
+                                        <a href="{{ route('portal.dashboard') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-[#69152b] dark:text-[#e5b869] hover:bg-[#fdf2f5] dark:hover:bg-[#2c161e] transition-colors" role="menuitem">
+                                            <span class="material-symbols-outlined text-base text-[#9f2241] dark:text-[#bc955b]">admin_panel_settings</span>
                                             <span>Panel Administrativo</span>
                                         </a>
                                     @endif
                                 @else
                                     {{-- Usuario ciudadano: links ciudadanos completos --}}
-                                    <a href="{{ route('profile.show') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-[#0051d5] dark:hover:text-blue-300 transition-colors" role="menuitem">
+                                    <a href="{{ route('profile.show') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[#fdf2f5] dark:hover:bg-[#2c161e] hover:text-[#9f2241] dark:hover:text-[#e5b869] transition-colors" role="menuitem">
                                         <span class="material-symbols-outlined text-base text-slate-400">person</span>
                                         <span>Mi Perfil</span>
                                     </a>
-                                    <a href="{{ route('expedientes.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-[#0051d5] dark:hover:text-blue-300 transition-colors" role="menuitem">
+                                    <a href="{{ route('expedientes.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[#fdf2f5] dark:hover:bg-[#2c161e] hover:text-[#9f2241] dark:hover:text-[#e5b869] transition-colors" role="menuitem">
                                         <span class="material-symbols-outlined text-base text-slate-400">folder_open</span>
                                         <span>Mis Expedientes</span>
                                     </a>
-                                    <a href="{{ route('citas.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-[#0051d5] dark:hover:text-blue-300 transition-colors" role="menuitem">
+                                    <a href="{{ route('citas.index') }}" class="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-[#fdf2f5] dark:hover:bg-[#2c161e] hover:text-[#9f2241] dark:hover:text-[#e5b869] transition-colors" role="menuitem">
                                         <span class="material-symbols-outlined text-base text-slate-400">calendar_month</span>
                                         <span>Mis Citas</span>
                                     </a>
@@ -285,11 +295,11 @@
                         </div>
                     </div>
                 @else
-                    <a href="{{ route('login') }}" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1 shrink-0">
+                    <a href="{{ route('login') }}" class="setc-btn-outline !py-1.5 !px-3 !text-xs shrink-0">
                         <span class="material-symbols-outlined text-base">login</span>
                         <span class="hidden sm:inline">Ingresar</span>
                     </a>
-                    <a href="{{ route('register') }}" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-xs font-semibold transition-colors flex items-center gap-1 shadow-xs shrink-0">
+                    <a href="{{ route('register') }}" class="setc-btn-primary !py-1.5 !px-3.5 !text-xs shrink-0">
                         <span class="material-symbols-outlined text-base">person_add</span>
                         <span class="hidden sm:inline">Registrarse</span>
                     </a>
@@ -303,14 +313,14 @@
         </div>
 
         {{-- ── Menú mobile ── --}}
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e1c2e] shadow-xl transition-colors">
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1f1218] shadow-xl transition-colors">
             @guest
                 <div class="p-3 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2">
-                    <a href="{{ route('login') }}" class="flex-1 py-2 text-center rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                    <a href="{{ route('login') }}" class="flex-1 setc-btn-outline !py-2 !text-xs justify-center">
                         <span class="material-symbols-outlined text-base">login</span>
                         <span>Iniciar Sesión</span>
                     </a>
-                    <a href="{{ route('register') }}" class="flex-1 py-2 text-center rounded-lg bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1">
+                    <a href="{{ route('register') }}" class="flex-1 setc-btn-primary !py-2 !text-xs justify-center">
                         <span class="material-symbols-outlined text-base">person_add</span>
                         <span>Crear Cuenta</span>
                     </a>
@@ -323,7 +333,7 @@
                     <input type="text"
                            name="buscar"
                            value="{{ request('buscar') }}"
-                           class="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 dark:bg-[#0b1624] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5] transition-colors"
+                           class="w-full h-10 pl-9 pr-3 rounded-xl bg-slate-100 dark:bg-[#160c10] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241] transition-colors"
                            placeholder="Buscar trámites..."
                            aria-label="Buscador mobile">
                 </form>
@@ -344,8 +354,8 @@
                     ['label'=>'Mesa de Ayuda',       'url'=>'/ayuda',       'icon'=>'support_agent', 'soloPublico'=>false],
                 ] as $item)
                     @if(!$item['soloPublico'] || !$esInstitucionalMobile)
-                        <a href="{{ $item['url'] }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                            <span class="material-symbols-outlined text-base text-[#0051d5] dark:text-blue-400">{{ $item['icon'] }}</span>
+                        <a href="{{ $item['url'] }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#24151b] transition-colors">
+                            <span class="material-symbols-outlined text-base text-[#9f2241] dark:text-[#e5b869]">{{ $item['icon'] }}</span>
                             {{ $item['label'] }}
                         </a>
                     @endif
@@ -356,7 +366,7 @@
 
     {{-- ═══════════════════════════════════════════════════════ BREADCRUMB ══════ --}}
     @hasSection('breadcrumb')
-        <div class="pt-16 sm:pt-20">
+        <div class="pt-16 sm:pt-[6.25rem]">
             <div class="max-w-screen-xl mx-auto px-3.5 sm:px-6 lg:px-12 py-2.5 sm:py-3">
                 <nav class="breadcrumb flex flex-wrap items-center gap-1 sm:gap-1.5 text-xs text-slate-500 dark:text-slate-400 overflow-hidden" aria-label="Ruta de navegación">
                     @yield('breadcrumb')
@@ -364,7 +374,7 @@
             </div>
         </div>
     @else
-        <div class="pt-16 sm:pt-20"></div>
+        <div class="pt-16 sm:pt-[6.25rem]"></div>
     @endif
 
     {{-- ═══════════════════════════════════════════════════════ FLASH MESSAGES ══ --}}
@@ -403,7 +413,7 @@
     </main>
 
     {{-- ═══════════════════════════════════════════════════════ FOOTER PÚBLICO ══ --}}
-    <footer role="contentinfo" class="bg-[#001229] text-white border-t border-slate-800 mt-16">
+    <footer role="contentinfo" class="bg-[#69152b] text-white border-t border-slate-800 mt-16">
         <div class="max-w-screen-xl mx-auto px-6 lg:px-12 py-12">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
@@ -412,7 +422,7 @@
                     <div class="flex items-center gap-3">
                         <img src="{{ asset('images/logo.png') }}" alt="Logo SETC" class="h-9 w-auto object-contain bg-white rounded p-0.5">
                         <span class="text-xl font-bold text-white tracking-tight" style="font-family: var(--font-display);">SETC</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-900/60 text-blue-200 border border-blue-400/30 uppercase">Oficial</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#9f2241]/60 text-[#f7ebd4] border border-[#bc955b]/50 uppercase">Oficial</span>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
                         Sistema de Expedientes de Trámites y Citas (SETC).

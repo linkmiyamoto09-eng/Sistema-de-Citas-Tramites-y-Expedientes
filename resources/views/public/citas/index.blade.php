@@ -14,15 +14,15 @@
     {{-- Header --}}
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <span class="px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">Gestión de Turnos</span>
-            <h1 class="text-3xl font-bold tracking-tight text-[#001229] dark:text-white mt-2" style="font-family: var(--font-display);">
+            <span class="px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">Gestión de Turnos</span>
+            <h1 class="text-3xl font-bold tracking-tight text-[#69152b] dark:text-white mt-2" style="font-family: var(--font-display);">
                 Mis Citas Programadas
             </h1>
             <p class="text-sm text-[#44474d] dark:text-slate-400 mt-1">
                 Visualiza tus horarios reservados, descarga tu pase con código QR o cancela con anticipación.
             </p>
         </div>
-        <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-all shadow-sm shrink-0">
+        <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white rounded-xl text-xs font-semibold transition-all shadow-sm shrink-0">
             <span class="material-symbols-outlined text-base">add_circle</span>
             <span>Agendar Nueva Cita</span>
         </a>
@@ -43,15 +43,15 @@
                 $esCancelada = $cita->Estado_Citas === 'Cancelada';
                 $esAtendida = $cita->Estado_Citas === 'Atendida';
             @endphp
-            <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 {{ $esCancelada ? 'bg-slate-100 dark:bg-slate-800 text-slate-400' : ($esAtendida ? 'bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400' : 'bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300') }}">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 {{ $esCancelada ? 'bg-slate-100 dark:bg-slate-800 text-slate-400' : ($esAtendida ? 'bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400' : 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab]') }}">
                         <span class="material-symbols-outlined text-2xl">calendar_today</span>
                     </div>
 
                     <div class="space-y-2">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $esCancelada ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400' : ($esAtendida ? 'bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#065f46] dark:text-emerald-300' : 'bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300') }}">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $esCancelada ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400' : ($esAtendida ? 'bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#065f46] dark:text-emerald-300' : 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab]') }}">
                                 {{ $cita->Estado_Citas }}
                             </span>
                             @if ($cita->solicitud)
@@ -62,14 +62,14 @@
                         </div>
 
                         <div>
-                            <h2 class="text-base font-bold text-[#0b1c30] dark:text-white capitalize">
+                            <h2 class="text-base font-bold text-[#69152b] dark:text-white capitalize">
                                 Cita para {{ $cita->Fecha ? \Carbon\Carbon::parse($cita->Fecha)->translatedFormat('l, d \d\e F \d\e Y') : 'Fecha' }} a las {{ substr((string)$cita->Hora, 0, 5) }} hrs
                             </h2>
                             <p class="text-xs text-[#44474d] dark:text-slate-400 mt-0.5">
                                 {{ $cita->solicitud?->versionTramite?->tipoTramite?->Nombre ?? 'Orientación y Asesoría Técnica General' }}
                             </p>
                             @if ($cita->revisor)
-                                <p class="text-xs text-[#0051d5] dark:text-blue-400 font-medium mt-1 flex items-center gap-1">
+                                <p class="text-xs text-[#9f2241] dark:text-[#e5b869] font-medium mt-1 flex items-center gap-1">
                                     <span class="material-symbols-outlined text-sm">badge</span>
                                     <span>Especialista asignado: {{ $cita->revisor->Nombre }}</span>
                                 </p>
@@ -81,12 +81,12 @@
                 {{-- Acciones --}}
                 <div class="flex items-center gap-3 shrink-0">
                     @if (! $esCancelada)
-                        <a href="{{ route('citas.pase', $cita->ID_Citas) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#eff4ff] hover:bg-[#dce9ff] dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold transition-colors">
+                        <a href="{{ route('citas.pase', $cita->ID_Citas) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#fdf2f5] hover:bg-[#f8d7e0] dark:bg-[#2a151d] dark:hover:bg-blue-900/60 text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold transition-colors">
                             <span class="material-symbols-outlined text-base">qr_code</span>
                             <span>Ver Pase</span>
                         </a>
 
-                        <a href="{{ route('citas.pase.pdf', $cita->ID_Citas) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#001229] hover:bg-[#00224d] text-white text-xs font-semibold transition-colors shadow-xs" title="Descargar Pase en PDF oficial con QR">
+                        <a href="{{ route('citas.pase.pdf', $cita->ID_Citas) }}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#69152b] hover:bg-[#7a1932] text-white text-xs font-semibold transition-colors shadow-xs" title="Descargar Pase en PDF oficial con QR">
                             <span class="material-symbols-outlined text-base text-rose-400">picture_as_pdf</span>
                             <span>PDF</span>
                         </a>
@@ -103,10 +103,10 @@
                 </div>
             </div>
         @empty
-            <div class="py-16 text-center space-y-4 bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <div class="py-16 text-center space-y-4 bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800">
                 <span class="material-symbols-outlined text-4xl text-slate-400">event_busy</span>
-                <p class="text-base font-semibold text-[#001229] dark:text-white">No tienes citas programadas actualmente.</p>
-                <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-1 text-xs text-[#0051d5] dark:text-blue-400 font-semibold hover:underline">
+                <p class="text-base font-semibold text-[#69152b] dark:text-white">No tienes citas programadas actualmente.</p>
+                <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-1 text-xs text-[#9f2241] dark:text-[#e5b869] font-semibold hover:underline">
                     <span>Agendar tu primer turno</span>
                     <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>

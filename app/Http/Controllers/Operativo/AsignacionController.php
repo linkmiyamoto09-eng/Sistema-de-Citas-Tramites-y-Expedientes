@@ -11,6 +11,7 @@ use App\Models\Bitacora;
 use App\Models\Revision;
 use App\Models\Solicitud;
 use App\Models\Usuario;
+use App\Services\NotificacionTimelineService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -184,10 +185,10 @@ class AsignacionController extends Controller
         abort_if(! $currentUser || (! $currentUser->esSupervisor() && ! $currentUser->esAdministrador()), 403, 'No tiene autorización para asignar expedientes.');
 
         $idAsignador = (int) $currentUser->ID_Usuarios;
+        $idSolicitud = (int) $request->validated('id_solicitud');
+        $idRevisor = (int) $request->validated('id_revisor');
 
-        DB::transaction(function () use ($request, $idAsignador): void {
-            $idSolicitud = (int) $request->validated('id_solicitud');
-            $idRevisor = (int) $request->validated('id_revisor');
+        DB::transaction(function () use ($idSolicitud, $idRevisor, $idAsignador): void {
 
             $solicitud = Solicitud::with('folio')->lockForUpdate()->findOrFail($idSolicitud);
 
@@ -225,6 +226,17 @@ class AsignacionController extends Controller
                 'Fecha_Creacion' => now(),
             ]);
         });
+
+        $revisorAsignado = Usuario::find($idRevisor);
+        if ($sol = Solicitud::find($idSolicitud)) {
+            NotificacionTimelineService::notificar(
+                $sol,
+                'Fase 2 — Asignación Técnica',
+                'Expediente Turnado a Revisión',
+                'Tu expediente fue asignado a un especialista técnico para la evaluación de tus documentos.',
+                $revisorAsignado ? "Revisor asignado: {$revisorAsignado->Nombre}" : null
+            );
+        }
 
         return back()->with('success', 'Expediente asignado al revisor técnico exitosamente.');
     }

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\RegistrarBitacora;
+use App\Mail\PasswordResetMail;
 use App\Models\AsignacionRevisor;
 use App\Models\Bitacora;
 use App\Models\Cita;
@@ -423,7 +424,7 @@ test('auth, desactivacion inmediata, cambio de email con password, bitacora y cs
     $this->actingAs($ciudadano)->get(route('expedientes.index'))->assertRedirect(route('login'));
 
     $this->post(route('password.email'), ['email' => 'ciud_auth@test.gob'])->assertSessionHas('status');
-    Mail::assertNothingSent();
+    Mail::assertNotSent(PasswordResetMail::class);
 
     // Token de recuperación nunca se guarda en texto plano
     $ciudadano->update(['Activo' => true]);

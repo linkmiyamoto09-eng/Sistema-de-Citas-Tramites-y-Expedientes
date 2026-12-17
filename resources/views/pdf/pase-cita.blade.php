@@ -29,7 +29,7 @@
         /* ─── Cabecera ────────────────────────────────────────── */
         .header-table {
             width: 100%;
-            background-color: #001229;
+            background-color: #69152b;
             color: #ffffff;
             padding: 16px 20px;
         }
@@ -66,7 +66,7 @@
         .status-badge {
             background-color: #064e3b;
             border: 1px solid #10b981;
-            color: #85f8c4;
+            color: #bc955b;
             padding: 5px 12px;
             border-radius: 20px;
             font-size: 11px;
@@ -93,8 +93,8 @@
         }
 
         .qr-card {
-            background-color: #eff4ff;
-            border: 1px solid #dce9ff;
+            background-color: #fdf2f5;
+            border: 1px solid #f8d7e0;
             border-radius: 12px;
             padding: 16px;
             text-align: center;
@@ -124,7 +124,7 @@
         .turno-code {
             font-size: 15px;
             font-weight: bold;
-            color: #001229;
+            color: #69152b;
             margin-top: 3px;
             letter-spacing: 1px;
             font-family: monospace;
@@ -153,7 +153,7 @@
             color: #0b1c30;
         }
         .data-value-blue {
-            color: #0051d5;
+            color: #9f2241;
         }
         .data-sub {
             font-size: 10px;
@@ -182,7 +182,7 @@
         .instructions-title {
             font-size: 10px;
             font-weight: bold;
-            color: #001229;
+            color: #69152b;
             margin-bottom: 6px;
         }
         .instructions-list {
@@ -223,7 +223,7 @@
                     <div class="header-subtitle">Sistema de Expedientes de Trámites y Citas</div>
                 </td>
                 <td class="header-status-cell">
-                    <div style="font-size: 8.5px; color: #85f8c4; text-transform: uppercase; margin-bottom: 3px; font-weight: bold;">Estado del Turno</div>
+                    <div style="font-size: 8.5px; color: #bc955b; text-transform: uppercase; margin-bottom: 3px; font-weight: bold;">Estado del Turno</div>
                     <div class="status-badge">
                         {{ $cita->Estado_Citas ?? 'Confirmada' }}
                     </div>

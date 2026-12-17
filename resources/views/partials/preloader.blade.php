@@ -16,7 +16,7 @@
         transition: opacity 220ms ease, visibility 220ms ease;
     }
     html.dark #setc-preloader {
-        background-color: #070e17;
+        background-color: #120a0d;
         color: #f1f5f9;
     }
     #setc-preloader.setc-preloader-hidden {
@@ -28,13 +28,13 @@
         width: 44px;
         height: 44px;
         border-radius: 9999px;
-        border: 3.5px solid rgba(0, 81, 213, 0.18);
-        border-top-color: #0051d5;
+        border: 3.5px solid rgba(159, 34, 65, 0.18);
+        border-top-color: #9f2241;
         animation: setc-spin 0.75s linear infinite;
     }
     html.dark .setc-preloader-ring {
-        border-color: rgba(96, 165, 250, 0.2);
-        border-top-color: #60a5fa;
+        border-color: rgba(188, 149, 91, 0.22);
+        border-top-color: #bc955b;
     }
     @keyframes setc-spin {
         to { transform: rotate(360deg); }
@@ -84,10 +84,11 @@
         // Al volver con el botón "Atrás" del navegador
         window.addEventListener('pageshow', hide);
 
-        // Mostrar en envíos de formularios (excepto target="_blank" o data-no-loader)
+        // Mostrar en envíos de formularios tradicionales (ignora formularios JS/AJAX como el chatbot)
         document.addEventListener('submit', (e) => {
+            if (e.defaultPrevented) return;
             const form = e.target;
-            if (!form || form.target === '_blank' || form.hasAttribute('data-no-loader')) return;
+            if (!form || form.target === '_blank' || form.hasAttribute('data-no-loader') || form.closest('#asistente-setc')) return;
             show('Procesando...');
         });
 

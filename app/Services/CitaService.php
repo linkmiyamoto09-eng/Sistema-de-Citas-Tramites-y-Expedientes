@@ -203,7 +203,19 @@ class CitaService
             ? sprintf('cita_revisor_%d_%s', $revisor->ID_Usuarios, $fechaString)
             : sprintf('cita_general_%s', $fechaString);
 
-        return Cache::lock($lockKey, 10)->block(5, fn () => DB::transaction($callback));
+        $cita = Cache::lock($lockKey, 10)->block(5, fn () => DB::transaction($callback));
+
+        if ($solicitud !== null) {
+            NotificacionTimelineService::notificar(
+                $solicitud,
+                'Cita Agendada',
+                'Turno Presencial Confirmado',
+                "Se confirmó tu cita presencial para el {$fechaString} a las {$horaInicioCandidata->format('H:i')} hrs. Descarga tu pase digital con código QR desde el portal.",
+                "Cita #{$cita->ID_Citas} — {$fechaString} {$horaInicioCandidata->format('H:i')} hrs"
+            );
+        }
+
+        return $cita;
     }
 
     /**

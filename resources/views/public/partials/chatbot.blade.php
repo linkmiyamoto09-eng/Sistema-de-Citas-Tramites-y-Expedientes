@@ -4,15 +4,15 @@
     <button
         type="button"
         @click="toggleChat()"
-        class="group flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-[#001229] hover:bg-[#00224d] dark:bg-[#0051d5] dark:hover:bg-[#1d4ed8] text-white shadow-2xl shadow-blue-950/40 hover:shadow-blue-900/60 transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer border border-blue-400/20"
+        class="group flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-[#69152b] hover:bg-[#7a1932] dark:bg-[#9f2241] dark:hover:bg-[#821b35] text-white shadow-2xl shadow-rose-950/40 transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer border border-[#bc955b]/40"
         aria-label="Abrir Asistente Virtual SETC"
     >
         {{-- Avatar con pulso animado --}}
-        <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shrink-0 shadow-inner">
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-[#9f2241] to-[#bc955b] flex items-center justify-center shrink-0 shadow-inner">
             <span class="material-symbols-outlined text-white text-lg sm:text-xl">smart_toy</span>
             <span class="absolute -top-0.5 -right-0.5 flex h-3 w-3">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-[#001229]"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-[#69152b]"></span>
             </span>
         </div>
 
@@ -20,9 +20,9 @@
         <div class="hidden sm:flex flex-col text-left leading-tight pr-1">
             <span class="text-xs font-bold tracking-tight text-white flex items-center gap-1">
                 Asistente Virtual
-                <span class="text-[9px] px-1.5 py-0.2 rounded bg-blue-500/30 text-blue-200 border border-blue-400/30 font-mono">IA</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded bg-[#bc955b]/25 text-[#f7ebd4] border border-[#bc955b]/40 font-mono">IA</span>
             </span>
-            <span class="text-[10px] text-blue-200">¿Dudas con tu trámite o cita?</span>
+            <span class="text-[10px] text-[#f0d8ab]">¿Dudas con tu trámite o cita?</span>
         </div>
     </button>
 
@@ -36,15 +36,15 @@
         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
         x-transition:leave-end="opacity-0 translate-y-6 scale-95"
         @click.outside="open = false"
-        class="fixed bottom-20 right-3 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[410px] max-w-[430px] h-[550px] max-h-[82vh] bg-white dark:bg-[#0c1a2e] rounded-2xl shadow-2xl border border-slate-200/90 dark:border-slate-700/80 flex flex-col overflow-hidden z-50 text-slate-800 dark:text-slate-100"
+        class="fixed bottom-20 right-3 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[410px] max-w-[430px] h-[550px] max-h-[82vh] bg-white dark:bg-[#180e12] rounded-2xl shadow-2xl border border-slate-200/90 dark:border-[#3d242d] flex flex-col overflow-hidden z-50 text-slate-800 dark:text-slate-100"
         role="dialog"
         aria-modal="true"
         aria-label="Ventana de chat del Asistente Virtual"
     >
         {{-- Cabecera del Chat --}}
-        <div class="px-4 py-3 bg-[#001229] dark:bg-[#08121f] text-white flex items-center justify-between border-b border-slate-800 shrink-0">
+        <div class="px-4 py-3 bg-[#69152b] dark:bg-[#3d0c18] text-white flex items-center justify-between border-b-2 border-[#bc955b] shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shrink-0 shadow-xs">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#9f2241] to-[#bc955b] flex items-center justify-center shrink-0 shadow-xs">
                     <span class="material-symbols-outlined text-white text-lg">smart_toy</span>
                 </div>
                 <div class="min-w-0">
@@ -79,7 +79,7 @@
         </div>
 
         {{-- Contenedor de Mensajes Scrollable --}}
-        <div id="chatbot-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs bg-slate-50/60 dark:bg-[#070e17]/80 custom-scroll">
+        <div id="chatbot-messages-container" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs bg-slate-50/60 dark:bg-[#120a0d]/80 custom-scroll">
             <template x-for="(msg, index) in mensajes" :key="index">
                 <div class="flex flex-col" :class="msg.role === 'user' ? 'items-end' : 'items-start'">
                     {{-- Etiqueta / Rol --}}
@@ -92,8 +92,8 @@
                     <div
                         class="max-w-[85%] rounded-2xl p-3 shadow-xs leading-relaxed select-text"
                         :class="msg.role === 'user'
-                            ? 'bg-[#0051d5] text-white rounded-br-xs'
-                            : 'bg-white dark:bg-[#0e1c2e] border border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-bl-xs'"
+                            ? 'bg-[#9f2241] text-white rounded-br-xs'
+                            : 'bg-white dark:bg-[#1f1218] border border-slate-200/90 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-bl-xs'"
                     >
                         <div x-html="renderMarkdown(msg.content)"></div>
                     </div>
@@ -102,13 +102,13 @@
 
             {{-- Indicador de Escribiendo (Loading Dots) --}}
             <div x-show="loading" class="flex items-start gap-2 pt-1" x-cloak>
-                <div class="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-950 text-[#0051d5] flex items-center justify-center shrink-0 mt-0.5">
+                <div class="w-6 h-6 rounded-full bg-[#f9e6ec] dark:bg-[#2a151d] text-[#9f2241] flex items-center justify-center shrink-0 mt-0.5">
                     <span class="material-symbols-outlined text-xs">smart_toy</span>
                 </div>
-                <div class="bg-white dark:bg-[#0e1c2e] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-3 py-2 flex items-center gap-1 shadow-2xs">
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce" style="animation-delay: 150ms"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce" style="animation-delay: 300ms"></span>
+                <div class="bg-white dark:bg-[#1f1218] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-3 py-2 flex items-center gap-1 shadow-2xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241] animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241] animate-bounce" style="animation-delay: 150ms"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241] animate-bounce" style="animation-delay: 300ms"></span>
                 </div>
             </div>
 
@@ -120,7 +120,7 @@
                         <button
                             type="button"
                             @click="enviar(sug)"
-                            class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#111f33] hover:bg-blue-50 dark:hover:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 border border-blue-200/70 dark:border-blue-900/60 transition-colors shadow-2xs cursor-pointer"
+                            class="text-left text-[11px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#22141a] hover:bg-[#fdf2f5] dark:hover:bg-[#381a24] text-[#9f2241] dark:text-[#f0d8ab] border border-[#e8c6d0]/70 dark:border-[#bc955b]/40 transition-colors shadow-2xs cursor-pointer"
                             x-text="sug"
                         ></button>
                     </template>
@@ -129,20 +129,20 @@
         </div>
 
         {{-- Formulario de Entrada --}}
-        <div class="p-3 bg-white dark:bg-[#0a1626] border-t border-slate-200/90 dark:border-slate-800 shrink-0">
+        <div class="p-3 bg-white dark:bg-[#1a0f14] border-t border-slate-200/90 dark:border-slate-800 shrink-0">
             <form @submit.prevent="enviar()" class="relative flex items-center gap-2">
                 <input
                     type="text"
                     x-model="input"
                     :disabled="loading"
                     placeholder="Escribe tu consulta aquí..."
-                    class="flex-1 py-2 pl-3.5 pr-10 rounded-xl bg-slate-50 dark:bg-[#070e17] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]/30 focus:border-[#0051d5] transition-all disabled:opacity-60"
+                    class="flex-1 py-2 pl-3.5 pr-10 rounded-xl bg-slate-50 dark:bg-[#120a0d] text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 placeholder:text-slate-400 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]/30 focus:border-[#9f2241] transition-all disabled:opacity-60"
                     maxlength="400"
                 />
                 <button
                     type="submit"
                     :disabled="loading || !input.trim()"
-                    class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-[#0051d5] hover:bg-[#1d4ed8] text-white flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                    class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-[#9f2241] hover:bg-[#821b35] text-white flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-xs"
                     aria-label="Enviar mensaje"
                 >
                     <span class="material-symbols-outlined text-sm">send</span>

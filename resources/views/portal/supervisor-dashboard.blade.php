@@ -19,7 +19,7 @@
                 <span class="material-symbols-outlined text-base">verified</span>
                 <span>Mando de Supervisión & Dictamen Normativo</span>
             </div>
-            <h1 class="text-2xl lg:text-3xl font-bold text-[#001229] dark:text-white tracking-tight" style="font-family: var(--font-display);">
+            <h1 class="text-2xl lg:text-3xl font-bold text-[#69152b] dark:text-white tracking-tight" style="font-family: var(--font-display);">
                 Control y Supervisión de Expedientes
             </h1>
             <p class="text-xs lg:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
@@ -28,7 +28,7 @@
         </div>
         <div class="flex items-center gap-2.5">
             <a href="{{ route('portal.matriz-cargas') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-all">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white text-xs font-semibold shadow-xs transition-all">
                 <span class="material-symbols-outlined text-sm">balance</span>
                 <span>Matriz de Cargas</span>
             </a>
@@ -38,7 +38,7 @@
     {{-- KPIS DE SUPERVISIÓN --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {{-- Sin Asignar --}}
-        <div class="p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
                 <span class="text-[11px] font-bold uppercase tracking-wider">Sin Asignación</span>
                 <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
@@ -54,15 +54,15 @@
         </div>
 
         {{-- En Evaluación --}}
-        <div class="p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
                 <span class="text-[11px] font-bold uppercase tracking-wider">En Evaluación</span>
-                <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <div class="w-8 h-8 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#e5b869] flex items-center justify-center">
                     <span class="material-symbols-outlined text-lg">pending_actions</span>
                 </div>
             </div>
             <div class="mt-3">
-                <div class="text-2xl font-bold text-[#0051d5] dark:text-blue-400">{{ $metricas['en_evaluacion'] ?? 0 }}</div>
+                <div class="text-2xl font-bold text-[#9f2241] dark:text-[#e5b869]">{{ $metricas['en_evaluacion'] ?? 0 }}</div>
                 <div class="flex items-center gap-1 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                     <span>En mesas de revisión</span>
                 </div>
@@ -70,7 +70,7 @@
         </div>
 
         {{-- Con Observaciones --}}
-        <div class="p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
                 <span class="text-[11px] font-bold uppercase tracking-wider">Con Observaciones</span>
                 <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
@@ -86,7 +86,7 @@
         </div>
 
         {{-- Pendientes de Resolución --}}
-        <div class="p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
                 <span class="text-[11px] font-bold uppercase tracking-wider">Pend. Resolución</span>
                 <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
@@ -102,7 +102,7 @@
         </div>
 
         {{-- Revisores Activos --}}
-        <div class="p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
                 <span class="text-[11px] font-bold uppercase tracking-wider">Revisores Activos</span>
                 <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
@@ -125,15 +125,15 @@
         <div class="lg:col-span-2 space-y-6">
 
             {{-- EXPEDIENTES SIN ASIGNAR (BACKLOG) --}}
-            <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
                 <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
                         <div class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></div>
-                        <h2 class="text-sm font-bold text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                        <h2 class="text-sm font-bold text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                             Expedientes Nuevos Pendientes de Asignación
                         </h2>
                     </div>
-                    <a href="{{ route('portal.matriz-cargas') }}" class="text-xs font-semibold text-[#0051d5] dark:text-blue-400 hover:underline flex items-center gap-1">
+                    <a href="{{ route('portal.matriz-cargas') }}" class="text-xs font-semibold text-[#9f2241] dark:text-[#e5b869] hover:underline flex items-center gap-1">
                         <span>Asignar en Matriz</span>
                         <span class="material-symbols-outlined text-sm">arrow_forward</span>
                     </a>
@@ -171,7 +171,7 @@
                                     <td class="py-3 px-4 text-right">
                                         @if($exp->esRegistroValidoParaAsignacion())
                                             <a href="{{ route('portal.matriz-cargas') }}"
-                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0051d5] hover:bg-[#0040a8] text-white text-[11px] font-semibold transition-colors">
+                                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#9f2241] hover:bg-[#0040a8] text-white text-[11px] font-semibold transition-colors">
                                                 <span class="material-symbols-outlined text-xs">assignment_ind</span>
                                                 <span>Asignar</span>
                                             </a>
@@ -198,12 +198,12 @@
             </div>
 
             {{-- EXPEDIENTES EN SUPERVISIÓN ACTIVA --}}
-            <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden">
                 <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <h2 class="text-sm font-bold text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                    <h2 class="text-sm font-bold text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                         Monitoreo de Expedientes en Trámite
                     </h2>
-                    <a href="{{ route('portal.matriz-cargas') }}" class="text-xs font-semibold text-[#0051d5] dark:text-blue-400 hover:underline">
+                    <a href="{{ route('portal.matriz-cargas') }}" class="text-xs font-semibold text-[#9f2241] dark:text-[#e5b869] hover:underline">
                         Ver Matriz de Cargas
                     </a>
                 </div>
@@ -221,7 +221,7 @@
                         <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                             @forelse($expedientesSupervision ?? [] as $exp)
                                 <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                                    <td class="py-3 px-4 font-mono font-bold text-[#0051d5] dark:text-blue-400">
+                                    <td class="py-3 px-4 font-mono font-bold text-[#9f2241] dark:text-[#e5b869]">
                                         {{ $exp->folio?->Codigo_Folio ?? 'EXP-'.$exp->ID_Solicitud }}
                                     </td>
                                     <td class="py-3 px-4">
@@ -239,7 +239,7 @@
                                         @php
                                             $estadoStyles = [
                                                 'Registrado' => 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-                                                'En_Revision' => 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+                                                'En_Revision' => 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-[#f0d8ab]',
                                                 'Observado' => 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300',
                                                 'Aprobado' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
                                                 'Rechazado' => 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
@@ -282,28 +282,28 @@
 
         {{-- COLUMNA DERECHA: CARGA DE REVISORES TÉCNICOS (1 columna) --}}
         <div class="space-y-6">
-            <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-xs">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div class="setc-window p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#38222a] mb-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#b29ea6]">
                         Carga por Revisor Técnico
                     </h3>
-                    <a href="{{ route('portal.matriz-cargas') }}" class="text-[11px] font-semibold text-[#0051d5] dark:text-blue-400 hover:underline">
+                    <a href="{{ route('portal.matriz-cargas') }}" class="text-[11px] font-semibold text-[#9f2241] dark:text-[#e5b869] hover:underline">
                         Balancear
                     </a>
                 </div>
 
                 <div class="space-y-3">
                     @forelse($revisores ?? [] as $rev)
-                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 space-y-2">
+                        <div class="p-3 rounded-lg bg-slate-50 dark:bg-[#24151b] border border-slate-100 dark:border-[#38222a] space-y-2">
                             <div class="flex items-center justify-between text-xs">
                                 <span class="font-semibold text-slate-900 dark:text-white">{{ $rev->Nombre }}</span>
-                                <span class="font-mono font-bold text-blue-600 dark:text-blue-400">{{ $rev->asignados_activos ?? 0 }} asignados</span>
+                                <span class="font-mono font-bold text-[#9f2241] dark:text-[#e5b869]">{{ $rev->asignados_activos ?? 0 }} asignados</span>
                             </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                            <div class="setc-chart-track">
                                 @php
                                     $porcentaje = min(100, (($rev->asignados_activos ?? 0) / 10) * 100);
                                 @endphp
-                                <div class="bg-[#0051d5] dark:bg-blue-500 h-1.5 rounded-full" style="width: {{ $porcentaje }}%"></div>
+                                <div class="setc-chart-fill" style="width: {{ $porcentaje }}%"></div>
                             </div>
                         </div>
                     @empty
@@ -315,8 +315,8 @@
             </div>
 
             {{-- Resumen Normativo --}}
-            <div class="bg-gradient-to-br from-[#001229] to-[#0a2540] rounded-2xl p-5 text-white shadow-xs">
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300 mb-2">
+            <div class="bg-gradient-to-br from-[#69152b] to-[#3d0c18] border border-[#bc955b]/50 rounded-2xl p-5 text-white shadow-xs">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e5b869] mb-2">
                     <span class="material-symbols-outlined text-sm">schedule</span>
                     <span>Plazos Normativos</span>
                 </div>

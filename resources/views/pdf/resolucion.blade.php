@@ -28,7 +28,7 @@
 
         .header-table {
             width: 100%;
-            background-color: #001229;
+            background-color: #69152b;
             color: #ffffff;
             padding: 16px 20px;
         }
@@ -63,7 +63,7 @@
             width: 140px;
         }
         .res-badge {
-            background-color: #0051d5;
+            background-color: #9f2241;
             color: #ffffff;
             padding: 6px 12px;
             border-radius: 6px;
@@ -134,7 +134,7 @@
             color: #0b1c30;
         }
         .dato-azul {
-            color: #0051d5;
+            color: #9f2241;
         }
         .dato-sub {
             font-size: 10px;
@@ -143,8 +143,8 @@
         }
 
         .qr-card {
-            background-color: #eff4ff;
-            border: 1px solid #dce9ff;
+            background-color: #fdf2f5;
+            border: 1px solid #f8d7e0;
             border-radius: 10px;
             padding: 12px;
             text-align: center;
@@ -172,7 +172,7 @@
             margin: 18px 0;
         }
         .sello-box {
-            border: 2.5px dashed #0051d5;
+            border: 2.5px dashed #9f2241;
             border-radius: 50%;
             width: 95px;
             height: 95px;
@@ -181,7 +181,7 @@
             padding-top: 18px;
             font-size: 8.5px;
             font-weight: bold;
-            color: #0051d5;
+            color: #9f2241;
             text-transform: uppercase;
             line-height: 1.25;
             opacity: 0.75;
@@ -198,7 +198,7 @@
         }
         .info-title {
             font-weight: bold;
-            color: #001229;
+            color: #69152b;
             margin-bottom: 4px;
             font-size: 9.5px;
         }

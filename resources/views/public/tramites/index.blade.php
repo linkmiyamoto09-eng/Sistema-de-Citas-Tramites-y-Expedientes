@@ -13,8 +13,8 @@
 <div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 w-full space-y-8">
     {{-- Cabecera de Página --}}
     <div class="space-y-3">
-        <span class="px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">Catálogo Normativo Institucional</span>
-        <h1 class="text-3xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+        <span class="px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">Catálogo Normativo Institucional</span>
+        <h1 class="text-3xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
             Trámites y Servicios al Ciudadano
         </h1>
         <p class="text-sm text-[#44474d] dark:text-slate-400 max-w-3xl">
@@ -23,14 +23,14 @@
     </div>
 
     {{-- Barra de Filtros y Búsqueda --}}
-    <div class="p-4 rounded-xl bg-white dark:bg-[#0e1c2e] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center gap-4">
+    <div class="p-4 rounded-xl bg-white dark:bg-[#1f1218] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-center gap-4">
         <form action="{{ route('tramites.index') }}" method="GET" class="relative flex-1 w-full">
             <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-lg pointer-events-none">search</span>
             <input type="text"
                    name="buscar"
                    value="{{ $busqueda ?? request('buscar') }}"
                    placeholder="Filtrar por nombre del trámite o descripción..."
-                   class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0b1624] text-sm text-[#0b1c30] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                   class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#160c10] text-sm text-[#69152b] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
         </form>
         @if (!empty($busqueda ?? request('buscar')))
             <a href="{{ route('tramites.index') }}" class="text-xs text-[#ba1a1a] dark:text-rose-400 font-semibold hover:underline flex items-center gap-1 shrink-0">
@@ -47,10 +47,10 @@
                 $versionVigente = $tramite->versiones->where('Estado_Ver_Tr', 'Vigente')->first() ?? $tramite->versiones->first();
                 $requisitosCount = $versionVigente ? $versionVigente->requisitos->count() : 0;
             @endphp
-            <div class="bg-white dark:bg-[#0e1c2e] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+            <div class="bg-white dark:bg-[#1f1218] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
                 <div class="space-y-4">
                     <div class="flex items-start justify-between">
-                        <div class="w-11 h-11 rounded-xl bg-[#eff4ff] dark:bg-blue-950/60 flex items-center justify-center text-[#001229] dark:text-blue-400 group-hover:bg-[#0051d5] group-hover:text-white transition-colors">
+                        <div class="w-11 h-11 rounded-xl bg-[#fdf2f5] dark:bg-[#2a151d] flex items-center justify-center text-[#69152b] dark:text-[#e5b869] group-hover:bg-[#9f2241] group-hover:text-white transition-colors">
                             <span class="material-symbols-outlined text-2xl">description</span>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#065f46] dark:text-emerald-300 text-xs font-semibold">
@@ -59,7 +59,7 @@
                     </div>
 
                     <div>
-                        <h2 class="text-lg font-bold text-[#001229] dark:text-white group-hover:text-[#0051d5] dark:group-hover:text-blue-400 transition-colors leading-snug">
+                        <h2 class="text-lg font-bold text-[#69152b] dark:text-white group-hover:text-[#9f2241] dark:group-hover:text-[#e5b869] transition-colors leading-snug">
                             {{ $tramite->Nombre }}
                         </h2>
                         <p class="text-xs text-[#44474d] dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">
@@ -70,7 +70,7 @@
                     {{-- Badges de Metadatos --}}
                     <div class="flex flex-wrap items-center gap-2 pt-2 text-xs text-[#44474d] dark:text-slate-400">
                         @if ($versionVigente)
-                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 font-medium">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] font-medium">
                                 <span class="material-symbols-outlined text-xs">tune</span>
                                 Ver. {{ $versionVigente->No_Version }}
                             </span>
@@ -84,26 +84,26 @@
 
                 {{-- Acciones --}}
                 <div class="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <a href="{{ route('tramites.show', $tramite->ID_Tipo_Tramite) }}" class="text-xs font-semibold text-[#0051d5] dark:text-blue-400 hover:underline flex items-center gap-1">
+                    <a href="{{ route('tramites.show', $tramite->ID_Tipo_Tramite) }}" class="text-xs font-semibold text-[#9f2241] dark:text-[#e5b869] hover:underline flex items-center gap-1">
                         <span>Ver requisitos</span>
                         <span class="material-symbols-outlined text-sm">arrow_forward</span>
                     </a>
                     @auth
-                        <a href="{{ route('solicitudes.create', $tramite->ID_Tipo_Tramite) }}" class="px-3.5 py-1.5 rounded-lg bg-[#001229] dark:bg-blue-600 hover:bg-[#0f2744] dark:hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer">
+                        <a href="{{ route('solicitudes.create', $tramite->ID_Tipo_Tramite) }}" class="px-3.5 py-1.5 rounded-lg bg-[#69152b] dark:bg-[#9f2241] hover:bg-[#821b35] dark:hover:bg-[#b5284c] text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer">
                             Iniciar Trámite
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-lg bg-[#001229] dark:bg-blue-600 hover:bg-[#0f2744] dark:hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer">
+                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-lg bg-[#69152b] dark:bg-[#9f2241] hover:bg-[#821b35] dark:hover:bg-[#b5284c] text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer">
                             Iniciar Trámite
                         </a>
                     @endauth
                 </div>
             </div>
         @empty
-            <div class="col-span-full py-16 text-center space-y-3 bg-white dark:bg-[#0e1c2e] rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <div class="col-span-full py-16 text-center space-y-3 bg-white dark:bg-[#1f1218] rounded-2xl border border-slate-200/80 dark:border-slate-800">
                 <span class="material-symbols-outlined text-4xl text-slate-400">search_off</span>
-                <p class="text-base font-semibold text-[#001229] dark:text-white">No se encontraron trámites con esos criterios.</p>
-                <a href="{{ route('tramites.index') }}" class="inline-block text-sm text-[#0051d5] dark:text-blue-400 hover:underline">
+                <p class="text-base font-semibold text-[#69152b] dark:text-white">No se encontraron trámites con esos criterios.</p>
+                <a href="{{ route('tramites.index') }}" class="inline-block text-sm text-[#9f2241] dark:text-[#e5b869] hover:underline">
                     Ver todos los trámites
                 </a>
             </div>

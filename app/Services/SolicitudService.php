@@ -31,7 +31,7 @@ class SolicitudService
     ): Solicitud {
         $year = date('Y');
 
-        return Cache::lock("folio_generation_{$year}", 10)->block(5, function () use ($solicitante, $idVersionTramite, $descripcion, $year): Solicitud {
+        $solicitud = Cache::lock("folio_generation_{$year}", 10)->block(5, function () use ($solicitante, $idVersionTramite, $descripcion, $year): Solicitud {
             return DB::transaction(function () use ($solicitante, $idVersionTramite, $descripcion, $year): Solicitud {
                 /** @var VersionTramite $versionTramite */
                 $versionTramite = VersionTramite::with(['tipoTramite', 'requisitos'])
@@ -107,6 +107,16 @@ class SolicitudService
                 return $solicitud->load(['folio', 'versionTramite', 'documentos.requisito']);
             });
         });
+
+        NotificacionTimelineService::notificar(
+            $solicitud,
+            'Fase 1 — Radicación',
+            'Solicitud Registrada',
+            'Tu trámite fue recibido correctamente en el portal SETC y se le asignó un folio oficial de seguimiento.',
+            "Folio asignado: {$solicitud->folio?->Codigo_Folio}"
+        );
+
+        return $solicitud;
     }
 
     /**

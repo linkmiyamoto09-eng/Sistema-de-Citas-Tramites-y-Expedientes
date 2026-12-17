@@ -13,6 +13,7 @@ use App\Models\Folio;
 use App\Models\Resolucion;
 use App\Models\Solicitud;
 use App\Models\Usuario;
+use App\Services\NotificacionTimelineService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -90,6 +91,17 @@ class ResolucionController extends Controller
 
         if ($error !== null) {
             return back()->with('error', $error);
+        }
+
+        if ($sol = Solicitud::find($idSolicitud)) {
+            $tipo = (string) $request->validated('tipo_resolucion');
+            NotificacionTimelineService::notificar(
+                $sol,
+                'Fase 5 — Resolución Final',
+                "Resolución {$tipo} Emitida",
+                'La autoridad supervisora ha formalizado la resolución oficial de tu expediente. Ya puedes consultarla y descargar el PDF con código QR desde tu portal.',
+                "Sentido de la resolución: {$tipo}"
+            );
         }
 
         return back()->with('success', 'Resolución formal emitida y registrada en el expediente.');

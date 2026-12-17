@@ -18,17 +18,17 @@
 }">
 
 {{-- ═══════════════════════════════════ HEADER / TÍTULO ══ --}}
-<div class="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6">
+<div class="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs p-6">
     <div>
         <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#f0d8ab] border border-[#e8c6d0] dark:border-[#bc955b]/40">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241] dark:bg-blue-400 animate-pulse"></span>
                 Algoritmo Heurístico L2 Activo
             </span>
             <span class="text-slate-400 dark:text-slate-500 text-xs">•</span>
             <span class="text-slate-500 dark:text-slate-400 text-xs font-medium">Turno Ordinario (08:00 – 17:00)</span>
         </div>
-        <h1 class="text-2xl lg:text-3xl font-bold text-[#0b1c30] dark:text-white tracking-tight" style="font-family: var(--font-display);">
+        <h1 class="text-2xl lg:text-3xl font-bold text-[#69152b] dark:text-white tracking-tight" style="font-family: var(--font-display);">
             Matriz de Distribución de Carga y Asignación
         </h1>
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">
@@ -45,19 +45,19 @@
         </form>
         <form method="POST" action="{{ route('portal.asignaciones.auto') }}" class="inline">
             @csrf
-            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 rounded-lg transition-all shadow-sm cursor-pointer">
+            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] rounded-lg transition-all shadow-sm cursor-pointer">
                 <span class="material-symbols-outlined text-base">bolt</span>
                 <span>Asignación Inteligente</span>
-                <span class="ml-1 px-2 py-0.5 rounded bg-blue-500/40 text-[10px] font-bold">Autobalance</span>
+                <span class="ml-1 px-2 py-0.5 rounded bg-[#9f2241]/40 text-[10px] font-bold">Autobalance</span>
             </button>
         </form>
     </div>
 </div>
 
 {{-- ═══════════════════════════════════ BANNER CAPACIDAD ══ --}}
-<div class="mb-6 bg-white dark:bg-[#111f33] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 bg-white dark:bg-[#22141a] border border-slate-200/90 dark:border-slate-800 rounded-xl p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
     <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-blue-700 dark:text-blue-400 shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] border border-[#f3d4dd] dark:border-blue-900 flex items-center justify-center text-[#7a1932] dark:text-[#e5b869] shrink-0">
             <span class="material-symbols-outlined text-2xl">speed</span>
         </div>
         <div>
@@ -74,7 +74,7 @@
     </div>
     <div class="flex items-center gap-3 min-w-[260px]">
         <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
-            <div class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width: {{ $capacidadPorcentaje ?? 0 }}%"></div>
+            <div class="bg-[#9f2241] h-full rounded-full transition-all duration-500" style="width: {{ $capacidadPorcentaje ?? 0 }}%"></div>
         </div>
         <span class="font-bold text-xs text-slate-700 dark:text-slate-300 shrink-0">{{ $enCurso ?? 0 }} / {{ $capacidadNominal ?? 0 }}</span>
     </div>
@@ -82,10 +82,10 @@
 
 {{-- ═══════════════════════════════════ KPIs ══ --}}
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-    <div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all">
+    <div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all">
         <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Revisores Activos</span>
-            <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#7a1932] dark:text-[#e5b869] flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg">badge</span>
             </div>
         </div>
@@ -99,7 +99,7 @@
         </div>
     </div>
 
-    <div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all">
+    <div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all">
         <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Expedientes en Cola</span>
             <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 flex items-center justify-center">
@@ -115,10 +115,10 @@
         </div>
     </div>
 
-    <div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all">
+    <div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 p-4 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all">
         <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tiempo Promedio Dictamen</span>
-            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#e5b869] flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg">timer</span>
             </div>
         </div>
@@ -136,7 +136,7 @@
 <div class="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-base font-bold text-[#0b1c30]" style="font-family: var(--font-display);">Panel de Revisores y Carga Activa</h2>
+            <h2 class="text-base font-bold text-[#69152b]" style="font-family: var(--font-display);">Panel de Revisores y Carga Activa</h2>
             <p class="text-xs text-slate-500 mt-0.5">Distribución en tiempo real de expedientes por revisor técnico L1/L2.</p>
         </div>
         <form method="GET" action="{{ route('portal.matriz-cargas') }}" class="flex items-center gap-3">
@@ -180,22 +180,22 @@
                     <tr class="hover:bg-slate-50 transition-colors">
                         <td class="py-3.5 px-6">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-[#0f2744] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                                <div class="w-8 h-8 rounded-full bg-[#821b35] text-white flex items-center justify-center font-bold text-xs shrink-0">
                                     {{ strtoupper(substr($revisor->Nombre ?? 'U', 0, 2)) }}
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="font-semibold text-[#0b1c30] text-xs">{{ $revisor->Nombre ?? 'Revisor' }}</span>
+                                    <span class="font-semibold text-[#69152b] text-xs">{{ $revisor->Nombre ?? 'Revisor' }}</span>
                                     <span class="text-[11px] text-slate-400">{{ $revisor->Email ?? '' }}</span>
                                 </div>
                             </div>
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#fdf2f5] text-[#7a1932] border border-[#e8c6d0]">
                                 {{ $revisor->role_label }}
                             </span>
                         </td>
                         <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white text-sm">
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold {{ $asignadosActivos > 0 ? 'bg-blue-50 dark:bg-blue-950/40 text-[#0051d5] dark:text-blue-400 border border-blue-200 dark:border-blue-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-500' }}" title="Expedientes en curso / pendientes de dictamen">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold {{ $asignadosActivos > 0 ? 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#e5b869] border border-[#e8c6d0] dark:border-[#bc955b]/40' : 'bg-slate-100 dark:bg-slate-800 text-slate-500' }}" title="Expedientes en curso / pendientes de dictamen">
                                 {{ $asignadosActivos }}
                             </span>
                         </td>
@@ -217,7 +217,7 @@
                             <td class="py-3.5 px-4 text-right">
                                 <button type="button"
                                         @click="showAssignModal = true; selectedRevisorId = {{ $revisor->ID_Usuarios }}; selectedRevisorName = @js($revisor->Nombre);"
-                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer">
+                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#fdf2f5] hover:text-[#7a1932] text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer">
                                     <span class="material-symbols-outlined text-xs">add_task</span>
                                     Asignar
                                 </button>
@@ -257,8 +257,8 @@
          class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">assignment_ind</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Asignar Expediente a Revisor</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">assignment_ind</span>
+                <h3 class="font-bold text-base text-[#69152b]">Asignar Expediente a Revisor</h3>
             </div>
             <button @click="showAssignModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -266,7 +266,7 @@
         </div>
 
         <p class="text-xs text-slate-600">
-            Revisor seleccionado: <strong class="text-[#0b1c30]" x-text="selectedRevisorName"></strong>
+            Revisor seleccionado: <strong class="text-[#69152b]" x-text="selectedRevisorName"></strong>
         </p>
 
         <form action="{{ route('portal.asignaciones.store') }}" method="POST" class="space-y-4">
@@ -274,7 +274,7 @@
             <input type="hidden" name="id_revisor" :value="selectedRevisorId">
 
             <div>
-                <label for="id_solicitud" class="block text-xs font-semibold text-[#0b1c30] mb-1">
+                <label for="id_solicitud" class="block text-xs font-semibold text-[#69152b] mb-1">
                     Seleccione un Expediente Pendiente en Cola
                 </label>
                 @php
@@ -283,7 +283,7 @@
                 @endphp
                 @if($pendientesValidos->isNotEmpty())
                     <select name="id_solicitud" id="id_solicitud" required
-                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                         <option value="">-- Seleccionar expediente --</option>
                         @foreach($pendientesValidos as $p)
                             <option value="{{ $p->ID_Solicitud }}">
@@ -310,7 +310,7 @@
                 </button>
                 @if($pendientesValidos->isNotEmpty())
                     <button type="submit"
-                            class="px-5 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+                            class="px-5 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
                         Confirmar Asignación
                     </button>
                 @endif

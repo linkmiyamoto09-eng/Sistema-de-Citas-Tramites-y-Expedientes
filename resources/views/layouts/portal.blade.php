@@ -59,11 +59,11 @@
             transform: translateX(2px);
         }
         .sidebar-btn-item.active {
-            background: linear-gradient(135deg, #0051d5 0%, #1d4ed8 100%) !important;
-            border-color: #3b82f6 !important;
+            background: linear-gradient(135deg, #9f2241 0%, #7a1932 100%) !important;
+            border-color: #bc955b !important;
             color: #ffffff !important;
             font-weight: 600;
-            box-shadow: 0 4px 14px rgba(0, 81, 213, 0.35);
+            box-shadow: 0 4px 14px rgba(159, 34, 65, 0.32);
         }
         .sidebar-btn-item.active .sidebar-btn-icon {
             background-color: rgba(255, 255, 255, 0.2) !important;
@@ -74,21 +74,21 @@
             color: #ffffff !important;
         }
 
-        /* ── En Modo Oscuro (html.dark) ── */
+        /* ── En Modo Oscuro (html.dark — Edomex Guinda & Dorado) ── */
         html.dark .sidebar-btn-item {
-            color: #cbd5e1;
-            background-color: rgba(15, 29, 46, 0.7);
-            border: 1px solid rgba(51, 65, 85, 0.55);
+            color: #e5d8dc;
+            background-color: rgba(31, 18, 23, 0.82);
+            border: 1px solid rgba(82, 51, 62, 0.65);
         }
         html.dark .sidebar-btn-item:hover {
-            background-color: rgba(26, 44, 69, 0.95);
-            border-color: rgba(96, 165, 250, 0.4);
+            background-color: rgba(49, 27, 35, 0.95);
+            border-color: rgba(188, 149, 91, 0.55);
             color: #ffffff;
             transform: translateX(2px);
         }
         html.dark .sidebar-btn-item.active {
-            background: linear-gradient(135deg, #0051d5 0%, #1d4ed8 100%) !important;
-            border-color: rgba(147, 197, 253, 0.5) !important;
+            background: linear-gradient(135deg, #9f2241 0%, #7a1932 100%) !important;
+            border-color: #bc955b !important;
             color: #ffffff !important;
         }
 
@@ -112,19 +112,15 @@
             border-color: rgba(0, 0, 0, 0.08) !important;
         }
         html:not(.dark) .sidebar-btn-icon.text-blue-300,
-        html:not(.dark) .sidebar-btn-icon .text-blue-300 { color: #1d4ed8 !important; }
-        html:not(.dark) .sidebar-btn-icon.text-sky-300,
-        html:not(.dark) .sidebar-btn-icon .text-sky-300 { color: #0284c7 !important; }
+        html:not(.dark) .sidebar-btn-icon .text-blue-300 { color: #821b35 !important; }
+        html:not(.dark) .sidebar-btn-icon.text-amber-300,
+        html:not(.dark) .sidebar-btn-icon .text-amber-300 { color: #8c6a35 !important; }
         html:not(.dark) .sidebar-btn-icon.text-rose-300,
-        html:not(.dark) .sidebar-btn-icon .text-rose-300 { color: #e11d48 !important; }
+        html:not(.dark) .sidebar-btn-icon .text-rose-300 { color: #9f2241 !important; }
         html:not(.dark) .sidebar-btn-icon.text-purple-300,
-        html:not(.dark) .sidebar-btn-icon .text-purple-300 { color: #7e22ce !important; }
-        html:not(.dark) .sidebar-btn-icon.text-indigo-300,
-        html:not(.dark) .sidebar-btn-icon .text-indigo-300 { color: #4338ca !important; }
+        html:not(.dark) .sidebar-btn-icon .text-purple-300 { color: #7a1932 !important; }
         html:not(.dark) .sidebar-btn-icon.text-teal-300,
         html:not(.dark) .sidebar-btn-icon .text-teal-300 { color: #0f766e !important; }
-        html:not(.dark) .sidebar-btn-icon.text-amber-300,
-        html:not(.dark) .sidebar-btn-icon .text-amber-300 { color: #b45309 !important; }
 
         /* ── Alternancia Fiable del Botón Modo Oscuro / Claro ── */
         html:not(.dark) .theme-toggle-dark {
@@ -173,7 +169,7 @@
 
     @stack('head')
 </head>
-<body class="h-full h-[100dvh] flex overflow-hidden bg-slate-50 dark:bg-[#070e17] text-slate-900 dark:text-slate-100 antialiased">
+<body class="h-full h-[100dvh] flex overflow-hidden bg-slate-50 dark:bg-[#120a0d] text-slate-900 dark:text-slate-100 antialiased">
     @include('partials.preloader')
 
     {{-- Overlay móvil --}}
@@ -181,41 +177,41 @@
 
     {{-- ════════════════════════════════════════════════════════ SIDEBAR ═════════ --}}
     <aside id="sidebar"
-           class="fixed inset-y-0 left-0 z-50 flex flex-col h-full w-64 bg-white dark:bg-[#0a1626] border-r border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static lg:flex-shrink-0 shadow-lg lg:shadow-none"
+           class="fixed inset-y-0 left-0 z-50 flex flex-col h-full w-64 bg-white dark:bg-[#1a0f14] border-r border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static lg:flex-shrink-0 shadow-lg lg:shadow-none"
            aria-label="Panel de navegación">
 
         {{-- Logo & Contexto operativo --}}
-        <div class="px-4 py-4 shrink-0 border-b border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-[#08121f]">
+        <div class="px-4 py-4 shrink-0 border-b border-slate-200 dark:border-[#38222a] bg-slate-50 dark:bg-[#120a0d]">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-white/10 p-1 flex items-center justify-center shrink-0 border border-blue-200/80 dark:border-white/20">
+                    <div class="w-10 h-10 rounded-xl bg-[#fdf2f5] dark:bg-white/10 p-1 flex items-center justify-center shrink-0 border border-[#bc955b]/40 dark:border-[#bc955b]/30">
                         <img src="{{ asset('images/logo.png') }}" alt="Logo SETC" class="h-8 w-auto object-contain">
                     </div>
                     <div class="flex flex-col leading-tight min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-slate-900 dark:text-white font-bold text-base tracking-tight" style="font-family: var(--font-display);">S.E.T.C.</span>
-                            <span class="px-1.5 py-0.5 rounded text-white font-bold text-[9px] bg-[#0051d5] tracking-wider">ENTERPRISE</span>
+                            <span class="text-[#69152b] dark:text-white font-bold text-base tracking-tight" style="font-family: var(--font-display);">S.E.T.C.</span>
+                            <span class="px-1.5 py-0.5 rounded text-white font-bold text-[9px] bg-[#9f2241] border border-[#bc955b]/40 tracking-wider">EDOMEX</span>
                         </div>
-                        <span class="text-[11px] truncate text-slate-500 dark:text-slate-400 font-medium">Expedientes, Trámites y Citas</span>
+                        <span class="text-[11px] truncate text-slate-500 dark:text-[#b29ea6] font-medium">Expedientes, Trámites y Citas</span>
                     </div>
                 </div>
                 {{-- Botón cerrar sidebar en móvil --}}
-                <button type="button" data-toggle-sidebar class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer" aria-label="Cerrar menú">
+                <button type="button" data-toggle-sidebar class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#24151b] transition-colors shrink-0 cursor-pointer" aria-label="Cerrar menú">
                     <span class="material-symbols-outlined text-xl">close</span>
                 </button>
             </div>
 
             {{-- Identidad Institucional --}}
-            <div class="px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <div class="px-3 py-2 rounded-xl bg-white dark:bg-[#1b1014] border border-slate-200 dark:border-[#38222a]">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Identidad Institucional</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#b29ea6]">Identidad Institucional</span>
                     <div class="flex items-center gap-1">
                         <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
                         <span class="text-[10px] text-emerald-600 dark:text-emerald-300 font-semibold">Oficial</span>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 text-slate-800 dark:text-white text-xs">
-                    <span class="material-symbols-outlined text-sm text-[#0051d5] dark:text-blue-400">verified</span>
+                    <span class="material-symbols-outlined text-sm text-[#9f2241] dark:text-[#e5b869]">verified</span>
                     <span class="font-medium truncate">{{ auth()->user()->role_label ?? 'Personal Institucional' }}</span>
                 </div>
             </div>
@@ -236,27 +232,27 @@
 
                 @if($isAdmin)
                     {{-- ─── ADMINISTRADOR ────────────────────────────────────────── --}}
-                    <div class="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    <div class="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#b29ea6] flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#bc955b]"></span>
                         Panel Principal
                     </div>
 
                     <a href="{{ route('portal.dashboard') }}"
                        class="sidebar-btn-item {{ Request::routeIs('portal.dashboard') ? 'active' : '' }}">
-                        <div class="sidebar-btn-icon bg-blue-500/20 text-blue-300 border border-blue-400/20">
+                        <div class="sidebar-btn-icon bg-rose-500/15 text-[#9f2241] dark:text-[#f0a3b6] border border-rose-400/20">
                             <span class="material-symbols-outlined text-base">dashboard</span>
                         </div>
                         <span class="flex-1 truncate">Dashboard Operativo</span>
                     </a>
 
-                    <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                    <div class="px-2 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#b29ea6] flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241]"></span>
                         Configuración & Seguridad
                     </div>
 
                     <a href="{{ route('portal.usuarios') }}"
                        class="sidebar-btn-item {{ Request::routeIs('portal.usuarios*') ? 'active' : '' }}">
-                        <div class="sidebar-btn-icon bg-sky-500/20 text-sky-300 border border-sky-400/20">
+                        <div class="sidebar-btn-icon bg-amber-500/15 text-[#8c6a35] dark:text-[#e5b869] border border-amber-400/20">
                             <span class="material-symbols-outlined text-base">manage_accounts</span>
                         </div>
                         <span class="flex-1 truncate">Gestión de Usuarios</span>
@@ -308,7 +304,7 @@
 
                     <a href="{{ route('portal.revisor-dashboard') }}"
                        class="sidebar-btn-item {{ Request::routeIs('portal.revisor-dashboard*') ? 'active' : '' }}">
-                        <div class="sidebar-btn-icon bg-blue-500/20 text-blue-300 border border-blue-400/20">
+                        <div class="sidebar-btn-icon bg-rose-500/15 text-[#9f2241] dark:text-[#f0a3b6] border border-rose-400/20">
                             <span class="material-symbols-outlined text-base">monitoring</span>
                         </div>
                         <span class="flex-1 truncate">Mando de Revisión Técnica</span>
@@ -337,14 +333,14 @@
 
                 @elseif($isSupervisor)
                     {{-- ─── SUPERVISOR / DICTAMINADOR ────────────────────────────── --}}
-                    <div class="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    <div class="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#b29ea6] flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#bc955b]"></span>
                         Supervisión & Mando
                     </div>
 
                     <a href="{{ route('portal.supervisor-dashboard') }}"
                        class="sidebar-btn-item {{ Request::routeIs('portal.supervisor-dashboard*') ? 'active' : '' }}">
-                        <div class="sidebar-btn-icon bg-blue-500/20 text-blue-300 border border-blue-400/20">
+                        <div class="sidebar-btn-icon bg-rose-500/15 text-[#9f2241] dark:text-[#f0a3b6] border border-rose-400/20">
                             <span class="material-symbols-outlined text-base">dashboard_customize</span>
                         </div>
                         <span class="flex-1 truncate">Mando de Supervisión</span>
@@ -352,7 +348,7 @@
 
                     <a href="{{ route('portal.matriz-cargas') }}"
                        class="sidebar-btn-item {{ Request::routeIs('portal.matriz-cargas*') ? 'active' : '' }}">
-                        <div class="sidebar-btn-icon bg-indigo-500/20 text-indigo-300 border border-indigo-400/20">
+                        <div class="sidebar-btn-icon bg-amber-500/15 text-[#8c6a35] dark:text-[#e5b869] border border-amber-400/20">
                             <span class="material-symbols-outlined text-base">balance</span>
                         </div>
                         <span class="flex-1 truncate">Matriz de Asignaciones</span>
@@ -381,14 +377,14 @@
 
                 @else
                     {{-- ─── PERSONAL INSTITUCIONAL GENERAL ──────────────────────── --}}
-                    <div class="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                    <div class="px-2 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#b29ea6] flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#bc955b]"></span>
                         Panel Institucional
                     </div>
 
                     <a href="{{ route('home') }}"
                        class="sidebar-btn-item">
-                        <div class="sidebar-btn-icon bg-blue-500/20 text-blue-300 border border-blue-400/20">
+                        <div class="sidebar-btn-icon bg-rose-500/15 text-[#9f2241] dark:text-[#f0a3b6] border border-rose-400/20">
                             <span class="material-symbols-outlined text-base">home</span>
                         </div>
                         <span class="flex-1 truncate">Portal Principal</span>
@@ -398,15 +394,15 @@
         </nav>
 
         {{-- Usuario actual e interactividad de sesión (pie del sidebar) --}}
-        <div class="shrink-0 px-3 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#08121f]" x-data="{ openUser: false }">
+        <div class="shrink-0 px-3 py-3 border-t border-slate-200 dark:border-[#38222a] bg-slate-50 dark:bg-[#120a0d]" x-data="{ openUser: false }">
             <div class="relative">
                 <div @click="openUser = !openUser"
-                     class="flex items-center gap-2.5 p-2 rounded-xl bg-white dark:bg-slate-900/90 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer group">
-                    <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-xs shrink-0 bg-[#0051d5] group-hover:scale-105 transition-transform">
+                     class="flex items-center gap-2.5 p-2 rounded-xl bg-white dark:bg-[#1b1014] hover:bg-slate-100 dark:hover:bg-[#24151b] border border-slate-200 dark:border-[#38222a] hover:border-[#bc955b]/60 transition-all cursor-pointer group">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold text-xs shrink-0 bg-[#9f2241] group-hover:scale-105 transition-transform">
                         {{ strtoupper(substr(auth()->user()->Nombre ?? auth()->user()->name ?? 'U', 0, 1)) }}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-slate-900 dark:text-white font-semibold truncate text-xs group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">
+                        <p class="text-slate-900 dark:text-white font-semibold truncate text-xs group-hover:text-[#9f2241] dark:group-hover:text-[#e5b869] transition-colors">
                             {{ auth()->user()->Nombre ?? auth()->user()->name ?? 'Usuario' }}
                         </p>
                         <p class="truncate text-[10px] text-slate-500 dark:text-slate-400">
@@ -434,7 +430,7 @@
                      x-transition:leave="transition ease-in duration-100"
                      x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                      x-transition:leave-end="opacity-0 translate-y-2 scale-95"
-                     class="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-[#0c1a2e] border border-slate-200 dark:border-slate-700/80 rounded-xl shadow-2xl p-2 z-50 text-slate-800 dark:text-slate-200"
+                     class="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-[#180e12] border border-slate-200 dark:border-[#4a2e38] rounded-xl shadow-2xl p-2 z-50 text-slate-800 dark:text-slate-200"
                      style="display: none;">
                     <div class="px-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-1">
                         <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sesión Institucional</span>
@@ -458,7 +454,7 @@
     <div class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
 
         {{-- ── Topbar ── --}}
-        <header class="shrink-0 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 min-h-[3.5rem] sm:min-h-[4rem] z-30 bg-white dark:bg-[#0a1626] border-b border-slate-200/90 dark:border-slate-800 shadow-xs"
+        <header class="shrink-0 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 min-h-[3.5rem] sm:min-h-[4rem] z-30 bg-white dark:bg-[#160d10] border-b-2 border-[#bc955b]/60 shadow-xs"
                 style="padding-top: max(0.5rem, env(safe-area-inset-top)); padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right));">
 
             {{-- Toggle sidebar (mobile) + Marca móvil + Buscador --}}
@@ -489,7 +485,7 @@
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400 pointer-events-none">search</span>
                     <input type="text"
                            name="{{ $searchParam }}"
-                           class="w-full h-9 pl-9 pr-8 text-xs bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0051d5]/20 placeholder:text-slate-400"
+                           class="w-full h-9 pl-9 pr-8 text-xs bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#9f2241]/20 placeholder:text-slate-400"
                            placeholder="Buscar por Folio, Administrado, RFC..."
                            value="{{ request($searchParam) ?? request('q') }}">
                 </form>
@@ -527,9 +523,9 @@
                     </button>
                     <div x-show="openNotif" @click.outside="openNotif = false"
                          x-transition
-                         class="dropdown-menu absolute right-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] z-50 bg-white dark:bg-[#111f33] rounded-xl shadow-lg border border-slate-200 dark:border-slate-800" role="dialog" aria-label="Panel de notificaciones" style="display: none;">
+                         class="dropdown-menu absolute right-0 top-full mt-2 w-72 sm:w-80 max-w-[calc(100vw-2rem)] z-50 bg-white dark:bg-[#22141a] rounded-xl shadow-lg border border-slate-200 dark:border-slate-800" role="dialog" aria-label="Panel de notificaciones" style="display: none;">
                         <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <span class="text-sm font-bold text-[#0b1c30] dark:text-white">Notificaciones</span>
+                            <span class="text-sm font-bold text-[#69152b] dark:text-white">Notificaciones</span>
                             <span class="text-xs text-slate-400 font-mono">{{ now()->format('d/m/Y') }}</span>
                         </div>
                         <div class="py-1 max-h-80 overflow-y-auto custom-scroll divide-y divide-slate-100 dark:divide-slate-800">
@@ -544,7 +540,7 @@
                                             ->get()
                                             ->map(fn($b) => [
                                                 'icon' => 'admin_panel_settings',
-                                                'color' => 'bg-slate-100 dark:bg-slate-800 text-[#001229] dark:text-slate-200',
+                                                'color' => 'bg-slate-100 dark:bg-slate-800 text-[#69152b] dark:text-slate-200',
                                                 'title' => $b->Accion ?? 'Evento de Sistema',
                                                 'desc' => $b->Descripcion,
                                                 'time' => $b->Fecha_Creacion ? $b->Fecha_Creacion->diffForHumans() : 'Reciente',
@@ -570,7 +566,7 @@
                                             ->get()
                                             ->map(fn($s) => [
                                                 'icon' => 'gavel',
-                                                'color' => 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300',
+                                                'color' => 'bg-indigo-50 dark:bg-[#2a151d] text-indigo-700 dark:text-[#f0d8ab]',
                                                 'title' => 'Listo para Resolución',
                                                 'desc' => 'Folio: ' . ($s->folio?->Codigo_Folio ?? ('EXP-' . $s->ID_Solicitud)),
                                                 'time' => $s->updated_at ? $s->updated_at->diffForHumans() : 'Reciente',
@@ -592,7 +588,7 @@
 
                                                 return [
                                                     'icon' => $docSub ? 'published_with_changes' : 'assignment_turned_in',
-                                                    'color' => 'bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300',
+                                                    'color' => 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab]',
                                                     'title' => $docSub ? 'Subsanación por Revisar' : 'Expediente Asignado a tu Mesa',
                                                     'desc' => 'Folio: ' . ($a->solicitud?->folio?->Codigo_Folio ?? ('EXP-' . $a->ID_Solicitud)),
                                                     'time' => $a->created_at ? $a->created_at->diffForHumans() : 'Reciente',
@@ -631,7 +627,7 @@
                     </button>
                     <div x-show="openAyuda" @click.outside="openAyuda = false"
                          x-transition
-                         class="dropdown-menu absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] z-50 bg-white dark:bg-[#111f33] rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 p-3" role="dialog" style="display: none;">
+                         class="dropdown-menu absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] z-50 bg-white dark:bg-[#22141a] rounded-xl shadow-lg border border-slate-200 dark:border-slate-800 p-3" role="dialog" style="display: none;">
                         <span class="text-xs font-bold text-slate-800 dark:text-white block border-b border-slate-100 dark:border-slate-800 pb-2 mb-2">Mesa de Ayuda SETC</span>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                             Para soporte técnico o asistencia normativa, contacte a soporte@setc.gob.pe o llame a la extensión interna 401.
@@ -641,7 +637,7 @@
 
                 {{-- Tarjeta de Usuario en Topbar: compacta en móvil --}}
                 <div class="flex items-center gap-2 p-1 sm:px-3 sm:py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 select-none shadow-2xs shrink-0">
-                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-gradient-to-br from-[#0051d5] to-[#1e40af] shrink-0 shadow-xs">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-gradient-to-br from-[#9f2241] to-[#1e40af] shrink-0 shadow-xs">
                         {{ strtoupper(substr(auth()->user()->Nombre ?? auth()->user()->name ?? 'U', 0, 1)) }}
                     </div>
                     <div class="hidden sm:flex flex-col text-left leading-tight">
@@ -650,7 +646,7 @@
                         </span>
                         <div class="flex items-center gap-1.5 mt-0.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 animate-pulse"></span>
-                            <span class="text-[10px] font-bold text-[#0051d5] dark:text-blue-300 font-mono tracking-tight uppercase truncate max-w-[140px]">
+                            <span class="text-[10px] font-bold text-[#9f2241] dark:text-[#f0d8ab] font-mono tracking-tight uppercase truncate max-w-[140px]">
                                 {{ auth()->user()->role_label ?? 'Personal SETC' }}
                             </span>
                         </div>
@@ -660,7 +656,7 @@
         </header>
 
         {{-- ── ÁREA DE CONTENIDO SCROLLABLE (SOLUCIÓN DEFINITIVA DE SCROLL) ── --}}
-        <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scroll bg-slate-50 dark:bg-[#070e17]" id="portal-content-scroll">
+        <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scroll bg-slate-50 dark:bg-[#120a0d]" id="portal-content-scroll">
 
             {{-- Breadcrumb interno --}}
             @hasSection('breadcrumb')
@@ -694,8 +690,8 @@
                         </div>
                     @endif
                     @if(session('info'))
-                        <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-200 text-xs flex items-center gap-2">
-                            <span class="material-symbols-outlined text-base text-blue-600">info</span>
+                        <div class="p-3.5 rounded-xl bg-[#fdf2f5] dark:bg-[#2a151d] border border-[#e8c6d0] dark:border-[#bc955b]/40 text-[#69152b] dark:text-[#f7ebd4] text-xs flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base text-[#9f2241]">info</span>
                             <span>{{ session('info') }}</span>
                         </div>
                     @endif

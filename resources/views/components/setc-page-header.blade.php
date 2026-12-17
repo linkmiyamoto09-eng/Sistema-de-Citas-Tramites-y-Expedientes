@@ -46,11 +46,11 @@
     $padding = $compact ? 'p-6' : 'p-8';
 @endphp
 
-<div class="relative overflow-hidden rounded-xl {{ $padding }} shadow-sm bg-white dark:bg-[#111f33] border border-slate-200/80 dark:border-slate-800">
+<div class="relative overflow-hidden rounded-xl {{ $padding }} shadow-sm bg-white dark:bg-[#22141a] border border-slate-200/80 dark:border-slate-800">
 
     {{-- Glow decorativo --}}
     @if($glow)
-        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full pointer-events-none bg-blue-500/10 dark:bg-blue-500/15 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full pointer-events-none bg-[#9f2241]/10 dark:bg-[#9f2241]/15 blur-3xl" aria-hidden="true"></div>
     @endif
 
     <div class="relative z-10 flex flex-col {{ $compact ? 'lg:flex-row lg:items-center' : 'lg:flex-row lg:items-start' }} justify-between gap-6">
@@ -62,7 +62,7 @@
             @if($tag || $tagFolio)
                 <div class="flex flex-wrap items-center gap-2">
                     @if($tag)
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-label-sm bg-[#e5eeff] dark:bg-blue-950/60 text-[#0b1c30] dark:text-blue-200 border border-blue-200/60 dark:border-blue-800/60">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-label-sm bg-[#e5eeff] dark:bg-[#2a151d] text-[#69152b] dark:text-[#f7ebd4] border border-[#e8c6d0]/60 dark:border-[#bc955b]/40">
                             @if($icon)
                                 <span class="material-symbols-outlined text-xs" aria-hidden="true">{{ $icon }}</span>
                             @else
@@ -72,7 +72,7 @@
                         </div>
                     @endif
                     @if($tagFolio)
-                        <span class="text-code-sm font-medium px-2 py-0.5 rounded bg-[#d3e4fe] dark:bg-slate-800 text-[#0051d5] dark:text-blue-300">
+                        <span class="text-code-sm font-medium px-2 py-0.5 rounded bg-[#d3e4fe] dark:bg-slate-800 text-[#9f2241] dark:text-[#f0d8ab]">
                             {{ $tagFolio }}
                         </span>
                     @endif
@@ -81,7 +81,7 @@
 
             {{-- Título --}}
             @if($title)
-                <h1 class="{{ $compact ? 'text-headline-md' : 'text-headline-xl' }} tracking-tight text-[#001229] dark:text-white"
+                <h1 class="{{ $compact ? 'text-headline-md' : 'text-headline-xl' }} tracking-tight text-[#69152b] dark:text-white"
                     style="font-family: var(--font-display);">
                     {{ $title }}
                 </h1>

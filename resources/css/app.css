@@ -16,61 +16,61 @@
     --font-display:     'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-headline-sm: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-    /* ── Colores — Superficies ── */
-    --color-surface:                    #f8f9ff;
-    --color-surface-dim:                #cbdbf5;
-    --color-surface-bright:             #f8f9ff;
+    /* ── Colores — Superficies (Estilo Institucional Edomex) ── */
+    --color-surface:                    #f7f7f8;
+    --color-surface-dim:                #e5e7eb;
+    --color-surface-bright:             #ffffff;
     --color-surface-container-lowest:   #ffffff;
-    --color-surface-container-low:      #eff4ff;
-    --color-surface-container:          #e5eeff;
-    --color-surface-container-high:     #dce9ff;
-    --color-surface-container-highest:  #d3e4fe;
-    --color-background:                 #f8f9ff;
+    --color-surface-container-low:      #fdf2f5;
+    --color-surface-container:          #f9e6ec;
+    --color-surface-container-high:     #f3d4dd;
+    --color-surface-container-highest:  #ecc0cd;
+    --color-background:                 #f7f7f8;
 
     /* ── Colores — Texto sobre superficie ── */
-    --color-on-surface:                 #0b1c30;
-    --color-on-surface-variant:         #44474d;
-    --color-inverse-surface:            #213145;
-    --color-inverse-on-surface:         #eaf1ff;
-    --color-surface-variant:            #d3e4fe;
-    --color-surface-tint:               #4a5f7f;
+    --color-on-surface:                 #333333;
+    --color-on-surface-variant:         #555555;
+    --color-inverse-surface:            #4a1020;
+    --color-inverse-on-surface:         #fdf2f5;
+    --color-surface-variant:            #f3d4dd;
+    --color-surface-tint:               #9f2241;
 
     /* ── Colores — Bordes ── */
-    --color-outline:                    #74777e;
-    --color-outline-variant:            #c4c6ce;
+    --color-outline:                    #767676;
+    --color-outline-variant:            #d1d5db;
 
-    /* ── Colores — Primary (Deep Navy) ── */
-    --color-primary:                    #001229;
-    --color-primary-hover:              #0f2744;
+    /* ── Colores — Primary (Guinda Institucional Edomex) ── */
+    --color-primary:                    #69152b;
+    --color-primary-hover:              #821b35;
     --color-on-primary:                 #ffffff;
-    --color-primary-container:          #0f2744;
-    --color-on-primary-container:       #798fb1;
-    --color-inverse-primary:            #b2c8ed;
-    --color-primary-fixed:              #d4e3ff;
-    --color-primary-fixed-dim:          #b2c8ed;
-    --color-on-primary-fixed:           #021c39;
-    --color-on-primary-fixed-variant:   #324866;
+    --color-primary-container:          #9f2241;
+    --color-on-primary-container:       #f9dfe5;
+    --color-inverse-primary:            #e8b4c0;
+    --color-primary-fixed:              #f8d7e0;
+    --color-primary-fixed-dim:          #e8b4c0;
+    --color-on-primary-fixed:           #4a1020;
+    --color-on-primary-fixed-variant:   #7a1932;
 
-    /* ── Colores — Secondary (Civic Royal Blue) ── */
-    --color-secondary:                  #0051d5;
-    --color-secondary-hover:            #003ea8;
+    /* ── Colores — Secondary (Guinda / Vino) ── */
+    --color-secondary:                  #9f2241;
+    --color-secondary-hover:            #7a1932;
     --color-on-secondary:               #ffffff;
-    --color-secondary-container:        #316bf3;
-    --color-on-secondary-container:     #fefcff;
-    --color-secondary-fixed:            #dbe1ff;
-    --color-secondary-fixed-dim:        #b4c5ff;
-    --color-on-secondary-fixed:         #00174b;
-    --color-on-secondary-fixed-variant: #003ea8;
+    --color-secondary-container:        #bc955b;
+    --color-on-secondary-container:     #ffffff;
+    --color-secondary-fixed:            #fdf8ef;
+    --color-secondary-fixed-dim:        #e6d3b3;
+    --color-on-secondary-fixed:         #4a3516;
+    --color-on-secondary-fixed-variant: #8c6a35;
 
-    /* ── Colores — Tertiary (Emerald Gov) ── */
-    --color-tertiary:                   #00160c;
+    /* ── Colores — Tertiary (Dorado Institucional Edomex) ── */
+    --color-tertiary:                   #8c6a35;
     --color-on-tertiary:                #ffffff;
-    --color-tertiary-container:         #002d1d;
-    --color-on-tertiary-container:      #1fa072;
-    --color-tertiary-fixed:             #85f8c4;
-    --color-tertiary-fixed-dim:         #68dba9;
-    --color-on-tertiary-fixed:          #002114;
-    --color-on-tertiary-fixed-variant:  #005137;
+    --color-tertiary-container:         #bc955b;
+    --color-on-tertiary-container:      #ffffff;
+    --color-tertiary-fixed:             #bc955b;
+    --color-tertiary-fixed-dim:         #a37d44;
+    --color-on-tertiary-fixed:          #3b2a10;
+    --color-on-tertiary-fixed-variant:  #755728;
 
     /* ── Colores — Error ── */
     --color-error:                      #ba1a1a;
@@ -122,35 +122,35 @@
 html.dark {
     color-scheme: dark;
 
-    --color-surface:                    #0a1626;
-    --color-surface-dim:                #070e17;
-    --color-surface-bright:             #111f33;
-    --color-surface-container-lowest:   #0b1624;
-    --color-surface-container-low:      #0e1c2e;
-    --color-surface-container:          #111f33;
-    --color-surface-container-high:     #162740;
-    --color-surface-container-highest:  #1b304f;
-    --color-background:                 #070e17;
+    --color-surface:                    #160d10;
+    --color-surface-dim:                #0d0709;
+    --color-surface-bright:             #24151b;
+    --color-surface-container-lowest:   #130b0e;
+    --color-surface-container-low:      #1b1014;
+    --color-surface-container:          #24151b;
+    --color-surface-container-high:     #2f1c23;
+    --color-surface-container-highest:  #3b232c;
+    --color-background:                 #0d0709;
 
-    --color-on-surface:                 #f1f5f9;
-    --color-on-surface-variant:         #94a3b8;
-    --color-inverse-surface:            #eaf1ff;
-    --color-inverse-on-surface:         #070e17;
-    --color-surface-variant:            #162740;
+    --color-on-surface:                 #f5eff1;
+    --color-on-surface-variant:         #c5b4ba;
+    --color-inverse-surface:            #fdf2f5;
+    --color-inverse-on-surface:         #130b0e;
+    --color-surface-variant:            #2f1c23;
 
-    --color-outline:                    #334155;
-    --color-outline-variant:            #1e293b;
+    --color-outline:                    #52333e;
+    --color-outline-variant:            #38222a;
 
-    --color-primary:                    #f8fafc;
-    --color-primary-hover:              #93c5fd;
-    --color-on-primary:                 #001229;
-    --color-primary-container:          #162740;
-    --color-on-primary-container:       #93c5fd;
-    --color-primary-fixed:              rgba(37, 99, 235, 0.25);
-    --color-on-primary-fixed:           #bfdbfe;
+    --color-primary:                    #f4e6ea;
+    --color-primary-hover:              #e5b869;
+    --color-on-primary:                 #1b0b10;
+    --color-primary-container:          #7a1932;
+    --color-on-primary-container:       #fce8ee;
+    --color-primary-fixed:              rgba(159, 34, 65, 0.28);
+    --color-on-primary-fixed:           #f9d6df;
 
-    --color-secondary-fixed:            rgba(37, 99, 235, 0.25);
-    --color-on-secondary-fixed:         #bfdbfe;
+    --color-secondary-fixed:            rgba(188, 149, 91, 0.24);
+    --color-on-secondary-fixed:         #f0d8ab;
 
     --color-success-bg:                 rgba(5, 150, 105, 0.22);
     --color-success-text:               #6ee7b7;
@@ -159,7 +159,7 @@ html.dark {
     --color-danger-bg:                  rgba(225, 29, 72, 0.22);
     --color-danger-text:                #fda4af;
 
-    --shadow-header:                    0 1px 8px rgba(0, 0, 0, 0.35);
+    --shadow-header:                    0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 /* ── Alternancia Fiable del Botón Modo Oscuro / Claro ── */
@@ -176,25 +176,24 @@ html.dark .theme-toggle-light {
     display: inline-flex !important;
 }
 
-/* ── REGLAS GLOBALES MODO OSCURO PARA EVITAR BLOQUES BLANCOS Y TEXTO DESAPARECIDO ── */
-/* Se excluyen elementos con clases explícitas dark:* para respetar overrides específicos */
+/* ── REGLAS GLOBALES MODO OSCURO INSTITUCIONAL EDOMEX (Guinda + Dorado) ── */
 html.dark {
-    background-color: #070e17;
-    color: #f1f5f9;
+    background-color: #0d0709;
+    color: #f5eff1;
 }
 
 html.dark body {
-    background-color: #070e17;
-    color: #f1f5f9;
+    background-color: #0d0709;
+    color: #f5eff1;
 }
 
-/* 1. Contenedores y Tarjetas: Transición de bg-white a navy institucional profundo */
+/* 1. Contenedores y Tarjetas: Transición de bg-white a guinda-obsidiana */
 html.dark .bg-white:not([class*="dark:bg-"]),
 html.dark .bg-white\/80:not([class*="dark:bg-"]),
 html.dark .bg-white\/92:not([class*="dark:bg-"]),
 html.dark .bg-white\/95:not([class*="dark:bg-"]) {
-    background-color: #0e1c2e;
-    color: #f1f5f9;
+    background-color: #180e12;
+    color: #f5eff1;
 }
 
 /* 2. Fondos secundarios y terciarios */
@@ -204,21 +203,21 @@ html.dark .bg-slate-50\/60:not([class*="dark:bg-"]),
 html.dark .bg-slate-50\/70:not([class*="dark:bg-"]),
 html.dark .bg-slate-50\/80:not([class*="dark:bg-"]),
 html.dark .bg-gray-50:not([class*="dark:bg-"]) {
-    background-color: #0a1626;
+    background-color: #130b0e;
 }
 
 html.dark .bg-slate-100:not([class*="dark:bg-"]),
 html.dark .bg-slate-100\/80:not([class*="dark:bg-"]),
 html.dark .bg-gray-100:not([class*="dark:bg-"]) {
-    background-color: #162740;
+    background-color: #24151b;
 }
 
 html.dark .bg-slate-200:not([class*="dark:bg-"]),
 html.dark .bg-gray-200:not([class*="dark:bg-"]) {
-    background-color: #1e3557;
+    background-color: #321d25;
 }
 
-/* Fondos tintados suaves adaptados a oscuro */
+/* Fondos tintados suaves adaptados a Guinda/Dorado en oscuro */
 html.dark .bg-blue-50:not([class*="dark:bg-"]),
 html.dark .bg-blue-50\/30:not([class*="dark:bg-"]),
 html.dark .bg-blue-50\/40:not([class*="dark:bg-"]),
@@ -232,7 +231,7 @@ html.dark .bg-\[\#eff4ff\]\/60:not([class*="dark:bg-"]),
 html.dark .bg-\[\#eff4ff\]\/70:not([class*="dark:bg-"]),
 html.dark .bg-\[\#e5eeff\]:not([class*="dark:bg-"]),
 html.dark .bg-\[\#dce9ff\]:not([class*="dark:bg-"]) {
-    background-color: rgba(0, 81, 213, 0.22);
+    background-color: rgba(159, 34, 65, 0.22);
 }
 
 html.dark .bg-emerald-50:not([class*="dark:bg-"]),
@@ -250,7 +249,7 @@ html.dark .bg-amber-50:not([class*="dark:bg-"]),
 html.dark .bg-amber-50\/40:not([class*="dark:bg-"]),
 html.dark .bg-amber-100:not([class*="dark:bg-"]),
 html.dark .bg-yellow-50:not([class*="dark:bg-"]) {
-    background-color: rgba(217, 119, 6, 0.22);
+    background-color: rgba(188, 149, 91, 0.22);
 }
 
 html.dark .bg-rose-50:not([class*="dark:bg-"]),
@@ -267,7 +266,7 @@ html.dark .bg-purple-50\/40:not([class*="dark:bg-"]),
 html.dark .bg-purple-100:not([class*="dark:bg-"]),
 html.dark .bg-indigo-50:not([class*="dark:bg-"]),
 html.dark .bg-indigo-100:not([class*="dark:bg-"]) {
-    background-color: rgba(99, 102, 241, 0.22);
+    background-color: rgba(188, 149, 91, 0.18);
 }
 
 /* Estados hover de botones/filas sin clase dark:hover:bg-* */
@@ -275,18 +274,18 @@ html.dark .hover\:bg-slate-50:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-slate-50\/70:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-slate-100:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-slate-200:not([class*="dark:hover:bg-"]):hover {
-    background-color: rgba(30, 41, 59, 0.7);
+    background-color: rgba(56, 34, 42, 0.65);
 }
 html.dark .hover\:bg-blue-50:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-blue-100:not([class*="dark:hover:bg-"]):hover {
-    background-color: rgba(37, 99, 235, 0.3);
+    background-color: rgba(159, 34, 65, 0.34);
 }
 html.dark .hover\:bg-emerald-100:not([class*="dark:hover:bg-"]):hover {
     background-color: rgba(5, 150, 105, 0.32);
 }
 html.dark .hover\:bg-amber-50:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-amber-100:not([class*="dark:hover:bg-"]):hover {
-    background-color: rgba(217, 119, 6, 0.32);
+    background-color: rgba(188, 149, 91, 0.32);
 }
 html.dark .hover\:bg-rose-50:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-rose-100:not([class*="dark:hover:bg-"]):hover {
@@ -294,7 +293,7 @@ html.dark .hover\:bg-rose-100:not([class*="dark:hover:bg-"]):hover {
 }
 html.dark .hover\:bg-purple-100:not([class*="dark:hover:bg-"]):hover,
 html.dark .hover\:bg-indigo-50:not([class*="dark:hover:bg-"]):hover {
-    background-color: rgba(99, 102, 241, 0.32);
+    background-color: rgba(188, 149, 91, 0.28);
 }
 
 /* 3. Corrección universal de textos para que nunca desaparezcan */
@@ -305,7 +304,7 @@ html.dark .text-slate-900:not([class*="dark:text-"]),
 html.dark .text-slate-800:not([class*="dark:text-"]),
 html.dark .text-gray-900:not([class*="dark:text-"]),
 html.dark .text-gray-800:not([class*="dark:text-"]) {
-    color: #f8fafc;
+    color: #f9f3f5;
 }
 
 html.dark .text-slate-700:not([class*="dark:text-"]),
@@ -313,34 +312,36 @@ html.dark .text-slate-600:not([class*="dark:text-"]),
 html.dark .text-\[\#44474d\]:not([class*="dark:text-"]),
 html.dark .text-gray-700:not([class*="dark:text-"]),
 html.dark .text-gray-600:not([class*="dark:text-"]) {
-    color: #cbd5e1;
+    color: #d7c9ce;
 }
 
 html.dark .text-slate-500:not([class*="dark:text-"]),
 html.dark .text-gray-500:not([class*="dark:text-"]) {
-    color: #94a3b8;
+    color: #b29ea6;
 }
 
 html.dark .text-slate-400:not([class*="dark:text-"]),
 html.dark .text-gray-400:not([class*="dark:text-"]) {
-    color: #94a3b8;
+    color: #a69199;
 }
 
 html.dark .hover\:text-slate-700:not([class*="dark:hover:text-"]):hover,
 html.dark .hover\:text-slate-800:not([class*="dark:hover:text-"]):hover,
 html.dark .hover\:text-slate-900:not([class*="dark:hover:text-"]):hover {
-    color: #f8fafc;
+    color: #ffffff;
 }
 
-/* Acentos coloreados en modo oscuro para alta legibilidad */
+/* Acentos coloreados en modo oscuro: Guinda luminoso y Dorado Edomex */
 html.dark .text-\[\#0051d5\]:not([class*="dark:text-"]),
+html.dark .text-\[\#9f2241\]:not([class*="dark:text-"]),
+html.dark .text-\[\#69152b\]:not([class*="dark:text-"]),
 html.dark .text-blue-600:not([class*="dark:text-"]),
 html.dark .text-blue-700:not([class*="dark:text-"]),
 html.dark .text-blue-800:not([class*="dark:text-"]),
 html.dark .text-blue-900:not([class*="dark:text-"]),
 html.dark .text-sky-700:not([class*="dark:text-"]),
 html.dark .text-sky-800:not([class*="dark:text-"]) {
-    color: #60a5fa;
+    color: #e5b869;
 }
 
 html.dark .text-indigo-700:not([class*="dark:text-"]),
@@ -348,7 +349,7 @@ html.dark .text-indigo-800:not([class*="dark:text-"]),
 html.dark .text-purple-600:not([class*="dark:text-"]),
 html.dark .text-purple-700:not([class*="dark:text-"]),
 html.dark .text-purple-800:not([class*="dark:text-"]) {
-    color: #a5b4fc;
+    color: #f0a3b6;
 }
 
 html.dark .text-\[\#065f46\]:not([class*="dark:text-"]),
@@ -396,13 +397,13 @@ html.dark .border-purple-200:not([class*="dark:border-"]),
 html.dark .border-purple-200\/80:not([class*="dark:border-"]),
 html.dark .divide-slate-100:not([class*="dark:divide-"]) > :not([hidden]) ~ :not([hidden]),
 html.dark .divide-slate-200:not([class*="dark:divide-"]) > :not([hidden]) ~ :not([hidden]) {
-    border-color: rgba(51, 65, 85, 0.65);
+    border-color: rgba(82, 51, 62, 0.72);
 }
 
 html.dark .border-amber-200:not([class*="dark:border-"]),
 html.dark .border-amber-200\/60:not([class*="dark:border-"]),
 html.dark .border-amber-200\/80:not([class*="dark:border-"]) {
-    border-color: rgba(217, 119, 6, 0.45);
+    border-color: rgba(188, 149, 91, 0.45);
 }
 
 html.dark .border-emerald-200:not([class*="dark:border-"]) {
@@ -414,80 +415,84 @@ html.dark .border-rose-300:not([class*="dark:border-"]) {
     border-color: rgba(244, 63, 94, 0.45);
 }
 
-/* 5. Botones oscuros institucionales: que resalten contra el fondo oscuro */
+/* 5. Botones oscuros institucionales: Guinda + Dorado sobre fondo oscuro */
 html.dark button.bg-\[\#001229\]:not([class*="dark:bg-"]),
 html.dark a.bg-\[\#001229\]:not([class*="dark:bg-"]),
-html.dark .bg-\[\#001229\]:not(header):not(aside):not(footer):not([class*="dark:bg-"]) {
-    background-color: #1a365d;
+html.dark .bg-\[\#001229\]:not(header):not(aside):not(footer):not([class*="dark:bg-"]),
+html.dark button.bg-\[\#69152b\]:not([class*="dark:bg-"]),
+html.dark a.bg-\[\#69152b\]:not([class*="dark:bg-"]) {
+    background-color: #9f2241;
     color: #ffffff;
-    border: 1px solid rgba(96, 165, 250, 0.35);
+    border: 1px solid rgba(188, 149, 91, 0.5);
 }
 
 html.dark button.bg-\[\#001229\]:not([class*="dark:hover:bg-"]):hover,
-html.dark a.bg-\[\#001229\]:not([class*="dark:hover:bg-"]):hover {
-    background-color: #0051d5;
-    border-color: rgba(147, 197, 253, 0.6);
+html.dark a.bg-\[\#001229\]:not([class*="dark:hover:bg-"]):hover,
+html.dark button.bg-\[\#69152b\]:not([class*="dark:hover:bg-"]):hover,
+html.dark a.bg-\[\#69152b\]:not([class*="dark:hover:bg-"]):hover {
+    background-color: #b8294d;
+    border-color: rgba(229, 184, 105, 0.75);
 }
 
 /* 6. Controles de formulario: Inputs, selects, textareas */
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="hidden"]):not(.bg-transparent),
 html.dark select:not(.bg-transparent),
 html.dark textarea:not(.bg-transparent) {
-    background-color: #0b1624;
-    color: #f8fafc;
-    border-color: #334155;
+    background-color: #130b0e;
+    color: #f9f3f5;
+    border-color: #4a2e38;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-    color: #64748b;
+    color: #8f7780;
 }
 
 html.dark select option {
-    background-color: #0e1c2e;
-    color: #f8fafc;
+    background-color: #180e12;
+    color: #f9f3f5;
 }
 
 /* 7. Tablas institucionales */
 html.dark table thead:not([class*="dark:bg-"]),
 html.dark table thead th:not([class*="dark:text-"]) {
-    background-color: #0a1626;
-    color: #94a3b8;
-    border-color: #1e293b;
+    background-color: #160d10;
+    color: #d8b67d;
+    border-color: #38222a;
 }
 
 html.dark table tbody tr:not([class*="dark:bg-"]) {
-    border-color: #1e293b;
+    border-color: #321d25;
 }
 
 html.dark table tbody tr:not([class*="dark:hover:bg-"]):hover {
-    background-color: rgba(30, 41, 59, 0.55);
+    background-color: rgba(159, 34, 65, 0.14);
 }
 
 html.dark table tbody td:not([class*="dark:text-"]) {
-    color: #e2e8f0;
+    color: #efe4e8;
 }
 
 /* 8. Modales, paneles flotantes y dropdowns */
 html.dark .dropdown-menu,
 html.dark [role="dialog"],
 html.dark .modal {
-    background-color: #0e1c2e;
-    border-color: #334155;
-    color: #f1f5f9;
+    background-color: #180e12;
+    border-color: #4a2e38;
+    color: #f5eff1;
 }
 
 html.dark .btn-secondary {
-    color: #f1f5f9;
-    background-color: #111f33;
-    border-color: #334155;
+    color: #f5eff1;
+    background-color: #24151b;
+    border-color: #4a2e38;
 }
 html.dark .btn-secondary:hover {
-    background-color: #162740;
+    background-color: #321d25;
 }
 
 html.dark .select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8b67d' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -994,5 +999,122 @@ html.dark .select {
     @keyframes shimmer {
         0%   { background-position: -400px 0; }
         100% { background-position: 400px 0; }
+    }
+
+    /* ── Estructura Institucional Edomex: Botones, Ventanas y Gráficas ── */
+    .setc-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #ffffff;
+        background: linear-gradient(135deg, #9f2241 0%, #7a1932 100%);
+        border: 1px solid rgba(188, 149, 91, 0.55);
+        box-shadow: 0 2px 8px rgba(105, 21, 43, 0.25);
+        transition: all 180ms ease;
+        cursor: pointer;
+    }
+    .setc-btn-primary:hover {
+        background: linear-gradient(135deg, #b5284c 0%, #8c1c3a 100%);
+        border-color: #bc955b;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(159, 34, 65, 0.35);
+    }
+
+    .setc-btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #2c1d07;
+        background: linear-gradient(135deg, #d8b67d 0%, #bc955b 100%);
+        border: 1px solid #a37d44;
+        box-shadow: 0 2px 8px rgba(188, 149, 91, 0.28);
+        transition: all 180ms ease;
+        cursor: pointer;
+    }
+    .setc-btn-gold:hover {
+        background: linear-gradient(135deg, #e5c68f 0%, #c8a267 100%);
+        transform: translateY(-1px);
+    }
+
+    .setc-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #69152b;
+        background-color: #ffffff;
+        border: 1.5px solid #bc955b;
+        transition: all 180ms ease;
+        cursor: pointer;
+    }
+    .setc-btn-outline:hover {
+        background-color: #fdf2f5;
+        border-color: #9f2241;
+    }
+    html.dark .setc-btn-outline {
+        color: #e5b869;
+        background-color: #1f1217;
+        border-color: rgba(188, 149, 91, 0.55);
+    }
+    html.dark .setc-btn-outline:hover {
+        background-color: rgba(159, 34, 65, 0.28);
+        border-color: #e5b869;
+    }
+
+    .setc-window {
+        background-color: #ffffff;
+        border: 1px solid #e5d8dc;
+        border-top: 4px solid #9f2241;
+        border-radius: 1rem;
+        box-shadow: 0 12px 32px rgba(105, 21, 43, 0.08);
+        overflow: hidden;
+    }
+    html.dark .setc-window {
+        background-color: #180e12;
+        border-color: #3d242d;
+        border-top: 4px solid #bc955b;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .setc-window-header {
+        background: linear-gradient(135deg, #69152b 0%, #9f2241 100%);
+        color: #ffffff;
+        border-bottom: 2px solid #bc955b;
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .setc-chart-track {
+        width: 100%;
+        height: 0.625rem;
+        border-radius: 9999px;
+        background-color: #f3e6ea;
+        overflow: hidden;
+    }
+    html.dark .setc-chart-track {
+        background-color: #2c1a21;
+    }
+    .setc-chart-fill {
+        height: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #9f2241 0%, #bc955b 100%);
+        transition: width 500ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 }

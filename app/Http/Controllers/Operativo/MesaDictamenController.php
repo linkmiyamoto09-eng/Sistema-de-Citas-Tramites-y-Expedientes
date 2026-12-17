@@ -14,6 +14,7 @@ use App\Models\Revision;
 use App\Models\Solicitud;
 use App\Models\TipoTramite;
 use App\Models\Usuario;
+use App\Services\NotificacionTimelineService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -403,6 +404,32 @@ class MesaDictamenController extends Controller
 
         if ($error !== null) {
             return back()->with('error', $error);
+        }
+
+        if ($sol = Solicitud::find($asignacion->ID_Solicitud)) {
+            $res = (string) $request->validated('resultado');
+            if ($res === 'Observado') {
+                NotificacionTimelineService::notificar(
+                    $sol,
+                    'Fase 3 — Revisión y Subsanación',
+                    'Observaciones en tu Expediente',
+                    'El revisor técnico registró observaciones en tu trámite. Ingresa al portal para revisarlas y adjuntar las correcciones correspondientes.'
+                );
+            } elseif ($res === 'Aprobado') {
+                NotificacionTimelineService::notificar(
+                    $sol,
+                    'Fase 4 — Dictamen Técnico',
+                    'Dictamen Favorable Emitido',
+                    'Todos tus documentos fueron validados y tu expediente obtuvo dictamen técnico favorable. Ya puedes agendar tu cita o esperar la resolución final.'
+                );
+            } elseif ($res === 'Rechazado') {
+                NotificacionTimelineService::notificar(
+                    $sol,
+                    'Fase 4 — Dictamen Técnico',
+                    'Dictamen Desfavorable',
+                    'El revisor técnico emitió un dictamen desfavorable sobre tu expediente. Consulta los detalles y la motivación en tu portal.'
+                );
+            }
         }
 
         return redirect()->route('portal.mesa-dictamen')

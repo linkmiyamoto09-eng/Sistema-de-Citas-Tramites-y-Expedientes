@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin;
 
+use App\Rules\NoConsecutiveCharacters;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreUsuarioRequest extends FormRequest
@@ -21,7 +22,7 @@ class StoreUsuarioRequest extends FormRequest
         return [
             'nombre' => ['required', 'string', 'max:150'],
             'email' => ['required', 'string', 'email', 'max:150', 'unique:usuarios,Email'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => ['required', 'string', 'min:8', new NoConsecutiveCharacters],
             'id_rol' => ['required', 'integer', 'exists:roles,ID_Rol'],
         ];
     }

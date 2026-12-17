@@ -9,6 +9,7 @@ use App\Models\Bitacora;
 use App\Models\Cita;
 use App\Models\Solicitud;
 use App\Models\Usuario;
+use App\Rules\NoConsecutiveCharacters;
 use App\Services\CitaService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -68,7 +69,7 @@ class ProfileController extends Controller
                 Rule::unique('usuarios', 'Email')->ignore($usuario->ID_Usuarios, 'ID_Usuarios'),
             ],
             'current_password' => ['nullable', 'string'],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed', new NoConsecutiveCharacters],
         ]);
 
         $cambiaEmail = strcasecmp($validated['email'], (string) $usuario->Email) !== 0;

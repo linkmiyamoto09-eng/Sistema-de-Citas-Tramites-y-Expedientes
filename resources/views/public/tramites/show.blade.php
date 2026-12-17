@@ -14,13 +14,13 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 w-full space-y-8">
     {{-- Banner Principal --}}
-    <div class="bg-white dark:bg-[#0e1c2e] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-8 shadow-xs relative overflow-hidden">
-        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#eff4ff] dark:bg-blue-950/20 blur-3xl pointer-events-none"></div>
+    <div class="bg-white dark:bg-[#1f1218] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-8 shadow-xs relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d]/20 blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             <div class="space-y-4 max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">
+                    <span class="px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">
                         Trámite {{ $tramite->Estado_Tipo_Tr }}
                     </span>
                     @if ($versionVigente)
@@ -30,7 +30,7 @@
                     @endif
                 </div>
 
-                <h1 class="text-3xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                <h1 class="text-3xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                     {{ $tramite->Nombre }}
                 </h1>
 
@@ -40,12 +40,12 @@
 
                 <div class="flex flex-wrap items-center gap-6 pt-2 text-xs text-[#44474d] dark:text-slate-400">
                     <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">timer</span>
-                        <span>Plazo de resolución: <strong class="text-[#001229] dark:text-white">3 a 5 días hábiles</strong></span>
+                        <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">timer</span>
+                        <span>Plazo de resolución: <strong class="text-[#69152b] dark:text-white">3 a 5 días hábiles</strong></span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-[#059669]">verified_user</span>
-                        <span>Firma y validación: <strong class="text-[#001229] dark:text-white">Digital Certificada</strong></span>
+                        <span>Firma y validación: <strong class="text-[#69152b] dark:text-white">Digital Certificada</strong></span>
                     </div>
                 </div>
             </div>
@@ -53,17 +53,17 @@
             {{-- Botón CTA --}}
             <div class="shrink-0 flex flex-col gap-3">
                 @auth
-                    <a href="{{ route('solicitudes.create', $tramite->ID_Tipo_Tramite) }}" class="h-12 px-6 rounded-xl bg-[#001229] dark:bg-blue-600 hover:bg-[#0f2744] dark:hover:bg-blue-700 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                    <a href="{{ route('solicitudes.create', $tramite->ID_Tipo_Tramite) }}" class="h-12 px-6 rounded-xl bg-[#69152b] dark:bg-[#9f2241] hover:bg-[#821b35] dark:hover:bg-[#b5284c] text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
                         <span class="material-symbols-outlined text-lg">play_arrow</span>
                         <span>Iniciar Trámite Ahora</span>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="h-12 px-6 rounded-xl bg-[#001229] dark:bg-blue-600 hover:bg-[#0f2744] dark:hover:bg-blue-700 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                    <a href="{{ route('login') }}" class="h-12 px-6 rounded-xl bg-[#69152b] dark:bg-[#9f2241] hover:bg-[#821b35] dark:hover:bg-[#b5284c] text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
                         <span class="material-symbols-outlined text-lg">login</span>
                         <span>Iniciar Sesión para Tramitar</span>
                     </a>
                 @endauth
-                <a href="{{ route('citas.create') }}" class="h-11 px-6 rounded-xl bg-[#eff4ff] dark:bg-slate-800 hover:bg-[#dce9ff] dark:hover:bg-slate-700 text-[#0051d5] dark:text-blue-300 text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <a href="{{ route('citas.create') }}" class="h-11 px-6 rounded-xl bg-[#fdf2f5] dark:bg-slate-800 hover:bg-[#f8d7e0] dark:hover:bg-slate-700 text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
                     <span class="material-symbols-outlined text-base">calendar_month</span>
                     <span>Agendar orientación previa</span>
                 </a>
@@ -72,10 +72,10 @@
     </div>
 
     {{-- Requisitos Normativos --}}
-    <div class="bg-white dark:bg-[#0e1c2e] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-8 shadow-xs space-y-6">
+    <div class="bg-white dark:bg-[#1f1218] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-8 shadow-xs space-y-6">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
-                <h2 class="text-xl font-bold text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                <h2 class="text-xl font-bold text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                     Requisitos y Documentación Obligatoria
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -83,7 +83,7 @@
                 </p>
             </div>
             @if ($versionVigente)
-                <span class="text-xs font-semibold text-[#0051d5] dark:text-blue-300 bg-[#eff4ff] dark:bg-blue-950/60 px-3 py-1 rounded-full">
+                <span class="text-xs font-semibold text-[#9f2241] dark:text-[#f0d8ab] bg-[#fdf2f5] dark:bg-[#2a151d] px-3 py-1 rounded-full">
                     {{ $versionVigente->requisitos->count() }} {{ Str::plural('requisito', $versionVigente->requisitos->count()) }}
                 </span>
             @endif
@@ -94,11 +94,11 @@
                 @foreach ($versionVigente->requisitos as $index => $req)
                     <div class="py-4 flex items-start justify-between gap-4 first:pt-0 last:pb-0">
                         <div class="flex items-start gap-4">
-                            <span class="w-7 h-7 rounded-full bg-[#001229] dark:bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                            <span class="w-7 h-7 rounded-full bg-[#69152b] dark:bg-[#9f2241] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                                 {{ $index + 1 }}
                             </span>
                             <div class="space-y-1">
-                                <h3 class="text-sm font-bold text-[#001229] dark:text-white">
+                                <h3 class="text-sm font-bold text-[#69152b] dark:text-white">
                                     {{ $req->Nombre }}
                                 </h3>
                                 <p class="text-xs text-slate-500 dark:text-slate-400">

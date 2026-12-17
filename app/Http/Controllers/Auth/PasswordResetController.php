@@ -9,6 +9,7 @@ use App\Mail\PasswordResetMail;
 use App\Models\Bitacora;
 use App\Models\RecuperacionContrasena;
 use App\Models\Usuario;
+use App\Rules\NoConsecutiveCharacters;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -77,7 +78,7 @@ class PasswordResetController extends Controller
         $validated = $request->validate([
             'token' => ['required', 'string'],
             'email' => ['required', 'email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', new NoConsecutiveCharacters],
         ], [
             'password.min' => 'La nueva contraseña debe tener al menos 8 caracteres.',
             'password.confirmed' => 'Las contraseñas no coinciden.',

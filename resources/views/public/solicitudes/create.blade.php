@@ -15,8 +15,8 @@
 <div class="max-w-4xl mx-auto px-6 lg:px-12 py-8 w-full space-y-8">
     {{-- Cabecera --}}
     <div class="space-y-3">
-        <span class="px-3 py-1 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">Ventanilla Telemática</span>
-        <h1 class="text-3xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+        <span class="px-3 py-1 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">Ventanilla Telemática</span>
+        <h1 class="text-3xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
             Iniciar Expediente: {{ $tramite->Nombre }}
         </h1>
         <p class="text-sm text-[#44474d] dark:text-slate-400">
@@ -93,7 +93,7 @@
              aria-modal="true"
              aria-labelledby="modal-errores-titulo">
             <div @click.outside="mostrarModalErrores = false"
-                 class="w-full max-w-md bg-white dark:bg-[#0e1c2e] rounded-2xl border border-rose-200 dark:border-rose-800 shadow-2xl overflow-hidden">
+                 class="w-full max-w-md bg-white dark:bg-[#1f1218] rounded-2xl border border-rose-200 dark:border-rose-800 shadow-2xl overflow-hidden">
                 <div class="px-5 py-4 bg-rose-50 dark:bg-rose-950/60 border-b border-rose-200 dark:border-rose-800 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 text-rose-800 dark:text-rose-200">
                         <span class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-xl">error</span>
@@ -135,11 +135,11 @@
         @endif
 
         {{-- Carga de Recaudos Normativos --}}
-        <div class="bg-white dark:bg-[#0e1c2e] p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
+        <div class="bg-white dark:bg-[#1f1218] p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
             <div class="border-b border-slate-100 dark:border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                        <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">upload_file</span>
+                    <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                        <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">upload_file</span>
                         <span>Documentación y Requisitos Digitales</span>
                     </h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -160,11 +160,11 @@
                     <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-3">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex items-start gap-3">
-                                <span class="w-6 h-6 rounded-full bg-[#001229] dark:bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                                <span class="w-6 h-6 rounded-full bg-[#69152b] dark:bg-[#9f2241] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
                                     {{ $index + 1 }}
                                 </span>
                                 <div>
-                                    <h3 class="text-sm font-semibold text-[#0b1c30] dark:text-white">{{ $req->Nombre }}</h3>
+                                    <h3 class="text-sm font-semibold text-[#69152b] dark:text-white">{{ $req->Nombre }}</h3>
                                     <span class="text-xs text-slate-500 dark:text-slate-400">Formato admitido: Únicamente PDF</span>
                                 </div>
                             </div>
@@ -179,7 +179,7 @@
                                    accept=".pdf,application/pdf"
                                    @change="onFileChange($event, {{ $req->ID_Requisitos }}, {{ json_encode($req->Nombre) }})"
                                    @if($req->Prioridad === 'Obligatorio') required @endif
-                                   class="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#eff4ff] dark:file:bg-slate-700 file:text-[#0051d5] dark:file:text-blue-300 hover:file:bg-[#dce9ff] dark:hover:file:bg-slate-600 cursor-pointer">
+                                   class="w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#fdf2f5] dark:file:bg-slate-700 file:text-[#9f2241] dark:file:text-blue-300 hover:file:bg-[#f8d7e0] dark:hover:file:bg-slate-600 cursor-pointer">
                             @error("documentos.{$req->ID_Requisitos}")
                                 <p class="text-xs text-rose-600 dark:text-rose-400 font-medium mt-1.5">{{ $message }}</p>
                             @enderror
@@ -199,7 +199,7 @@
             </a>
             <button type="submit"
                     :disabled="!todosObligatoriosListos"
-                    :class="todosObligatoriosListos ? 'bg-[#001229] dark:bg-blue-600 hover:bg-[#0f2744] dark:hover:bg-blue-700 text-white cursor-pointer shadow-sm hover:shadow active:scale-[0.99]' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed'"
+                    :class="todosObligatoriosListos ? 'bg-[#69152b] dark:bg-[#9f2241] hover:bg-[#821b35] dark:hover:bg-[#b5284c] text-white cursor-pointer shadow-sm hover:shadow active:scale-[0.99]' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed'"
                     class="h-12 px-8 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2">
                 <span class="material-symbols-outlined text-lg">send</span>
                 <span x-text="todosObligatoriosListos ? 'Registrar Solicitud y Emitir Folio' : 'Adjunte los requisitos obligatorios para enviar'">Registrar Solicitud y Emitir Folio</span>

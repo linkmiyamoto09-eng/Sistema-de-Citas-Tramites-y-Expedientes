@@ -34,7 +34,7 @@
 
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
         <div>
-            <h1 class="font-bold text-2xl lg:text-3xl text-[#0f2744] dark:text-white tracking-tight" style="font-family: var(--font-display);">
+            <h1 class="font-bold text-2xl lg:text-3xl text-[#821b35] dark:text-white tracking-tight" style="font-family: var(--font-display);">
                 Gestión de Usuarios y Control de Accesos
             </h1>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl leading-relaxed">
@@ -44,7 +44,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
             <button @click="showCreateModal = true"
                     type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2 bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-all cursor-pointer">
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white rounded-lg text-xs font-semibold shadow-xs transition-all cursor-pointer">
                 <span class="material-symbols-outlined text-lg">person_add</span>
                 <span>Nuevo Usuario</span>
             </button>
@@ -57,7 +57,7 @@
     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between">
         <div class="flex items-center justify-between text-slate-500">
             <span class="text-xs font-semibold uppercase tracking-wider">Total Registrados</span>
-            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-[#fdf2f5] text-[#9f2241] flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg">group</span>
             </div>
         </div>
@@ -75,7 +75,7 @@
     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between">
         <div class="flex items-center justify-between text-slate-500">
             <span class="text-xs font-semibold uppercase tracking-wider">Revisores Técnicos</span>
-            <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-[#fdf2f5] text-[#9f2241] flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg">verified_user</span>
             </div>
         </div>
@@ -107,7 +107,7 @@
     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between">
         <div class="flex items-center justify-between text-slate-500">
             <span class="text-xs font-semibold uppercase tracking-wider">Administradores</span>
-            <div class="w-8 h-8 rounded-lg bg-[#0f2744] text-white flex items-center justify-center">
+            <div class="w-8 h-8 rounded-lg bg-[#821b35] text-white flex items-center justify-center">
                 <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
             </div>
         </div>
@@ -152,7 +152,7 @@
                 <option value="{{ $r->Nombre }}" {{ request('rol') === $r->Nombre ? 'selected' : '' }}>{{ $r->Nombre }}</option>
             @endforeach
         </select>
-        <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+        <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
             Filtrar
         </button>
         @if(request('buscar') || request('rol'))
@@ -186,11 +186,11 @@
                     <tr class="hover:bg-slate-50 transition-colors {{ !($usuario->Activo) ? 'bg-slate-50/60 opacity-80' : '' }}">
                         <td class="py-3.5 px-6">
                             <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-full bg-[#001229] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                                <div class="w-8 h-8 rounded-full bg-[#69152b] text-white flex items-center justify-center font-bold text-xs shrink-0">
                                     {{ strtoupper(substr($usuario->Nombre ?? 'U', 0, 2)) }}
                                 </div>
                                 <div class="flex flex-col">
-                                    <span class="font-semibold text-[#0b1c30]">{{ $usuario->Nombre }}</span>
+                                    <span class="font-semibold text-[#69152b]">{{ $usuario->Nombre }}</span>
                                     <span class="text-[11px] text-slate-400">{{ $usuario->Email }}</span>
                                 </div>
                             </div>
@@ -199,12 +199,12 @@
                             @php
                                 $rolNombre = $usuario->role_label;
                                 $rolColors = [
-                                    'Administrador' => 'bg-[#001229] dark:bg-blue-600 text-white',
+                                    'Administrador' => 'bg-[#69152b] dark:bg-[#9f2241] text-white',
                                     'Supervisor' => 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800',
                                     'Supervisor / Dictaminador' => 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800',
-                                    'Revisor Técnico' => 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800',
-                                    'Revisor L2' => 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800',
-                                    'Revisor L1' => 'bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800',
+                                    'Revisor Técnico' => 'bg-[#f9e6ec] dark:bg-[#2a151d] text-[#69152b] dark:text-[#f0d8ab] border border-[#e8c6d0] dark:border-[#bc955b]/40',
+                                    'Revisor L2' => 'bg-indigo-100 dark:bg-[#2a151d] text-indigo-800 dark:text-[#f0d8ab] border border-indigo-200 dark:border-[#bc955b]/40',
+                                    'Revisor L1' => 'bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-[#f0d8ab] border border-sky-200 dark:border-sky-800',
                                     'Solicitante / Ciudadano' => 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
                                     'Ciudadano' => 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300',
                                 ];
@@ -248,7 +248,7 @@
                                 @else
                                     <button type="button"
                                             @click="showEditModal = true; editUserId = {{ $usuario->ID_Usuarios }}; editUserName = @js($usuario->Nombre); editUserRoleId = @js((string) ($usuario->roles->first()?->ID_Rol ?? ''));"
-                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer">
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#fdf2f5] hover:text-[#7a1932] text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer">
                                         <span class="material-symbols-outlined text-xs">manage_accounts</span> Rol
                                     </button>
                                     @if(auth()->id() !== $usuario->ID_Usuarios)
@@ -300,8 +300,8 @@
          class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">person_add</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Registrar Nuevo Usuario Institucional</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">person_add</span>
+                <h3 class="font-bold text-base text-[#69152b]">Registrar Nuevo Usuario Institucional</h3>
             </div>
             <button @click="showCreateModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -311,26 +311,26 @@
         <form action="{{ route('portal.usuarios.store') }}" method="POST" class="space-y-4">
             @csrf
             <div>
-                <label for="nombre" class="block text-xs font-semibold text-[#0b1c30] mb-1">Nombre Completo</label>
+                <label for="nombre" class="block text-xs font-semibold text-[#69152b] mb-1">Nombre Completo</label>
                 <input type="text" name="nombre" id="nombre" required placeholder="Ej. Carlos Pérez Gómez"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="email" class="block text-xs font-semibold text-[#0b1c30] mb-1">Correo Electrónico Institucional</label>
+                <label for="email" class="block text-xs font-semibold text-[#69152b] mb-1">Correo Electrónico Institucional</label>
                 <input type="email" name="email" id="email" required placeholder="carlos.perez@setc.gob.mx"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="password" class="block text-xs font-semibold text-[#0b1c30] mb-1">Contraseña Inicial</label>
+                <label for="password" class="block text-xs font-semibold text-[#69152b] mb-1">Contraseña Inicial</label>
                 <input type="password" name="password" id="password" required minlength="8" placeholder="••••••••"
-                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                       class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
             </div>
 
             <div>
-                <label for="id_rol" class="block text-xs font-semibold text-[#0b1c30] mb-1">Rol Institucional (Único)</label>
-                <select name="id_rol" id="id_rol" required class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5] bg-white">
+                <label for="id_rol" class="block text-xs font-semibold text-[#69152b] mb-1">Rol Institucional (Único)</label>
+                <select name="id_rol" id="id_rol" required class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241] bg-white">
                     <option value="">-- Seleccionar Rol Institucional --</option>
                     @foreach($roles ?? [] as $r)
                         <option value="{{ $r->ID_Rol }}">{{ $r->Nombre }}</option>
@@ -348,7 +348,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                        class="px-5 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+                        class="px-5 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
                     Crear Usuario
                 </button>
             </div>
@@ -365,8 +365,8 @@
          class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[#0051d5]">manage_accounts</span>
-                <h3 class="font-bold text-base text-[#0b1c30]">Modificar Rol Institucional</h3>
+                <span class="material-symbols-outlined text-[#9f2241]">manage_accounts</span>
+                <h3 class="font-bold text-base text-[#69152b]">Modificar Rol Institucional</h3>
             </div>
             <button @click="showEditModal = false" class="text-slate-400 hover:text-slate-600">
                 <span class="material-symbols-outlined">close</span>
@@ -374,7 +374,7 @@
         </div>
 
         <p class="text-xs text-slate-500">
-            Usuario seleccionado: <strong class="text-[#0b1c30]" x-text="editUserName"></strong>
+            Usuario seleccionado: <strong class="text-[#69152b]" x-text="editUserName"></strong>
         </p>
 
         <form :action="'{{ url('portal/usuarios') }}/' + editUserId + '/roles'" method="POST" class="space-y-4">
@@ -382,8 +382,8 @@
             @method('PUT')
 
             <div>
-                <label for="edit_id_rol" class="block text-xs font-semibold text-[#0b1c30] mb-2">Seleccione el rol institucional (Único)</label>
-                <select name="id_rol" id="edit_id_rol" x-model="editUserRoleId" required class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0051d5] bg-white">
+                <label for="edit_id_rol" class="block text-xs font-semibold text-[#69152b] mb-2">Seleccione el rol institucional (Único)</label>
+                <select name="id_rol" id="edit_id_rol" x-model="editUserRoleId" required class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#9f2241] bg-white">
                     <option value="">-- Seleccionar Rol --</option>
                     @foreach($roles ?? [] as $r)
                         <option value="{{ $r->ID_Rol }}">{{ $r->Nombre }}</option>
@@ -401,7 +401,7 @@
                     Cancelar
                 </button>
                 <button type="submit"
-                        class="px-5 py-2 rounded-lg bg-[#001229] hover:bg-[#0f2744] text-white text-xs font-semibold transition-colors">
+                        class="px-5 py-2 rounded-lg bg-[#69152b] hover:bg-[#821b35] text-white text-xs font-semibold transition-colors">
                     Actualizar Rol
                 </button>
             </div>

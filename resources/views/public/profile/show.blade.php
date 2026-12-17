@@ -21,8 +21,8 @@
     @endif
 
     @if (session('info'))
-        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-sm flex items-center gap-3">
-            <span class="material-symbols-outlined text-blue-600">info</span>
+        <div class="p-4 rounded-xl bg-[#fdf2f5] border border-[#e8c6d0] text-[#69152b] text-sm flex items-center gap-3">
+            <span class="material-symbols-outlined text-[#9f2241]">info</span>
             <span>{{ session('info') }}</span>
         </div>
     @endif
@@ -39,17 +39,17 @@
     @endif
 
     {{-- ══ CABECERA DE PERFIL DEL USUARIO ══ --}}
-    <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs relative overflow-hidden">
-        <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-[#eff4ff] dark:bg-blue-950/20 blur-3xl pointer-events-none"></div>
+    <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d]/20 blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="flex items-start md:items-center gap-5">
-                <div class="w-16 h-16 rounded-2xl bg-[#001229] dark:bg-blue-600 text-white flex items-center justify-center font-bold text-2xl shrink-0 shadow-md">
+                <div class="w-16 h-16 rounded-2xl bg-[#69152b] dark:bg-[#9f2241] text-white flex items-center justify-center font-bold text-2xl shrink-0 shadow-md">
                     {{ strtoupper(substr($usuario->Nombre ?? $usuario->name ?? 'C', 0, 1)) }}
                 </div>
                 <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 text-xs font-semibold">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] text-xs font-semibold">
                             {{ $usuario->role_label ?? 'Solicitante / Ciudadano' }}
                         </span>
                         <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1">
@@ -57,7 +57,7 @@
                             Cuenta Activa
                         </span>
                     </div>
-                    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+                    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
                         {{ $usuario->Nombre ?? $usuario->name }}
                     </h1>
                     <div class="flex flex-wrap items-center gap-4 text-xs text-[#44474d] dark:text-slate-400">
@@ -74,11 +74,11 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-all shadow-sm">
+                <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white rounded-xl text-xs font-semibold transition-all shadow-sm">
                     <span class="material-symbols-outlined text-base">calendar_add_on</span>
                     <span>Agendar Nueva Cita</span>
                 </a>
-                <a href="{{ route('tramites.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#eff4ff] hover:bg-[#dce9ff] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0051d5] dark:text-blue-300 rounded-xl text-xs font-semibold transition-all">
+                <a href="{{ route('tramites.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-[#fdf2f5] hover:bg-[#f8d7e0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#9f2241] dark:text-[#f0d8ab] rounded-xl text-xs font-semibold transition-all">
                     <span class="material-symbols-outlined text-base">add_circle</span>
                     <span>Nuevo Trámite</span>
                 </a>
@@ -89,11 +89,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
             <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
                 <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Total Citas</span>
-                <span class="text-xl font-bold text-[#001229] dark:text-white mt-0.5 block">{{ $citas->count() }}</span>
+                <span class="text-xl font-bold text-[#69152b] dark:text-white mt-0.5 block">{{ $citas->count() }}</span>
             </div>
-            <div class="p-3 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl">
-                <span class="text-[11px] font-semibold text-[#0051d5] dark:text-blue-300 uppercase tracking-wider block">Programadas</span>
-                <span class="text-xl font-bold text-[#0051d5] dark:text-blue-300 mt-0.5 block">{{ $citas->where('Estado_Citas', 'Programada')->count() }}</span>
+            <div class="p-3 bg-[#fdf2f5]/60 dark:bg-[#2a151d] rounded-xl">
+                <span class="text-[11px] font-semibold text-[#9f2241] dark:text-[#f0d8ab] uppercase tracking-wider block">Programadas</span>
+                <span class="text-xl font-bold text-[#9f2241] dark:text-[#f0d8ab] mt-0.5 block">{{ $citas->where('Estado_Citas', 'Programada')->count() }}</span>
             </div>
             <div class="p-3 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-xl">
                 <span class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">Atendidas</span>
@@ -101,7 +101,7 @@
             </div>
             <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
                 <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Expedientes</span>
-                <span class="text-xl font-bold text-[#001229] dark:text-white mt-0.5 block">{{ $solicitudes->count() }}</span>
+                <span class="text-xl font-bold text-[#69152b] dark:text-white mt-0.5 block">{{ $solicitudes->count() }}</span>
             </div>
         </div>
     </div>
@@ -110,15 +110,15 @@
     <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
-                <h2 class="text-xl font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                    <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">event</span>
+                <h2 class="text-xl font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                    <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">event</span>
                     <span>Mis Citas Agendadas</span>
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Historial de citas telemáticas y presenciales. Las citas pasadas no atendidas se cancelan automáticamente conforme a normativa.
                 </p>
             </div>
-            <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-1.5 text-xs text-[#0051d5] dark:text-blue-400 font-semibold hover:underline">
+            <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-1.5 text-xs text-[#9f2241] dark:text-[#e5b869] font-semibold hover:underline">
                 <span class="material-symbols-outlined text-sm">add</span>
                 <span>Agendar otra cita</span>
             </a>
@@ -126,16 +126,16 @@
 
         @if ($citas->isEmpty())
             <div class="py-12 px-6 text-center space-y-4 bg-white rounded-2xl border border-slate-200/80">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#eff4ff] text-[#0051d5] flex items-center justify-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#fdf2f5] text-[#9f2241] flex items-center justify-center">
                     <span class="material-symbols-outlined text-3xl">event_busy</span>
                 </div>
                 <div class="space-y-1">
-                    <h3 class="text-base font-bold text-[#001229]">Aún no has agendado ninguna cita</h3>
+                    <h3 class="text-base font-bold text-[#69152b]">Aún no has agendado ninguna cita</h3>
                     <p class="text-xs text-slate-500 max-w-md mx-auto">
                         Puedes programar una cita para recibir orientación presencial o dar seguimiento a tus trámites ante las ventanillas municipales.
                     </p>
                 </div>
-                <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#001229] hover:bg-[#0f2744] text-white rounded-xl text-xs font-semibold transition-all shadow-sm">
+                <a href="{{ route('citas.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#69152b] hover:bg-[#821b35] text-white rounded-xl text-xs font-semibold transition-all shadow-sm">
                     <span class="material-symbols-outlined text-base">calendar_month</span>
                     <span>Agendar mi primera cita</span>
                 </a>
@@ -166,11 +166,11 @@
                                 <tr class="hover:bg-slate-50/70 transition-colors">
                                     <td class="py-3.5 px-4">
                                         <div class="flex items-center gap-2.5">
-                                            <div class="w-9 h-9 rounded-lg bg-[#eff4ff] text-[#0051d5] flex items-center justify-center font-bold text-xs shrink-0">
+                                            <div class="w-9 h-9 rounded-lg bg-[#fdf2f5] text-[#9f2241] flex items-center justify-center font-bold text-xs shrink-0">
                                                 <span class="material-symbols-outlined text-base">calendar_month</span>
                                             </div>
                                             <div>
-                                                <span class="font-bold text-[#001229] block">
+                                                <span class="font-bold text-[#69152b] block">
                                                     {{ $fechaObj->isoFormat('dddd, D [de] MMMM [de] YYYY') }}
                                                 </span>
                                                 <span class="text-[11px] text-slate-500 font-mono flex items-center gap-1 mt-0.5">
@@ -182,9 +182,9 @@
                                     </td>
                                     <td class="py-3.5 px-4">
                                         <div>
-                                            <span class="font-semibold text-[#001229] block">{{ $tramiteNombre }}</span>
+                                            <span class="font-semibold text-[#69152b] block">{{ $tramiteNombre }}</span>
                                             @if ($folio)
-                                                <a href="{{ route('expedientes.show', $folio) }}" class="text-[11px] font-mono text-[#0051d5] hover:underline flex items-center gap-0.5 mt-0.5">
+                                                <a href="{{ route('expedientes.show', $folio) }}" class="text-[11px] font-mono text-[#9f2241] hover:underline flex items-center gap-0.5 mt-0.5">
                                                     <span class="material-symbols-outlined text-xs">folder_open</span>
                                                     <span>{{ $folio }}</span>
                                                 </a>
@@ -195,8 +195,8 @@
                                     </td>
                                     <td class="py-3.5 px-4 text-center">
                                         @if ($esProgramada)
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-[#0051d5] border border-blue-200 text-[11px] font-semibold">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-[#0051d5] animate-pulse"></span>
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fdf2f5] text-[#9f2241] border border-[#e8c6d0] text-[11px] font-semibold">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241] animate-pulse"></span>
                                                 Programada
                                             </span>
                                         @elseif ($esAtendida)
@@ -218,7 +218,7 @@
                                     <td class="py-3.5 px-4 text-right">
                                         <div class="flex items-center justify-end gap-2">
                                             <a href="{{ route('citas.pase', $cita->ID_Citas) }}"
-                                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#0051d5] text-[#0b1c30] hover:text-white text-xs font-semibold transition-all"
+                                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#9f2241] text-[#69152b] hover:text-white text-xs font-semibold transition-all"
                                                title="Ver pase digital y código QR">
                                                 <span class="material-symbols-outlined text-sm">qr_code</span>
                                                 <span>Pase</span>
@@ -249,15 +249,15 @@
     <div class="space-y-4">
         <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
             <div>
-                <h2 class="text-xl font-bold text-[#001229] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
-                    <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">folder_managed</span>
+                <h2 class="text-xl font-bold text-[#69152b] dark:text-white flex items-center gap-2" style="font-family: var(--font-display);">
+                    <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">folder_managed</span>
                     <span>Mis Expedientes de Trámites</span>
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Expedientes telemáticos con trazabilidad de dictámenes y resoluciones oficiales.
                 </p>
             </div>
-            <a href="{{ route('expedientes.index') }}" class="inline-flex items-center gap-1.5 text-xs text-[#0051d5] dark:text-blue-400 font-semibold hover:underline">
+            <a href="{{ route('expedientes.index') }}" class="inline-flex items-center gap-1.5 text-xs text-[#9f2241] dark:text-[#e5b869] font-semibold hover:underline">
                 <span>Ver todos mis expedientes</span>
                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
             </a>
@@ -266,7 +266,7 @@
         @if ($solicitudes->isEmpty())
             <div class="p-8 text-center bg-white rounded-2xl border border-slate-200/80">
                 <p class="text-xs text-slate-500">No tienes expedientes activos en este momento.</p>
-                <a href="{{ route('tramites.index') }}" class="mt-2 inline-flex items-center gap-1 text-xs text-[#0051d5] font-semibold hover:underline">
+                <a href="{{ route('tramites.index') }}" class="mt-2 inline-flex items-center gap-1 text-xs text-[#9f2241] font-semibold hover:underline">
                     <span>Iniciar un nuevo trámite</span>
                     <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>
@@ -280,19 +280,19 @@
                     <div class="p-5 bg-white rounded-xl border border-slate-200/80 shadow-xs flex flex-col justify-between hover:shadow-md transition-all group">
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between">
-                                <span class="font-mono text-xs font-bold text-[#0051d5] bg-[#eff4ff] px-2 py-0.5 rounded-md">
+                                <span class="font-mono text-xs font-bold text-[#9f2241] bg-[#fdf2f5] px-2 py-0.5 rounded-md">
                                     {{ $folioCod }}
                                 </span>
                                 <span class="text-[11px] text-slate-400">
                                     {{ $sol->Fecha_Creacion_Solicitud ? $sol->Fecha_Creacion_Solicitud->format('d/m/Y') : '' }}
                                 </span>
                             </div>
-                            <h3 class="text-sm font-bold text-[#001229] group-hover:text-[#0051d5] transition-colors line-clamp-2">
+                            <h3 class="text-sm font-bold text-[#69152b] group-hover:text-[#9f2241] transition-colors line-clamp-2">
                                 {{ $sol->versionTramite?->tipoTramite?->Nombre ?? 'Expediente Institucional' }}
                             </h3>
                         </div>
                         <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end">
-                            <a href="{{ route('expedientes.show', $folioCod) }}" class="inline-flex items-center gap-1 text-xs text-[#0051d5] font-semibold hover:underline">
+                            <a href="{{ route('expedientes.show', $folioCod) }}" class="inline-flex items-center gap-1 text-xs text-[#9f2241] font-semibold hover:underline">
                                 <span>Ver Expediente</span>
                                 <span class="material-symbols-outlined text-sm">arrow_forward</span>
                             </a>
@@ -305,14 +305,14 @@
 
     {{-- ══ SECCIÓN 3: DATOS + CONTRASEÑA (TABS SEPARADOS) ══ --}}
     <div x-data="{ tab: '{{ ($errors->has('password') || ($errors->has('current_password') && old('solo_datos') !== '1')) ? 'password' : 'datos' }}' }"
-         class="bg-white dark:bg-[#111f33] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+         class="bg-white dark:bg-[#22141a] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
 
         {{-- Tab Header --}}
         <div class="flex border-b border-slate-200 dark:border-slate-700">
             <button type="button"
                     @click="tab = 'datos'"
                     :class="tab === 'datos'
-                        ? 'border-b-2 border-[#0051d5] text-[#0051d5] dark:text-blue-400 bg-white dark:bg-[#111f33]'
+                        ? 'border-b-2 border-[#9f2241] text-[#9f2241] dark:text-[#e5b869] bg-white dark:bg-[#22141a]'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 bg-slate-50/60 dark:bg-slate-800/40'"
                     class="flex-1 sm:flex-none px-6 py-4 text-sm font-semibold flex items-center justify-center gap-2 transition-all -mb-px">
                 <span class="material-symbols-outlined text-base">person</span>
@@ -321,7 +321,7 @@
             <button type="button"
                     @click="tab = 'password'"
                     :class="tab === 'password'
-                        ? 'border-b-2 border-[#0051d5] text-[#0051d5] dark:text-blue-400 bg-white dark:bg-[#111f33]'
+                        ? 'border-b-2 border-[#9f2241] text-[#9f2241] dark:text-[#e5b869] bg-white dark:bg-[#22141a]'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 bg-slate-50/60 dark:bg-slate-800/40'"
                     class="flex-1 sm:flex-none px-6 py-4 text-sm font-semibold flex items-center justify-center gap-2 transition-all -mb-px">
                 <span class="material-symbols-outlined text-base">lock</span>
@@ -336,8 +336,8 @@
              x-transition:enter-end="opacity-100"
              class="p-6 lg:p-8 space-y-5">
             <div class="max-w-lg">
-                <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2 mb-1" style="font-family: var(--font-display);">
-                    <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">manage_accounts</span>
+                <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2 mb-1" style="font-family: var(--font-display);">
+                    <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">manage_accounts</span>
                     Actualizar Datos de Cuenta
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">
@@ -351,36 +351,36 @@
                     <input type="hidden" name="solo_datos" value="1">
 
                     <div>
-                        <label for="nombre" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200 mb-1">Nombre Completo</label>
+                        <label for="nombre" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200 mb-1">Nombre Completo</label>
                         <input type="text"
                                name="nombre"
                                id="nombre"
                                value="{{ old('nombre', $usuario->Nombre ?? $usuario->name) }}"
                                required
-                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                         @error('nombre') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label for="email" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200 mb-1">Correo Electrónico</label>
+                        <label for="email" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200 mb-1">Correo Electrónico</label>
                         <input type="email"
                                name="email"
                                id="email"
                                value="{{ old('email', $usuario->Email ?? $usuario->email) }}"
                                required
-                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                         @error('email') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label for="datos_current_password" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200 mb-1">
+                        <label for="datos_current_password" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200 mb-1">
                             Contraseña Actual <span class="text-slate-400 font-normal">(requerida si cambias tu correo)</span>
                         </label>
                         <input type="password"
                                name="current_password"
                                id="datos_current_password"
                                autocomplete="current-password"
-                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                         @if(old('solo_datos') === '1')
                             @error('current_password') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
                         @endif
@@ -388,7 +388,7 @@
 
                     <div class="pt-2">
                         <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#001229] hover:bg-[#0f2744] dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition-all shadow-sm cursor-pointer">
+                                class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#69152b] hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white text-xs font-semibold rounded-xl transition-all shadow-sm cursor-pointer">
                             <span class="material-symbols-outlined text-sm">save</span>
                             Guardar Datos
                         </button>
@@ -404,8 +404,8 @@
              x-transition:enter-end="opacity-100"
              class="p-6 lg:p-8 space-y-5">
             <div class="max-w-lg">
-                <h2 class="text-base font-bold text-[#001229] dark:text-white flex items-center gap-2 mb-1" style="font-family: var(--font-display);">
-                    <span class="material-symbols-outlined text-[#0051d5] dark:text-blue-400">lock_reset</span>
+                <h2 class="text-base font-bold text-[#69152b] dark:text-white flex items-center gap-2 mb-1" style="font-family: var(--font-display);">
+                    <span class="material-symbols-outlined text-[#9f2241] dark:text-[#e5b869]">lock_reset</span>
                     Cambiar Contraseña
                 </h2>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">
@@ -420,7 +420,7 @@
                     <input type="hidden" name="email" value="{{ $usuario->Email ?? $usuario->email }}">
 
                     <div>
-                        <label for="current_password" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200 mb-1">
+                        <label for="current_password" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200 mb-1">
                             Contraseña Actual <span class="text-rose-500">*</span>
                         </label>
                         <input type="password"
@@ -428,12 +428,12 @@
                                id="current_password"
                                required
                                placeholder="Tu contraseña vigente"
-                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5] @error('current_password') border-rose-400 @enderror">
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241] @error('current_password') border-rose-400 @enderror">
                         @error('current_password') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label for="password" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200 mb-1">
+                        <label for="password" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200 mb-1">
                             Nueva Contraseña <span class="text-rose-500">*</span>
                         </label>
                         <input type="password"
@@ -441,12 +441,12 @@
                                id="password"
                                required
                                placeholder="Mínimo 8 caracteres"
-                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5] @error('password') border-rose-400 @enderror">
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241] @error('password') border-rose-400 @enderror">
                         @error('password') <p class="text-xs text-rose-600 mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
-                        <label for="password_confirmation" class="block text-xs font-semibold text-[#0b1c30] dark:text-slate-200 mb-1">
+                        <label for="password_confirmation" class="block text-xs font-semibold text-[#69152b] dark:text-slate-200 mb-1">
                             Confirmar Nueva Contraseña <span class="text-rose-500">*</span>
                         </label>
                         <input type="password"
@@ -454,7 +454,7 @@
                                id="password_confirmation"
                                required
                                placeholder="Repite la nueva contraseña"
-                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#0051d5]">
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f2241]">
                     </div>
 
                     <div class="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2">
@@ -464,7 +464,7 @@
 
                     <div class="pt-2">
                         <button type="submit"
-                                class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0051d5] hover:bg-[#003ea8] text-white text-xs font-semibold rounded-xl transition-all shadow-sm cursor-pointer">
+                                class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#9f2241] hover:bg-[#7a1932] text-white text-xs font-semibold rounded-xl transition-all shadow-sm cursor-pointer">
                             <span class="material-symbols-outlined text-sm">lock_reset</span>
                             Actualizar Contraseña
                         </button>

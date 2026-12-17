@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Auth;
 
+use App\Rules\NoConsecutiveCharacters;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterRequest extends FormRequest
@@ -25,7 +26,7 @@ class RegisterRequest extends FormRequest
             'apellido_paterno' => ['required', 'string', 'max:45', $soloLetras],
             'apellido_materno' => ['nullable', 'string', 'max:45', $soloLetras],
             'email' => ['required', 'string', 'email', 'max:150', 'unique:usuarios,Email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', new NoConsecutiveCharacters],
         ];
     }
 

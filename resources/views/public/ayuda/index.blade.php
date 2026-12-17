@@ -16,7 +16,7 @@
         <span class="px-3.5 py-1.5 rounded-full bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#065f46] dark:text-emerald-300 text-xs font-semibold">
             Centro de Asistencia Ciudadana
         </span>
-        <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+        <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
             ¿Cómo podemos orientarte hoy?
         </h1>
         <p class="text-sm text-[#44474d] dark:text-slate-400">
@@ -26,34 +26,34 @@
 
     {{-- Canales de Soporte --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-white dark:bg-[#0e1c2e] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 text-center">
-            <div class="w-12 h-12 rounded-xl bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-400 flex items-center justify-center mx-auto">
+        <div class="bg-white dark:bg-[#1f1218] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 text-center">
+            <div class="w-12 h-12 rounded-xl bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#e5b869] flex items-center justify-center mx-auto">
                 <span class="material-symbols-outlined text-2xl">call</span>
             </div>
-            <h3 class="text-base font-bold text-[#001229] dark:text-white">Atención Telefónica</h3>
+            <h3 class="text-base font-bold text-[#69152b] dark:text-white">Atención Telefónica</h3>
             <p class="text-xs text-[#44474d] dark:text-slate-400">Línea directa para asesoría normativa.</p>
-            <span class="block text-sm font-bold text-[#0051d5] dark:text-blue-400 font-mono">01-800-SETC-GOB</span>
+            <span class="block text-sm font-bold text-[#9f2241] dark:text-[#e5b869] font-mono">01-800-SETC-GOB</span>
             <span class="text-[11px] text-slate-400 dark:text-slate-500 block">Lun a Vie • 08:00 a 17:00 hrs</span>
         </div>
 
-        <div class="bg-white dark:bg-[#0e1c2e] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 text-center">
+        <div class="bg-white dark:bg-[#1f1218] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 text-center">
             <div class="w-12 h-12 rounded-xl bg-[#ecfdf5] dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 flex items-center justify-center mx-auto">
                 <span class="material-symbols-outlined text-2xl">mail</span>
             </div>
-            <h3 class="text-base font-bold text-[#001229] dark:text-white">Mesa de Partes Virtual</h3>
+            <h3 class="text-base font-bold text-[#69152b] dark:text-white">Mesa de Partes Virtual</h3>
             <p class="text-xs text-[#44474d] dark:text-slate-400">Envío de consultas documentales y reclamos.</p>
             <span class="block text-sm font-bold text-[#059669] dark:text-emerald-400">soporte@setc.gob.mx</span>
             <span class="text-[11px] text-slate-400 dark:text-slate-500 block">Respuesta en menos de 24h</span>
         </div>
 
-        <div class="bg-white dark:bg-[#0e1c2e] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 text-center">
-            <div class="w-12 h-12 rounded-xl bg-[#eff4ff] dark:bg-blue-950/60 text-[#001229] dark:text-blue-400 flex items-center justify-center mx-auto">
+        <div class="bg-white dark:bg-[#1f1218] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 text-center">
+            <div class="w-12 h-12 rounded-xl bg-[#fdf2f5] dark:bg-[#2a151d] text-[#69152b] dark:text-[#e5b869] flex items-center justify-center mx-auto">
                 <span class="material-symbols-outlined text-2xl">apartment</span>
             </div>
-            <h3 class="text-base font-bold text-[#001229] dark:text-white">Ventanilla Presencial</h3>
+            <h3 class="text-base font-bold text-[#69152b] dark:text-white">Ventanilla Presencial</h3>
             <p class="text-xs text-[#44474d] dark:text-slate-400">Módulo central de atención ciudadana.</p>
-            <span class="block text-xs font-semibold text-[#001229] dark:text-slate-300">Palacio de Gobierno • Sede Central</span>
-            <a href="{{ route('citas.create') }}" class="inline-block text-xs text-[#0051d5] dark:text-blue-400 font-semibold hover:underline">
+            <span class="block text-xs font-semibold text-[#69152b] dark:text-slate-300">Palacio de Gobierno • Sede Central</span>
+            <a href="{{ route('citas.create') }}" class="inline-block text-xs text-[#9f2241] dark:text-[#e5b869] font-semibold hover:underline">
                 Agendar cita previa
             </a>
         </div>
@@ -61,7 +61,7 @@
 
     {{-- Preguntas Frecuentes (FAQ) --}}
     <div id="faq" class="space-y-4" x-data="{ openFaq: null }">
-        <h2 class="text-xl font-bold text-[#001229] dark:text-white" style="font-family: var(--font-display);">
+        <h2 class="text-xl font-bold text-[#69152b] dark:text-white" style="font-family: var(--font-display);">
             Preguntas Frecuentes
         </h2>
 
@@ -76,10 +76,10 @@
 
         <div class="space-y-3">
             @foreach ($faqs as $i => $faq)
-                <div class="bg-white dark:bg-[#0e1c2e] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+                <div class="bg-white dark:bg-[#1f1218] rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
                     <button type="button"
                             @click="openFaq === {{ $i }} ? openFaq = null : openFaq = {{ $i }}"
-                            class="w-full p-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-[#001229] dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                            class="w-full p-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-[#69152b] dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
                         <span>{{ $faq['q'] }}</span>
                         <span class="material-symbols-outlined text-slate-400 transition-transform duration-200"
                               :class="{ 'rotate-180': openFaq === {{ $i }} }">

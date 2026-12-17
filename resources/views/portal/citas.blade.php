@@ -13,10 +13,10 @@
 <div class="space-y-6">
 
     {{-- ══ CABECERA DE LA VENTANA ══ --}}
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#111f33] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#22141a] p-4 sm:p-5 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#eff4ff] dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab]">
                     {{ !empty($esSoloRevisor) ? 'Mesa Técnica Revisor' : 'Control Operativo' }}
                 </span>
                 <span class="text-xs text-slate-400 dark:text-slate-500">•</span>
@@ -33,7 +33,7 @@
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
             @if(!empty($esSoloRevisor))
                 <label for="qr-camera-input"
-                       class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0051d5] hover:bg-[#003ea8] text-white text-xs font-semibold transition-colors shadow-2xs cursor-pointer">
+                       class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#9f2241] hover:bg-[#7a1932] text-white text-xs font-semibold transition-colors shadow-2xs cursor-pointer">
                     <span class="material-symbols-outlined text-sm">qr_code_scanner</span>
                     <span>Escanear QR</span>
                     <input type="file"
@@ -45,7 +45,7 @@
             @endif
             <a href="{{ route('portal.citas', ['fecha' => today()->toDateString()]) }}"
                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
-                <span class="material-symbols-outlined text-sm text-[#0051d5] dark:text-blue-400">today</span>
+                <span class="material-symbols-outlined text-sm text-[#9f2241] dark:text-[#e5b869]">today</span>
                 <span>Hoy: {{ today()->translatedFormat('d \d\e M') }}</span>
             </a>
         </div>
@@ -85,10 +85,10 @@
         $canceladasCount = $kpiCanceladas ?? $citas->whereIn('Estado_Citas', ['Cancelada', 'No asistió'])->count();
     @endphp
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Citas</span>
-                <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#0051d5] dark:text-blue-300 flex items-center justify-center">
+                <div class="w-8 h-8 rounded-lg bg-[#fdf2f5] dark:bg-[#2a151d] text-[#9f2241] dark:text-[#f0d8ab] flex items-center justify-center">
                     <span class="material-symbols-outlined text-base">event</span>
                 </div>
             </div>
@@ -100,7 +100,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Programadas</span>
                 <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center">
@@ -113,7 +113,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Realizadas / Atendidas</span>
                 <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
@@ -126,7 +126,7 @@
             </div>
         </div>
 
-        <div class="bg-white dark:bg-[#111f33] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+        <div class="bg-white dark:bg-[#22141a] p-4 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div class="flex items-start justify-between">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Canceladas / Vencidas</span>
                 <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 flex items-center justify-center">
@@ -141,7 +141,7 @@
     </div>
 
     {{-- ══ FILTROS DE AGENDA ══ --}}
-    <div class="p-4 bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+    <div class="p-4 bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
         <form action="{{ route('portal.citas') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
             <div class="space-y-1">
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Fecha de Atención</label>
@@ -180,7 +180,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <button type="submit" class="flex-1 py-2 px-4 bg-primary-container hover:bg-[#1a3860] dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                <button type="submit" class="flex-1 py-2 px-4 bg-primary-container hover:bg-[#821b35] dark:bg-[#9f2241] dark:hover:bg-[#b5284c] text-white rounded-lg text-xs font-semibold transition-all cursor-pointer">
                     Filtrar Agenda
                 </button>
                 @if ($estadoFiltro || $fechaFiltro || (!empty($revisorFiltro) && empty($esSoloRevisor)))
@@ -193,10 +193,10 @@
     </div>
 
     {{-- ══ TABLA DE CITAS DEL DÍA ══ --}}
-    <div class="bg-white dark:bg-[#111f33] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col">
+    <div class="bg-white dark:bg-[#22141a] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col">
         <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary-container dark:text-blue-400 text-lg">calendar_month</span>
+                <span class="material-symbols-outlined text-primary-container dark:text-[#e5b869] text-lg">calendar_month</span>
                 <span class="font-headline-sm text-sm font-bold text-slate-900 dark:text-white capitalize">
                     @if ($fechaFiltro)
                         Citas del {{ \Carbon\Carbon::parse($fechaFiltro)->translatedFormat('l, d \d\e F \d\e Y') }}
@@ -226,15 +226,15 @@
                     @forelse ($citas as $cita)
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                             <td class="py-3.5 px-4">
-                                <div class="font-bold text-[#001229] dark:text-white flex items-center gap-1.5 capitalize">
-                                    <span class="material-symbols-outlined text-xs text-[#0051d5] dark:text-blue-400">calendar_today</span>
+                                <div class="font-bold text-[#69152b] dark:text-white flex items-center gap-1.5 capitalize">
+                                    <span class="material-symbols-outlined text-xs text-[#9f2241] dark:text-[#e5b869]">calendar_today</span>
                                     <span>{{ \Carbon\Carbon::parse($cita->Fecha)->translatedFormat('d \d\e M, Y') }}</span>
                                 </div>
                                 <div class="flex items-center gap-2 mt-0.5">
-                                    <span class="font-mono font-bold text-xs text-primary-container dark:text-blue-300">
+                                    <span class="font-mono font-bold text-xs text-primary-container dark:text-[#f0d8ab]">
                                         {{ substr((string)$cita->Hora, 0, 5) }} hrs
                                     </span>
-                                    <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-secondary dark:text-blue-300 border border-blue-200/60 dark:border-blue-800">
+                                    <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#fdf2f5] dark:bg-[#2a151d] text-secondary dark:text-[#f0d8ab] border border-[#e8c6d0]/60 dark:border-[#bc955b]/40">
                                         Ventanilla 04
                                     </span>
                                 </div>
@@ -248,7 +248,7 @@
 
                             <td class="py-3.5 px-4 max-w-xs">
                                 @if ($cita->solicitud)
-                                    <a href="{{ route('portal.expedientes.evaluar', $cita->solicitud->ID_Solicitud) }}" class="font-mono font-bold text-[#0051d5] dark:text-blue-400 hover:underline block">
+                                    <a href="{{ route('portal.expedientes.evaluar', $cita->solicitud->ID_Solicitud) }}" class="font-mono font-bold text-[#9f2241] dark:text-[#e5b869] hover:underline block">
                                         {{ $cita->solicitud->folio?->Codigo_Folio ?? 'Exp. #' . $cita->solicitud->ID_Solicitud }}
                                     </a>
                                     <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
@@ -278,9 +278,9 @@
                             </td>
 
                             <td class="py-3.5 px-4 text-center">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border {{ $cita->Estado_Citas === 'Atendida' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : ($cita->Estado_Citas === 'Programada' ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800' : ($cita->Estado_Citas === 'Cancelada' ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700')) }}">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border {{ $cita->Estado_Citas === 'Atendida' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : ($cita->Estado_Citas === 'Programada' ? 'bg-[#fdf2f5] dark:bg-[#2a151d] text-[#7a1932] dark:text-[#f0d8ab] border-[#e8c6d0] dark:border-[#bc955b]/40' : ($cita->Estado_Citas === 'Cancelada' ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700')) }}">
                                     @if ($cita->Estado_Citas === 'Programada')
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#9f2241] animate-pulse"></span>
                                     @elseif ($cita->Estado_Citas === 'Atendida')
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                     @endif
@@ -294,7 +294,7 @@
                             @if(! $esSoloLecturaCitas)
                                 <td class="hidden md:table-cell py-3.5 px-4 text-right">
                                     <div class="inline-flex items-center gap-1.5">
-                                        <a href="{{ route('citas.pase', $cita->ID_Citas) }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0051d5] dark:text-blue-300 bg-[#eff4ff] dark:bg-blue-950/60 hover:bg-[#dce9ff] dark:hover:bg-blue-900/60 transition-colors" title="Ver Pase Digital con código QR">
+                                        <a href="{{ route('citas.pase', $cita->ID_Citas) }}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#9f2241] dark:text-[#f0d8ab] bg-[#fdf2f5] dark:bg-[#2a151d] hover:bg-[#f8d7e0] dark:hover:bg-blue-900/60 transition-colors" title="Ver Pase Digital con código QR">
                                             <span class="material-symbols-outlined text-sm">qr_code_2</span>
                                             <span>Pase</span>
                                         </a>
@@ -326,7 +326,7 @@
 @if(!empty($esSoloRevisor))
     {{-- Modal de error si la foto no contiene un QR válido de cita --}}
     <div id="qr-error-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
-        <div class="bg-white dark:bg-[#111f33] rounded-2xl border border-rose-200 dark:border-rose-900 shadow-2xl max-w-sm w-full p-6 space-y-4 text-center">
+        <div class="bg-white dark:bg-[#22141a] rounded-2xl border border-rose-200 dark:border-rose-900 shadow-2xl max-w-sm w-full p-6 space-y-4 text-center">
             <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
                 <span class="material-symbols-outlined text-2xl">qr_code_2</span>
             </div>
@@ -338,7 +338,7 @@
             </div>
             <button type="button"
                     onclick="document.getElementById('qr-error-modal').classList.add('hidden')"
-                    class="w-full py-2.5 px-4 rounded-xl bg-[#001229] dark:bg-blue-600 text-white text-xs font-semibold cursor-pointer">
+                    class="w-full py-2.5 px-4 rounded-xl bg-[#69152b] dark:bg-[#9f2241] text-white text-xs font-semibold cursor-pointer">
                 Entendido
             </button>
         </div>
